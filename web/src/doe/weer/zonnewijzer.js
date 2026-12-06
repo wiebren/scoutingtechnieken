@@ -14,6 +14,9 @@ import './zonnewijzer.css';
 
 const C = 180;
 const STOK = 46;                 // the height of the stick in units of the picture
+// the style of the sundial: from the centre to its back, seen from above. Short, so that even at midday in December
+// (sun 14.5 degrees high) the shadow of its top still falls inside the picture: then you see it grow and shrink
+const STIJL = 26;
 const BREEDTE = PLAATS.amersfoort.breedte;
 const LENGTE = PLAATS.amersfoort.lengte;
 const RAD = Math.PI / 180;
@@ -46,10 +49,11 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
   const cirkel = s('circle', { cx: C, cy: C, class: 'zw-cirkel', visibility: 'hidden' });
   const steentjes = s('g');
   const schijf = s('g', { class: 'zw-schijf' });
-  const schaduw = s('path', { class: 'zw-schaduw' });
+  const rand = s('clipPath', { id: `zw-rand-${Math.random().toString(36).slice(2)}` }, s('circle', { cx: C, cy: C, r: 172 }));
+  const schaduw = s('path', { class: 'zw-schaduw', 'clip-path': `url(#${rand.id})` });
   const stok = s('circle', { cx: C, cy: C, r: 5, class: 'zw-stok' });
   const svg = s('svg', { viewBox: '0 0 360 360', class: 'hm-svg zw-svg', role: 'img', tabindex: '-1' },
-    grond, cirkel, schijf, echtNoorden, lijnen, schaduw, steentjes, stok);
+    s('defs', {}, rand), grond, cirkel, schijf, echtNoorden, lijnen, schaduw, steentjes, stok);
 
   // the sundial: hour lines for 6 to 18 hours solar time, and the style along the 12 line
   for (let u = 6; u <= 18; u++) {
@@ -59,7 +63,7 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
       s('text', { x: p(tx), y: p(ty), class: `zw-uur${u === 12 ? ' twaalf' : ''}`, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, String(u)));
   }
   schijf.prepend(s('path', { d: 'M-128 0A128 128 0 0 1 128 0L128 22H-128Z', class: 'zw-plaat' }));
-  schijf.append(s('path', { d: 'M-3 0L0 -84L3 0Z', class: 'zw-stijl' }));
+  schijf.append(s('path', { d: `M-3.5 0L0 ${-STIJL}L3.5 0Z`, class: 'zw-stijl' }));
 
   // -- the words
   const stand = h('p.hm-uitkomst', { 'aria-live': 'polite' });
@@ -93,11 +97,12 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
     teken();
   }
 
-  function nieuw() {
+  /** A new task; `tijd` false keeps the date and time (switching between the ways). */
+  function nieuw({ tijd = true } = {}) {
     wereld = Math.floor(Math.random() * 360);
     wijzer = norm(wereld + 120 + Math.random() * 120);
     stenen = []; klaar = false;
-    staat.minuten = soort === 'middag' ? (klokNL(moment(staat)).zomer ? 13 * 60 + 10 : 12 * 60 + 10) : soort === 'uren' ? 15 * 60 : 10 * 60 + 30;
+    if (tijd) staat.minuten = soort === 'middag' ? (klokNL(moment(staat)).zomer ? 13 * 60 + 10 : 12 * 60 + 10) : soort === 'uren' ? 15 * 60 : 10 * 60 + 30;
     tijdS.zet();
     teken();
   }
@@ -118,8 +123,13 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
 
     // the shadow of the stick (or of the style of the sundial)
     if (soort === 'uren') {
-      const [x, y] = pol(C, C, 100, wereld + uurlijnZon(z));
-      schaduw.setAttribute('d', `M${C} ${C}L${p(x)} ${p(y)}`);
+      // the style is a triangle on the 12 line, its slanting edge at the latitude, towards the pole; the shadow of
+      // that edge runs from the centre to the shadow of its top. On a sundial turned right it falls on the hour line
+      // of the solar time; its length changes with the height of the sun.
+      const [vx, vy] = pol(0, 0, STIJL, wijzer);
+      const [ux, uy] = pol(0, 0, 1, wereld + z.richting + 180);
+      const k = op ? Math.min(2000, STIJL * Math.tan(BREEDTE * RAD) / Math.tan(z.hoogte * RAD)) : 0;   // cut off at the edge
+      schaduw.setAttribute('d', `M${C} ${C}L${p(C + vx + k * ux)} ${p(C + vy + k * uy)}`);
     } else {
       const lengte = op ? Math.min(168, STOK / Math.tan(z.hoogte * RAD)) : 0;
       const [x, y] = pol(C, C, lengte, wereld + z.richting + 180);
@@ -230,7 +240,7 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
 
   const keuzes = begin === 'schaduwstok' ? null : h('div.chips', { role: 'group', 'aria-label': 'Welke manier' },
     keuze([['middag', 'Kortste schaduw'], ['uren', 'Zonnewijzer met uren']], soort, (k) => {
-      soort = k; svg.setAttribute('tabindex', k === 'uren' ? '0' : '-1'); svg.classList.toggle('draait', k === 'uren'); nieuw();
+      soort = k; svg.setAttribute('tabindex', k === 'uren' ? '0' : '-1'); svg.classList.toggle('draait', k === 'uren'); nieuw({ tijd: false });
     }));
 
   nieuw();

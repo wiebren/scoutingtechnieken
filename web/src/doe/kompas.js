@@ -79,9 +79,15 @@ export default function kompas({ opdracht = null, sensor = false } = {}) {
       h('span', 'Het kompas wijst naar: ', h('strong', `${norm(plaat)}°`), ` (${streek16(plaat)})`));
     svg.classList.toggle('in-huisje', inHuisje);
     if (opdracht) controleer(inHuisje);
-    else melding.textContent = inHuisje
-      ? `Rood in het huisje: de richtingspijl wijst naar ${norm(koers)}°.`
-      : 'Draai het hele kompas tot de rode punt van de naald in het huisje staat.';
+    else zeg(inHuisje ? `Rood in het huisje: de richtingspijl wijst naar ${norm(koers)}°.` : 'Draai het hele kompas tot de rode punt van de naald in het huisje staat.',
+      inHuisje ? 'goed' : '');
+  }
+
+  /** A message under the compass: green when it is right, red when it is not right yet, plain for a hint. */
+  function zeg(tekst, soort = '') {
+    melding.textContent = tekst;
+    melding.classList.toggle('goed', soort === 'goed');
+    melding.classList.toggle('fout', soort === 'fout');
   }
 
   function stap(tekst, klaar) { return h('li', { class: klaar ? 'klaar' : null }, tekst); }
@@ -93,8 +99,8 @@ export default function kompas({ opdracht = null, sensor = false } = {}) {
         stap(`Draai het huis tot ${opdracht === 'terug' ? 'de terugkoers' : `${taak.koers}°`} bij de richtingspijl staat.`, huisGoed),
         stap('Draai het hele kompas tot rood in het huisje staat.', huisGoed && inHuisje),
         stap('Kijk langs de richtingspijl: die kant loop je op.', huisGoed && inHuisje));
-      melding.textContent = huisGoed && inHuisje ? `Goed! Je loopt nu naar ${taak.koers}° (${streek16(taak.koers)}).`
-        : !huisGoed && inHuisje ? 'De naald staat in het huisje, maar het huis staat nog niet op de goede koers.' : '';
+      if (huisGoed && inHuisje) zeg(`Goed! Je loopt nu naar ${taak.koers}° (${streek16(taak.koers)}).`, 'goed');
+      else zeg(inHuisje ? 'De naald staat in het huisje, maar het huis staat nog niet op de goede koers.' : '', 'fout');
     } else if (opdracht === 'peilen') {
       const gemikt = verschil(plaat, doel.graden) <= 2;
       const klaar = gemikt && inHuisje;
@@ -102,8 +108,8 @@ export default function kompas({ opdracht = null, sensor = false } = {}) {
         stap(`Richt de richtingspijl op de ${doel.naam}: draai het hele kompas.`, gemikt),
         stap('Houd het kompas stil en draai het huis tot rood in het huisje staat.', klaar),
         stap('Lees de graden af bij de richtingspijl.', klaar));
-      melding.textContent = klaar ? `Goed! Je peiling: ${norm(koers)}° (${streek16(koers)}).${norm(koers) === doel.graden ? '' : ` Precies is het ${doel.graden}°: binnen 2 graden is goed.`}`
-        : inHuisje && !gemikt ? `Rood staat in het huisje, maar je richt nog niet op de ${doel.naam}.` : '';
+      if (klaar) zeg(`Goed! Je peiling: ${norm(koers)}° (${streek16(koers)}).${norm(koers) === doel.graden ? '' : ` Precies is het ${doel.graden}°: binnen 2 graden is goed.`}`, 'goed');
+      else zeg(inHuisje && !gemikt ? `Rood staat in het huisje, maar je richt nog niet op de ${doel.naam}.` : '', 'fout');
     }
   }
 
@@ -125,7 +131,7 @@ export default function kompas({ opdracht = null, sensor = false } = {}) {
       doel = { graden: norm(rond(0, 355)), naam, teken };
       opdrachtRegel.replaceChildren('Welke kant ligt de ', h('strong', doel.naam), ' op? Neem een peiling.');
     }
-    melding.textContent = '';
+    zeg('');
     teken();
   }
 
@@ -167,7 +173,7 @@ export default function kompas({ opdracht = null, sensor = false } = {}) {
     if (sensorAan) return;
     try {
       if (typeof DeviceOrientationEvent?.requestPermission === 'function' && await DeviceOrientationEvent.requestPermission() !== 'granted') {
-        melding.textContent = 'Zonder toestemming voor de bewegingssensor werkt dit niet.';
+        zeg('Zonder toestemming voor de bewegingssensor werkt dit niet.');
         return;
       }
     } catch { /* not asked from a tap, or refused */ }
@@ -189,14 +195,14 @@ export default function kompas({ opdracht = null, sensor = false } = {}) {
     addEventListener(soort, op);
     sensorAan = true;
     sensorKnop.hidden = true;
-    melding.textContent = 'Houd je telefoon plat voor je, met de bovenkant van je af.';
+    zeg('Houd je telefoon plat voor je, met de bovenkant van je af.');
     // nothing heard: no compass in this device (a computer); then turning by hand works again
     setTimeout(() => {
       if (gehoord || !el.isConnected) return;
       removeEventListener(soort, op);
       sensorAan = false;
       sensorKnop.hidden = false;
-      melding.textContent = 'Dit toestel geeft geen kompasrichting door. Op een computer werkt dit niet; probeer het op je telefoon, of draai met de hand.';
+      zeg('Dit toestel geeft geen kompasrichting door. Op een computer werkt dit niet; probeer het op je telefoon, of draai met de hand.');
     }, 2500);
   }
 

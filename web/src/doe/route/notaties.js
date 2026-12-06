@@ -11,6 +11,7 @@
 import { deNaam, metLidwoord, rng, draai, draaiWoord, soortDraai, eenduidig, wind16, kruispuntNaam, bakenBij, BAKENS, SOORTEN, norm, hoekVerschil } from './netwerk.js';
 
 const WIND_VOLUIT = { N: 'noord', O: 'oost', Z: 'zuid', W: 'west' };
+const STREKEN16 = ['N', 'NNO', 'NO', 'ONO', 'O', 'OZO', 'ZO', 'ZZO', 'Z', 'ZZW', 'ZW', 'WZW', 'W', 'WNW', 'NW', 'NNW'];
 const voluit16 = (s) => [...s].map((l) => WIND_VOLUIT[l]).join('');
 const ACTIE = { links: 'linksaf', rechts: 'rechtsaf', rechtdoor: 'rechtdoor' };
 /** The bead colours of the kralentocht (Scoutpedia), and back. Each colour is also a CSS class (route.css). */
@@ -213,9 +214,23 @@ export const TECHNIEKEN = {
     uitleg: (codes, i) => `Bij teken ${i + 1} wijst de pijl ${draaiWoord(codes.items[i].draaien[codes.items[i].pijl])}; de stompe streepjes zijn de wegen die je laat liggen.`,
     sleutel: [
       'Lees van links naar rechts: elk teken is een kruispunt.',
-      'Het bolletje is het kruispunt. Je komt altijd van onderen.',
+      'Het bolletje is waar je vandaan komt, onderaan. Waar het lijntje ophoudt, is het kruispunt.',
       'De pijl is de weg die je neemt. De stompe streepjes zijn de wegen die je laat liggen.',
-      'Zo doen ze het in Nederland. In Vlaanderen is het bolletje vaak de plek waar je vandaan komt.',
+    ],
+  },
+  bolletjes: {
+    titel: 'Bolletjesroute', noorden: true,
+    codeer: (route) => eenPerStap(route, (stap) => {
+      const streek = wind16(stap.wegen[stap.gekozen].peiling);
+      return { streek, peiling: STREKEN16.indexOf(streek) * 22.5 };
+    }),
+    lees: (codes, stappen) => stappen.map((stap, i) => dichtstbij(stap.wegen, codes.items[i].peiling, 15, 'peiling')),
+    uitleg: (codes, i) => `Bij kruispunt ${i + 1} zeggen de bolletjes ${codes.items[i].streek} (${voluit16(codes.items[i].streek)}). Neem de weg die die kant op loopt.`,
+    sleutel: [
+      'Elk stapeltje is een kruispunt. Lees ze van links naar rechts.',
+      'Een bolletje met een streepje is een hoofdrichting: streepje omhoog is noord, naar rechts oost, omlaag zuid, naar links west.',
+      'Lees een stapeltje van onder naar boven: zuid en dan oost is ZO, noord, noord en west is NNW.',
+      'Op het kruispunt neem je de weg die in die windrichting loopt. Je kompas vertelt waar die is.',
     ],
   },
   windrichting: {
@@ -227,7 +242,7 @@ export const TECHNIEKEN = {
         let t = s + 1;
         while (t < K && gekozenSoort(route.stappen[t]) === 'rechtdoor') t++;
         const streek = wind16(route.stappen[s].wegen[route.stappen[s].gekozen].peiling);
-        items.push({ streek, peiling: (['N', 'NNO', 'NO', 'ONO', 'O', 'OZO', 'ZO', 'ZZO', 'Z', 'ZZW', 'ZW', 'WZW', 'W', 'WNW', 'NW', 'NNW'].indexOf(streek)) * 22.5,
+        items.push({ streek, peiling: STREKEN16.indexOf(streek) * 22.5,
           streepjes: t < K ? t - s : K - s - 1, laatste: t >= K, van: s });
         for (let j = s; j < t; j++) perStap.push(items.length - 1);
         s = t;
@@ -424,7 +439,7 @@ export const TECHNIEKEN = {
 };
 
 /** The techniques in the order of the chips. */
-export const VOLGORDE = ['kruispunten', 'noordpijl', 'bolletje-pijltje', 'windrichting', 'stripkaart', 'ogen', 'kralen', 'knopen', 'tijden', 'rll', 'beschrijving'];
+export const VOLGORDE = ['kruispunten', 'noordpijl', 'bolletje-pijltje', 'bolletjes', 'windrichting', 'stripkaart', 'ogen', 'kralen', 'knopen', 'tijden', 'rll', 'beschrijving'];
 
 /** Write a route down in a technique. */
 export const codeer = (techniek, route, net) => TECHNIEKEN[techniek].codeer(route, net);

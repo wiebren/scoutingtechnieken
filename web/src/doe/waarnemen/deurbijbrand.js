@@ -10,8 +10,8 @@ import './deurbijbrand.css';
 const STAPPEN = [
   { kort: 'Kijk', tekst: 'Kijk eerst, zonder de deur aan te raken. Komt er rook langs de randen of onder de deur door? Dan blijft hij dicht.' },
   { kort: 'Voel', tekst: 'Voel met de rug van je hand aan de deur, van boven naar beneden en langs de randen, en aan de klink. Is iets warm? Laat de deur dicht: daarachter brandt het.' },
-  { kort: 'Laag', tekst: 'Alles koud? Ga laag zitten, naast de deur, met je gezicht ervan af. Draait de deur naar je toe, zet dan je voet ertegen. Dan zwaait hij niet ineens open.' },
-  { kort: 'Kier', tekst: 'Doe de deur een klein stukje open en wacht even. Kijk eerst boven bij de deur, dan laag de ruimte in. Zie je rook of vlammen? Meteen dicht.' },
+  { kort: 'Laag', tekst: 'Alles koud? Ga laag zitten, op je hurken of op één knie, met je gezicht van de deur af. Draait de deur naar je toe, zoals hier, ga dan vóór de deur zitten: dan zit de deur tussen jou en de kier. Zet je voet een paar centimeter voor de deur, aan de kant van de klink. Dan zwaait hij niet ineens open.' },
+  { kort: 'Kier', tekst: 'Doe de deur langzaam open, tot hij tegen je voet komt, en wacht vijf tellen. Kijk eerst boven bij de deur, dan laag de ruimte in. Zie je rook of vlammen? Meteen dicht.' },
   { kort: 'Roep', tekst: 'Roep: „Is daar iemand?” Hoor je niets, doe de deur dan weer dicht. Ga nooit een ruimte met rook in.' },
   { kort: 'Dicht', tekst: 'Deur dicht, en naar buiten. Doe alle deuren achter je dicht. Zeg tegen de leiding of de brandweer wie er misschien nog binnen is.' },
 ];
@@ -24,11 +24,13 @@ const staand = (x) => s('g', { class: 'bd-lijf' },
   s('path', { d: `M${x} 86 V134 M${x} 134 L${x - 9} ${VLOER} M${x} 134 L${x + 9} ${VLOER} M${x} 94 L${x + 12} 124` }),
   s('circle', { cx: x, cy: 74, r: 10, class: 'huid' }));
 
-/** A scout crouching to the right of the door, one hand on the handle (at klinkX), a foot against the door. */
+/** A scout on one knee in front of the door, on the hinge side, so the door is between them and the gap that opens
+ *  on the handle side; one hand on the handle (at klinkX), the other foot a little in front of the door's edge, so it
+ *  cannot swing open at once; the face turned away from the gap. */
 const gehurkt = (klinkX) => s('g', { class: 'bd-lijf' },
-  s('path', { d: `M236 146 L246 170 L232 ${VLOER} M246 170 L216 176 L200 ${VLOER - 2} M238 152 L${klinkX + 4} 126` }),
-  s('circle', { cx: 232, cy: 136, r: 10, class: 'huid' }),
-  s('path', { d: 'M241 134 h3', class: 'lijn dun' }));   // looking away from the door
+  s('path', { d: `M146 138 L150 160 L136 170 L140 ${VLOER} M150 160 L172 168 L188 ${VLOER - 1} M148 144 L${klinkX - 2} 126` }),
+  s('circle', { cx: 145, cy: 128, r: 10, class: 'huid' }),
+  s('path', { d: 'M136 127 h-3', class: 'lijn dun' }));   // looking away from the door's edge
 
 function tekening(stap) {
   const delen = [s('rect', { x: 0, y: 0, width: 320, height: VLOER, class: 'bd-muur' }), s('rect', { x: 0, y: VLOER, width: 320, height: 18, class: 'bd-vloer' })];
@@ -57,10 +59,13 @@ function tekening(stap) {
   }
   if (stap >= 2 && stap <= 4) delen.push(gehurkt(open ? DR - 26 : DR - 10));
   if (open) {
-    delen.push(s('path', { d: 'M224 132 L186 56 M224 134 L186 170', class: 'zicht' }));
+    delen.push(s('path', { d: 'M156 124 L186 56 M156 132 L186 170', class: 'zicht' }));
     delen.push(s('text', { x: 254, y: 40, 'text-anchor': 'middle', class: 'klein' }, stap === 3 ? 'eerst boven, dan laag' : ''));
   }
-  if (stap === 2) delen.push(s('text', { x: 262, y: 110, 'text-anchor': 'middle', class: 'klein' }, 'voet ertegen'));
+  if (stap === 2) {
+    delen.push(s('text', { x: 262, y: 100, 'text-anchor': 'middle', class: 'klein' }, 'laag, vóór de deur'));
+    delen.push(s('text', { x: 262, y: 114, 'text-anchor': 'middle', class: 'klein' }, 'voet bij de klinkkant'));
+  }
   if (stap === 4) {
     delen.push(s('path', { d: 'M214 24 h96 v30 h-56 l-12 12 l2 -12 h-30 z', class: 'bd-ballon' }));
     delen.push(s('text', { x: 262, y: 44, 'text-anchor': 'middle', class: 'klein' }, 'Is daar iemand?'));

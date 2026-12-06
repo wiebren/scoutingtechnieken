@@ -333,31 +333,34 @@ export default {
     d += '<rect x="20" y="150" width="200" height="12" rx="3" class="vol"/><path d="M60 150 h80" stroke="#333" stroke-width="3"/>';
     d += '<path d="M50 120 h140 l-8 30 h-124 z" fill="#5b6066"/><path d="M190 128 h50" stroke="#3a3d42" stroke-width="7" stroke-linecap="round"/>';
     d += '<path d="M64 120 Q70 80 88 98 Q96 60 112 92 Q124 54 136 94 Q150 72 158 102 Q168 88 176 120 Z" fill="#f08a1c"/><path d="M84 120 Q96 96 108 108 Q118 88 128 110 Q140 98 150 120Z" fill="#ffd34d"/>';
-    // the lid, held as a shield, sliding over the pan from the front
-    d += '<g transform="rotate(-24 120 92)"><ellipse cx="120" cy="92" rx="66" ry="10" fill="#9aa3ab" stroke="#5d656c" stroke-width="1.5"/><rect x="112" y="78" width="16" height="6" rx="3" fill="#3a3d42"/></g>';
-    d += '<path d="M200 60 q-20 6 -34 22" class="lijn dik accent-lijn"/><path d="M168 74 l-3 10 l10 -3" class="lijn dik accent-lijn"/>';
+    // the lid held as a shield between you (on the right) and the fire: its lower edge on the near rim of the pan, the
+    // knob towards you; from there you tip it away from you over the pan
+    // as wide as the pan
+    d += '<g transform="translate(152 64) rotate(57)"><ellipse cx="0" cy="0" rx="70" ry="9" fill="#9aa3ab" stroke="#5d656c" stroke-width="1.5"/><rect x="-9" y="-15" width="18" height="6" rx="3" fill="#3a3d42"/></g>';
+    d += '<path d="M106 10 q-24 0 -40 22" class="lijn dik accent-lijn"/><path d="M62 22 l3 11 l9 -6" class="lijn dik accent-lijn"/>';
     d += tekst(214, 50, 'vuur uit, deksel erop', { maat: 11, anker: 'start', klasse: 'vet accent-tekst' });
     // no water
     d += '<g transform="translate(300 118)"><path d="M-16 -30 h32 l-4 44 h-24 z" fill="#b9dcf0" stroke="#3a6ea5" stroke-width="1.5"/><path d="M-24 -38 L24 22 M24 -38 L-24 22" stroke="#d7262b" stroke-width="5" stroke-linecap="round"/></g>';
     d += tekst(300, 166, 'nooit water', { maat: 11, klasse: 'vet rood-tekst' });
-    return svg(380, 190, 'Vlam in de pan: zet het vuur uit en schuif een deksel over de pan, als een schild voor je. Nooit water erop', d);
+    return svg(380, 190, 'Vlam in de pan: zet het vuur uit en houd het deksel als een schild voor je, zet het op de rand van de pan en kantel het van je af over de pan. Nooit water erop', d);
   },
   'stop-verdwaald': () => {
     const tegels = [
-      ['S', 'Stop', 'blijf staan', '<path d="M-14 -6 h28 v-10 l-4 -2 v8 M-14 -6 v-14 l4 -2 v14 M-8 -6 v-18 l4 -1 v19 M-2 -6 v-18 l4 -1 v19 M-14 -6 Q-14 14 0 14 Q14 14 14 -6" class="lijn"/>'],
-      ['T', 'Denk na', 'waar was het goed?', '<circle cx="0" cy="-4" r="15" class="lijn"/>' + tekst(0, 4, '?', { maat: 22, klasse: 'vet accent-tekst' })],
-      ['O', 'Kijk rond', 'kaart, borden, mensen', '<path d="M-18 -4 Q0 -20 18 -4 Q0 12 -18 -4Z" class="lijn"/><circle cx="0" cy="-4" r="6" class="accent"/>'],
-      ['P', 'Plan', 'kies dan pas', '<rect x="-16" y="-18" width="32" height="28" rx="2" class="vlak2 lijn"/><path d="M-10 6 Q-4 -6 4 -2 T12 -14" class="lijn rood-lijn" stroke-dasharray="3 2"/><circle cx="12" cy="-14" r="2.5" class="rood"/>'],
+      ['S', 'Stop', ['blijf staan'], '<path d="M-14 -6 h28 v-10 l-4 -2 v8 M-14 -6 v-14 l4 -2 v14 M-8 -6 v-18 l4 -1 v19 M-2 -6 v-18 l4 -1 v19 M-14 -6 Q-14 14 0 14 Q14 14 14 -6" class="lijn"/>'],
+      ['T', 'Denk na', ['waar was het', 'nog goed?'], '<circle cx="0" cy="-4" r="15" class="lijn"/>' + tekst(0, 4, '?', { maat: 22, klasse: 'vet accent-tekst' })],
+      ['O', 'Kijk rond', ['kaart, borden,', 'mensen'], '<path d="M-18 -4 Q0 -20 18 -4 Q0 12 -18 -4Z" class="lijn"/><circle cx="0" cy="-4" r="6" class="accent"/>'],
+      ['P', 'Plan', ['kies dan pas', 'wat je doet'], '<rect x="-16" y="-18" width="32" height="28" rx="2" class="vlak2 lijn"/><path d="M-10 6 Q-4 -6 4 -2 T12 -14" class="lijn rood-lijn" stroke-dasharray="3 2"/><circle cx="12" cy="-14" r="2.5" class="rood"/>'],
     ];
     let d = '';
     tegels.forEach(([letter, naam, onder, ikoon], i) => {
       const x = 4 + i * 94;
-      d += `<rect x="${x}" y="4" width="88" height="132" rx="10" class="vlak2"/>`;
+      d += `<rect x="${x}" y="4" width="88" height="144" rx="10" class="vlak2"/>`;
       d += tekst(x + 44, 32, letter, { maat: 24, klasse: 'vet accent-tekst' });
       d += `<g transform="translate(${x + 44} 70)">${ikoon}</g>`;
-      d += tekst(x + 44, 108, naam, { maat: 12, klasse: 'vet' }) + tekst(x + 44, 124, onder, { maat: 9 });
+      d += tekst(x + 44, 108, naam, { maat: 12, klasse: 'vet' });
+      onder.forEach((regel, j) => { d += tekst(x + 44, 124 + j * 13, regel, { maat: 9.5 }); });
     });
-    return svg(380, 140, 'STOP als je verdwaald bent: Stop, blijf staan. Denk na: waar was het nog goed? Kijk rond: kaart, borden, mensen. Plan: kies dan pas wat je doet', d);
+    return svg(380, 152, 'STOP als je verdwaald bent: Stop, blijf staan. Denk na: waar was het nog goed? Kijk rond: kaart, borden, mensen. Plan: kies dan pas wat je doet', d);
   },
 
   'zichtbaar-nacht': () => {
@@ -382,7 +385,7 @@ export default {
   'regel-van-drie': () => {
     const tegels = [
       ['3 minuten', 'zonder lucht', '<path d="M-18 -10 h22 q8 0 8 -6 t-8 -6 M-18 0 h30 q8 0 8 6 t-8 6 M-18 -5 h12" class="lijn blauw-lijn" stroke-width="2.4" stroke-linecap="round"/>'],
-      ['3 uur', 'zonder beschutting', '<path d="M-20 12 L0 -20 L20 12Z" class="accent-licht"/><path d="M-20 12 L0 -20 L20 12 M0 -20 V12 M-26 12 H26" class="lijn"/>'],
+      ['3 uur', ['zonder', 'beschutting'], '<path d="M-20 12 L0 -20 L20 12Z" class="accent-licht"/><path d="M-20 12 L0 -20 L20 12 M0 -20 V12 M-26 12 H26" class="lijn"/>'],
       ['3 dagen', 'zonder water', '<path d="M0 -22 Q16 0 12 8 A12 12 0 0 1 -12 8 Q-16 0 0 -22Z" class="blauw"/>'],
       ['3 weken', 'zonder eten', '<circle cx="-4" cy="2" r="13" class="rood"/><circle cx="6" cy="2" r="13" class="rood"/><path d="M1 -10 q2 -8 8 -10" class="lijn" stroke-width="2"/>'],
     ];
@@ -391,7 +394,9 @@ export default {
       const x = 4 + i * 94;
       d += `<rect x="${x}" y="4" width="88" height="112" rx="10" class="vlak2"/>`;
       d += `<g transform="translate(${x + 44} 40)">${ikoon}</g>`;
-      d += tekst(x + 44, 84, tijd, { maat: 12.5, klasse: 'vet' }) + tekst(x + 44, 101, wat, { maat: 9.5 });
+      const regels = [wat].flat();
+      d += tekst(x + 44, 84 - (regels.length - 1) * 6, tijd, { maat: 12.5, klasse: 'vet' });
+      regels.forEach((r, j) => { d += tekst(x + 44, 101 - (regels.length - 1) * 6 + j * 12, r, { maat: 9.5 }); });
     });
     d += '<path d="M20 130 H356 M348 124 l8 6 l-8 6" class="lijn stil"/>' + tekst(20, 146, 'eerst', { maat: 10, anker: 'start', klasse: 'stil' }) + tekst(360, 146, 'als laatste', { maat: 10, anker: 'end', klasse: 'stil' });
     return svg(380, 152, 'De regel van drie: 3 minuten zonder lucht, 3 uur zonder beschutting, 3 dagen zonder water, 3 weken zonder eten. Wat links staat, komt eerst', d);

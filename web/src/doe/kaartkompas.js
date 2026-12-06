@@ -1,8 +1,8 @@
 // The compass on a real map (the TOP25 sample of the Soester Duinen, north up). Three opdrachten:
 // - greep 3: lay the compass from you to your goal, turn the housing to the north-south lines of the map, read the
 //   course;
-// - greep 4: a bearing is set; lay the compass on your spot and turn it to the north-south lines, and the line to
-//   what you saw appears;
+// - greep 4: a bearing is set; lay a corner of the plate on your spot and turn it to the north-south lines, and the
+//   line to what you saw appears;
 // - orienteren: turn the map (with the compass on it) until the needle points to the top of the map.
 import { h } from '../dom.js';
 import { actie, acties } from './knoppen.js';
@@ -13,6 +13,8 @@ import './kaartkompas.css';
 const KAART = 'kaarten/top25-soester-duinen.webp';
 const [W, H] = [800, 560];
 const SCHAAL = 0.9;                               // of the compass on the map
+const RAND = 66;                                  // from the centre of the housing to a long edge of the plate
+const HOEK = [-RAND, 128];                        // greep 4: the spot on the edge, just above the round corner, that lies on you
 const RASTER = [280, 680];                        // the north-south lines of the RD grid in the picture (x = 149, 150 km)
 
 const peiling = ([ax, ay], [bx, by]) => norm((Math.atan2(bx - ax, -(by - ay)) * 180) / Math.PI);
@@ -94,8 +96,8 @@ export default function kaartkompas({ greep = 3 } = {}) {
 
   // -- drawing and checking
   function teken() {
-    const [mx, my] = midden;
     if (orienteren) {
+      const [mx, my] = midden;
       kaartGroep.setAttribute('transform', `rotate(${p(kaartHoek)} ${mx} ${my})`);
       kompasGroep.setAttribute('transform', `translate(${mx} ${my}) scale(${SCHAAL})`);
       naald.setAttribute('transform', `translate(${mx} ${my}) scale(${SCHAAL})`);
@@ -110,6 +112,11 @@ export default function kaartkompas({ greep = 3 } = {}) {
       return;
     }
 
+    if (greep === 4) {                                         // the plate turns around its corner on your spot
+      const a = (plaat * Math.PI) / 180; const [hx, hy] = HOEK.map((v) => v * SCHAAL);
+      midden = [jij[0] - (hx * Math.cos(a) - hy * Math.sin(a)), jij[1] - (hx * Math.sin(a) + hy * Math.cos(a))];
+    }
+    const [mx, my] = midden;
     kompasGroep.setAttribute('transform', `translate(${p(mx)} ${p(my)}) rotate(${p(plaat)}) scale(${SCHAAL})`);
     huis.setAttribute('transform', `rotate(${-koers})`);
     naald.setAttribute('transform', `translate(${p(mx)} ${p(my)}) scale(${SCHAAL})`);
@@ -164,7 +171,9 @@ export default function kaartkompas({ greep = 3 } = {}) {
       for (let keer = 0; ; keer++) {
         jij = [willekeurig(90, W - 90), willekeurig(80, H - 60)];
         doel = [willekeurig(90, W - 90), willekeurig(80, H - 60)];
-        midden = [(jij[0] + doel[0]) / 2, (jij[1] + doel[1]) / 2];
+        // the housing beside the line, so that one long edge of the plate lies on it once the compass is turned
+        // to the course
+        midden = pol((jij[0] + doel[0]) / 2, (jij[1] + doel[1]) / 2, RAND * SCHAAL, peiling(jij, doel) + (Math.random() < 0.5 ? 90 : -90));
         if (Math.hypot(doel[0] - jij[0], doel[1] - jij[1]) < 280) continue;
         if (!z || keer > 400 || zijde(omvat(nodig())) <= z[0]) break;
       }
@@ -204,7 +213,7 @@ export default function kaartkompas({ greep = 3 } = {}) {
   // what should be in view: in greep 3 both points and the housing; in greep 4 the compass, and once the line is
   // there also the tower (only then, or the view would give away where it is)
   const nodig = () => (greep === 3 ? [vak(jij), vak(doel), vak(midden, 80)]
-    : gelukt ? [vak(jij), vak(jij, 75), vak(gezien)] : [vak(jij, 150)]);
+    : gelukt ? [vak(jij), vak(midden, 80), vak(gezien)] : [vak(jij), vak(midden, 80)]);
   const omvat = (vakken) => vakken.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
   const zijde = (b) => Math.max(b[2] - b[0], b[3] - b[1]);
   const tussen = (v, min, max) => Math.min(max, Math.max(min, v));
@@ -271,7 +280,7 @@ export default function kaartkompas({ greep = 3 } = {}) {
     return pt.matrixTransform(svg.getScreenCTM().inverse());
   };
   const hoekVan = (e) => {
-    const { x, y } = naarSvg(e); const [mx, my] = midden;
+    const { x, y } = naarSvg(e); const [mx, my] = greep === 4 ? jij : midden;      // greep 4 turns around your spot
     return { hoek: (Math.atan2(x - mx, -(y - my)) * 180) / Math.PI, afstand: Math.hypot(x - mx, y - my) };
   };
   svg.addEventListener('pointerdown', (e) => {

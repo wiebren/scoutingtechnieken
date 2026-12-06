@@ -89,7 +89,7 @@ function semafoorCijfers() {
 /** Vreede: 5 x 5, the marked right arm (on your left) down the side, the left arm along the top. */
 function vreedeTabel() {
   const s = 0.5;
-  const [w, h] = [BREED * s, HOOG * s + 14];
+  const [w, h] = [BREED * s, HOOG * s + 17];
   const [x0, y0] = [44, 30];
   let uit = tekst(x0 + 2.5 * w, 12, 'linkerarm, stand 0 tot 4 →', { maat: 11, klasse: 'stil' });
   for (let k = 0; k < 5; k++) uit += tekst(x0 + k * w + w / 2, 26, String(k), { maat: 12, klasse: 'vet stil' });
@@ -100,7 +100,7 @@ function vreedeTabel() {
       const y = y0 + r * h;
       if ((r + k) % 2 === 0) uit += `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${h - 2}" rx="5" class="vlak2"/>`;
       uit += pop({ links: VREEDE_HOEK.links[r], rechts: VREEDE_HOEK.rechts[k], x, y, schaal: s, soort: 'vreede' });
-      uit += tekst(x + w / 2, y + h - 4, VREEDE[r][k] === 'rust' ? 'rust' : vreedeNaam(VREEDE[r][k]), { maat: 12, klasse: 'vet' });
+      uit += tekst(x + w / 2, y + h - 6, VREEDE[r][k] === 'rust' ? 'rust' : vreedeNaam(VREEDE[r][k]), { maat: 12, klasse: 'vet' });
     }
   }
   uit += `<text x="12" y="${y0 + 2.5 * h}" class="tekst stil" font-size="11" text-anchor="middle" transform="rotate(-90 12 ${y0 + 2.5 * h})">rechterarm (rood), stand 0 tot 4</text>`;

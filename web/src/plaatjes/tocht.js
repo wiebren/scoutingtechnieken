@@ -53,12 +53,15 @@ function kruispunt(cx, cy, R, takken, keuze, { noord = null, pen = true } = {}) 
   return uit;
 }
 
-/** A bolletje-pijltje sign: the dot is the crossing, the arrow the road to take, stubs the roads you leave. */
+/** A bolletje-pijltje sign with the crossing at (cx, cy): the dot at the end of the leg below it is where you come
+ * from, the arrow the road to take, stubs the roads you leave. */
 function bolletjePijltje(cx, cy, keuze, laten, lengte = 24) {
-  let uit = laten.map((g) => { const [x, y] = pol(cx, cy, lengte * 0.5, g); return `<path d="M${cx} ${cy}L${x} ${y}" class="tw-pen"/>`; }).join('');
+  const van = r1(cy + lengte * 0.75);
+  let uit = `<path d="M${cx} ${van}V${cy}" class="tw-pen"/>`;
+  uit += laten.map((g) => { const [x, y] = pol(cx, cy, lengte * 0.5, g); return `<path d="M${cx} ${cy}L${x} ${y}" class="tw-pen"/>`; }).join('');
   const [ex, ey] = pol(cx, cy, lengte, keuze);
   uit += pijl(cx, cy, ex, ey, { klasse: 'tw-pen', punt: 9 });
-  return `${uit}<circle cx="${cx}" cy="${cy}" r="5" class="telefoon"/>`;
+  return `${uit}<circle cx="${cx}" cy="${van}" r="5" class="telefoon"/>`;
 }
 
 /** A stripkaart from (x, bottom) up to (x, top): stappen = [{ links, rechts }] at equal distances. */
@@ -136,12 +139,12 @@ function kruispuntenroute({ noord = false } = {}) {
 function bolletjePijltjeRoute() {
   let uit = voorbeeldKaart(30, 0);
   VOORBEELD.forEach(({ koers, wegen, keuze }, i) => {
-    const cx = 75 + i * 70; const cy = 250;
+    const cx = 75 + i * 70; const cy = 244;
     uit += bolletjePijltje(cx, cy, rel(keuze, koers), wegen.filter((g) => g !== keuze).map((g) => rel(g, koers)));
     uit += tekst(cx, 290, i + 1, { maat: 11, klasse: 'stil' });
   });
   uit += pijl(40, 304, 320, 304, { klasse: 'tw-pen dun', punt: 7 }) + tekst(180, 300, 'lees van links naar rechts', { maat: 10, klasse: 'stil' });
-  return svg(360, 312, 'Bolletje-pijltje: de kaart met de route, en daaronder vier tekens. 1: rechtsaf, 2: rechtdoor met een weg rechts, 3: linksaf, 4: schuin rechts', uit);
+  return svg(360, 312, 'Bolletje-pijltje: de kaart met de route, en daaronder vier tekens, elk van het bolletje onderaan naar het kruispunt en dan de pijl. 1: rechtsaf, 2: rechtdoor met een weg rechts, 3: linksaf, 4: schuin rechts', uit);
 }
 
 function stripkaartRoute() {
@@ -579,7 +582,7 @@ function steenman() {
 function overzicht() {
   let uit = voorbeeldKaart(0, 0, 0.7);
   uit += tekst(222, 14, 'bolletje-pijltje', { maat: 10, anker: 'start', klasse: 'stil' });
-  VOORBEELD.forEach(({ koers, wegen, keuze }, i) => { uit += bolletjePijltje(236 + i * 34, 50, rel(keuze, koers), wegen.filter((g) => g !== keuze).map((g) => rel(g, koers)), 18); });
+  VOORBEELD.forEach(({ koers, wegen, keuze }, i) => { uit += bolletjePijltje(236 + i * 34, 44, rel(keuze, koers), wegen.filter((g) => g !== keuze).map((g) => rel(g, koers)), 18); });
   uit += tekst(222, 92, 'breuken', { maat: 10, anker: 'start', klasse: 'stil' }) + tekst(222, 112, '3/4 · 1/3 · 1/3 · 2/3', { maat: 13, anker: 'start', klasse: 'vet' });
   uit += tekst(222, 138, 'ogen', { maat: 10, anker: 'start', klasse: 'stil' });
   ['rechts', 'op', 'links', 'rechts'].forEach((k, i) => { uit += `<g transform="translate(${238 + i * 34} 160) scale(0.62)">${gezicht(0, 0, k)}</g>`; });
@@ -744,11 +747,11 @@ function herstelcodes() {
   ];
   let uit = '';
   TEGELS.forEach(([code, betekenis, teken], i) => {
-    const x = (i % 3) * 110; const y = Math.floor(i / 3) * 128;
-    uit += `<rect x="${x + 3}" y="${y + 3}" width="104" height="122" rx="8" class="vlak2"/><g transform="translate(${x} ${y})">${teken}</g>`;
+    const x = (i % 3) * 110; const y = Math.floor(i / 3) * 136;
+    uit += `<rect x="${x + 3}" y="${y + 3}" width="104" height="130" rx="8" class="vlak2"/><g transform="translate(${x} ${y})">${teken}</g>`;
     uit += tekst(x + 55, y + 104, code, { maat: 15, klasse: 'vet' }) + regels(x + 55, y + 117, betekenis, { maat: 9.5 }, 10);
   });
-  return svg(330, 256, 'Herstelcodes als tekening: HK hier keren; 1R de eerste weg rechts; 2R de tweede weg rechts; ER aan het einde van de weg rechtsaf; VR rechtsaf de voorrangsweg op; VO de voorrangsweg oversteken', uit);
+  return svg(330, 272, 'Herstelcodes als tekening: HK hier keren; 1R de eerste weg rechts; 2R de tweede weg rechts; ER aan het einde van de weg rechtsaf; VR rechtsaf de voorrangsweg op; VO de voorrangsweg oversteken', uit);
 }
 
 function natuurspoor() {

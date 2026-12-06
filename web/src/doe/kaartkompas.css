@@ -20,6 +20,7 @@
 .kkk-punt text { fill: #17211b; font-size: 22px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 5px; }
 .kkk-kompas .kk-plaat-vlak { fill: rgb(255 255 255 / 0.55); }
 .kkk-naald { opacity: 0.9; }
+.kkk-svg .kkk-naald { transition: none; }              /* it moves along with the plate (greep 4), not after it */
 
 .kkk-grond { fill: var(--zacht); }
 .kkk-rand { fill: none; stroke: var(--lijn-sterk); stroke-width: 2; }

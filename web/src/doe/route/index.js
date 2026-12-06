@@ -7,6 +7,7 @@ const loop = (titel, techniek) => ({ titel, laad, opties: { techniek } });
 export default {
   'route-kruispunten': loop('Loop een kruispuntenroute', 'kruispunten'),
   'route-bolletje-pijltje': loop('Loop een bolletje-pijltjeroute', 'bolletje-pijltje'),
+  'route-bolletjes': loop('Loop een bolletjesroute', 'bolletjes'),
   'route-bolletje-windrichting': loop('Loop bolletje-pijltje met windrichting', 'windrichting'),
   'route-noordpijl': loop('Loop een kruispunten-noordpijlroute', 'noordpijl'),
   'route-stripkaart': loop('Loop een stripkaart', 'stripkaart'),

@@ -809,7 +809,7 @@ function vallendeSterren() {
     const [x1, y1] = pol(rad[0], rad[1], a, g); const [x2, y2] = pol(rad[0], rad[1], a + l, g);
     uit += `<path d="M${x1} ${y1} L${x2} ${y2}" class="w-meteoor"/><circle cx="${x2}" cy="${y2}" r="1.6" class="ster"/>`;
   }
-  uit += `<path d="M${rad[0] - 12} ${rad[1] - 12} L58 186" class="w-radiantlijn"/><rect x="8" y="176" width="150" height="20" rx="4" class="w-nachtvlak"/><text x="14" y="190" class="w-nachttekst vet" font-size="11">hier lijken ze vandaan te komen</text>`;
+  uit += `<path d="M${rad[0] - 12} ${rad[1] - 12} L58 186" class="w-radiantlijn"/><rect x="8" y="176" width="184" height="20" rx="4" class="w-nachtvlak"/><text x="14" y="190" class="w-nachttekst vet" font-size="11">hier lijken ze vandaan te komen</text>`;
   return svg(320, 200, 'Een meteorenzwerm: de sporen van de vallende sterren lijken allemaal uit één punt aan de hemel te komen, de radiant.', uit);
 }
 

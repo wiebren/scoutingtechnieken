@@ -54,11 +54,15 @@ export default function windroos({ n = 16 } = {}) {
     const [tx, ty] = pol(rang === 3 ? 158 : 162, g);
     const tekst = s('text', { x: p(tx), y: p(ty), class: `wr-naam${rang ? '' : ' hoofd'}`, 'text-anchor': 'middle', 'dominant-baseline': 'central',
       'font-size': [17, 14, 13, 11][rang] }, naam);
+    // in Benoemen the point asked gets a question mark where its name would be
+    const [vx, vy] = pol(160, g);
+    const vraagteken = s('g', { class: 'wr-vraagteken' }, s('circle', { cx: p(vx), cy: p(vy), r: 13 }),
+      s('text', { x: p(vx), y: p(vy), 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 17 }, '?'));
     return s('g', { class: `wr-punt${rang ? '' : ' hoofd'}${naam === 'N' ? ' noord' : ''}` },
       s('path', { d: `M${p(t1x)} ${p(t1y)}L${p(t2x)} ${p(t2y)}`, class: 'wr-streep' }),
       s('path', { d: `M${p(lx)} ${p(ly)}L${p(px)} ${p(py)}L${C} ${C}z`, class: 'wr-links' }),
       s('path', { d: `M${p(rx)} ${p(ry)}L${p(px)} ${p(py)}L${C} ${C}z`, class: 'wr-rechts' }),
-      tekst);
+      tekst, vraagteken);
   });
   roos.append(...groepen, s('circle', { cx: C, cy: C, r: 4, class: 'wr-as' }));
   const svg = s('svg', { viewBox: '0 0 360 360', class: 'wr-svg', role: 'img' }, roos);
@@ -92,6 +96,9 @@ export default function windroos({ n = 16 } = {}) {
     });
     score.replaceChildren(...(gevraagd ? [h('span', 'Goed: ', h('strong', `${goed} van ${gevraagd}`))] : []));
     svg.classList.toggle('wijzen', modus === 'wijs' && !klaar);
+    svg.classList.toggle('vraagt', modus === 'benoem' && !klaar);
+    // the point asked on top of the others, so its outline is not hidden under its neighbours
+    if (modus === 'benoem' && !klaar && vraag != null) roos.insertBefore(groepen[vraag], roos.lastChild);
     svg.classList.toggle('bekijken', modus === 'bekijk');
   }
 

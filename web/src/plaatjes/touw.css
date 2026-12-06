@@ -90,3 +90,10 @@
 .plaatje .tw-vlam { fill: #f08c1a; }
 .plaatje .tw-vlam-binnen { fill: #ffd23f; }
 .plaatje .tw-smelt { fill: var(--tw-a-rand); }
+.plaatje .tw-garen-knop { fill: var(--tw-garen); stroke: var(--tw-garen-rand); stroke-width: 1; }
+.plaatje .tw-metaal-binnen { fill: color-mix(in srgb, var(--tw-ring-rand) 70%, var(--tw-ring)); }
+.plaatje .tw-nummer { fill: var(--paneel); stroke: var(--accent); stroke-width: 1.4; }
+.plaatje .tw-garenlijn { fill: none; stroke: var(--tw-a-rand); stroke-width: 0.7; opacity: 0.3; }
+.plaatje .tw-kabel-touw { fill: var(--tw-a); }
+.plaatje .tw-kabel-rand { fill: none; stroke: var(--tw-a-rand); stroke-width: 1.6; }
+.plaatje .tw-kabel-streng { fill: url(#tw-kabel-lens); stroke: var(--tw-a-rand); stroke-width: 0.7; stroke-opacity: 0.6; }

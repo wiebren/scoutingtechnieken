@@ -177,11 +177,10 @@ export default [
     plaatje: 'tocht-bolletje-pijltje',
     doe: 'route-bolletje-pijltje',
     uitleg: [
-      'Per kruispunt een tekentje. Het bolletje is het kruispunt, de pijl de weg die je neemt. Je komt altijd van onderen, dus een pijl recht omhoog is rechtdoor.',
+      'Per kruispunt een tekentje. Het bolletje is waar je vandaan komt: van daar loopt een lijntje omhoog naar het kruispunt, en de pijl is de weg die je daar neemt. Je komt altijd van onderen, dus een pijl recht omhoog is rechtdoor.',
       'Vaak staan de wegen die je laat liggen erbij als korte, stompe streepjes. Dan kun je controleren of het kruispunt klopt.',
       'Lees de tekentjes van links naar rechts, zoals een zin.',
     ],
-    letOp: 'Zo gaat het in Nederland. In Vlaanderen betekent het bolletje vaak de plek waar je vandaan komt. Vraag het als je twijfelt.',
     naar: [{ blad: 'kruispuntenroute' }, { blad: 'stripkaart' }, { blad: 'bolletje-pijltje-windrichting' }, { blad: 'rally-bol-pijl' }] },
   { id: 'bolletje-pijltje-windrichting', naam: 'Bolletje-pijltje met windrichting', ook: ['bolletje-pijltje met kompas', 'BP met windrichting'], groep: 'kruispunt', bron: 'NAV §2b',
     plaatje: 'tocht-bolletje-windrichting',
@@ -195,6 +194,7 @@ export default [
     naar: [{ blad: 'bolletje-pijltje' }, { blad: 'bolletjesroute' }, { blad: 'windrichtingen-16' }] },
   { id: 'bolletjesroute', naam: 'Bolletjesroute', ook: ['bolletje-streepjeroute', 'BS-route', 'bolletje-bolletjeroute'], groep: 'kruispunt', bron: 'REG §2',
     plaatje: 'tocht-bolletjesroute',
+    doe: 'route-bolletjes',
     uitleg: [
       'Per kruispunt een paar bolletjes met een streepje. Het streepje wijst een hoofdrichting aan: omhoog noord, naar rechts oost, omlaag zuid, naar links west. Samen vormen ze de windrichting van de weg die je neemt.',
       'Lees de bolletjes van onder naar boven. Zuid en dan oost is ZO (zuidoost). Noord, noord en west is NNW (noordnoordwest).',

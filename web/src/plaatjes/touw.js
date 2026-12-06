@@ -252,10 +252,12 @@ export function stukTouw(punten, soort = 'a', dik = 11, { begin, eind, dicht } =
 }
 
 /** A straight piece of laid rope from x1 to x2 at height y: the band and the lines between the strands. `slag` 1
- *  gives the usual right-hand lay (seen lying down: \), -1 the other way (/). */
-export function geslagen(x1, x2, y, dik, soort = 'a', slag = 1, { eind } = {}) {
-  let uit = band({ soort, dik, eind }, [{ x: x1, y }, { x: x2, y }], { begin: false, eind: true });
-  const stap = dik * 0.62; const schuin = dik * 0.42 * slag; const h = dik / 2 - 1.6;
+ *  gives the usual right-hand lay (seen lying down: \), -1 the other way (/). `steil` > 1 lays the lines more along
+ *  the rope (less twist), `dicht` > 1 draws more of them (more parts side by side). `alleenLijnen`: only those lines,
+ *  to draw them again over something laid on the band. */
+export function geslagen(x1, x2, y, dik, soort = 'a', slag = 1, { eind, steil = 1, dicht = 1, alleenLijnen = false } = {}) {
+  let uit = alleenLijnen ? '' : band({ soort, dik, eind }, [{ x: x1, y }, { x: x2, y }], { begin: false, eind: true });
+  const stap = (dik * 0.62) / dicht; const schuin = dik * 0.42 * slag * steil; const h = dik / 2 - 1.6;
   for (let x = x1 + stap / 2; x < x2 - Math.abs(schuin) - 1; x += stap) {
     const a = slag > 0 ? x : x + Math.abs(schuin);
     uit += `<path d="M${r1(a)} ${r1(y - h)}L${r1(a + schuin)} ${r1(y + h)}" class="tw-slag ${soort}"/>`;
@@ -453,6 +455,14 @@ const SCHOOT_B = [[5, 66, 0], [42, 66, 1], [107, 64, 0], [151, 58, -1], [192, 52
 const MASTWORP = [[150, 12, 1], [150, 40, 1], [150, 96, 1], [150, 118, 1], [140, 132, 0.4], [127, 137, 0], [114, 132, -0.4], [106, 118, -1], [104, 96, -1],
         [106, 74, -1], [114, 58, -0.4], [126, 53, 0], [137, 60, 1], [150, 80, 2], [170, 104, 2], [190, 122, 1], [204, 134, 0.4], [214, 136, 0],
         [223, 126, -0.4], [227, 112, -1], [227, 80, -1], [222, 64, -0.4], [208, 54, 0], [190, 58, 0.6], [174, 72, 1], [170, 96, 1], [170, 150, 1], [170, 210, 1]];
+
+/** Vlinderknoop, as it comes off the hand (Animated Knots, hand method): the rope along x (y about 20 to 28), the
+ *  loop toward -y. */
+const VLINDER = [[-98, 20, 1], [-40, 20, 1], [0, 20, 1], [40, 20, 1], [46, 16, 0], [46, 10, 0], [40, 8, -1], [0, -4, -1], [-40, -16, -1], [-48, -19, 0],
+  [-38, -19, 1], [-29, -4, 2], [-26, 20, 2], [-24, 28, 2], [-22, 42, 1.5], [-16, 52, 1], [-10, 44, 0.5], [-10, 28, 0.5], [-10, 20, 0.5], [-11, 4, 0.5],
+  [-13, -30, 0.5], [-13, -62, 0.5], [-8, -86, 0.5], [0, -92, 0.5], [8, -86, 0.5], [13, -62, 0.5], [13, -30, 0.5], [11, 4, 0.5], [10, 20, 0.5], [10, 28, 0.5],
+  [10, 44, 0.5], [16, 52, 1], [22, 42, 1.5], [24, 28, 2], [26, 20, 2], [29, -4, 2], [38, -19, 1], [48, -19, 0], [40, -16, -2], [0, 6, -2], [-40, 28, -2],
+  [-48, 30, 0], [-40, 28, 1], [0, 28, 1], [40, 28, 1], [98, 28, 1]];
 
 /** The achtknoop, from the standing part to the end: half of it up to the middle, the other half the same turned
  *  half round, so both loops are alike and the two ends lie on one line. */
@@ -800,11 +810,7 @@ export const TEKENINGEN = {
   // over the other two and back under them; that bight is the loop.
   'touw-vlinderknoop': {
     w: 316, h: 196, titel: 'Vlinderknoop: een vaste lus midden in het touw. Beide einden en de lus kun je belasten.',
-    strengen: [{ p: zet([[-98, 20, 1], [-40, 20, 1], [0, 20, 1], [40, 20, 1], [46, 16, 0], [46, 10, 0], [40, 8, -1], [0, -4, -1], [-40, -16, -1], [-48, -19, 0],
-      [-38, -19, 1], [-29, -4, 2], [-26, 20, 2], [-24, 28, 2], [-22, 42, 1.5], [-16, 52, 1], [-10, 44, 0.5], [-10, 28, 0.5], [-10, 20, 0.5], [-11, 4, 0.5],
-      [-13, -30, 0.5], [-13, -62, 0.5], [-8, -86, 0.5], [0, -92, 0.5], [8, -86, 0.5], [13, -62, 0.5], [13, -30, 0.5], [11, 4, 0.5], [10, 20, 0.5], [10, 28, 0.5],
-      [10, 44, 0.5], [16, 52, 1], [22, 42, 1.5], [24, 28, 2], [26, 20, 2], [29, -4, 2], [38, -19, 1], [48, -19, 0], [40, -16, -2], [0, 6, -2], [-40, 28, -2],
-      [-48, 30, 0], [-40, 28, 1], [0, 28, 1], [40, 28, 1], [98, 28, 1]], [1.6, 0, 158, 0, 1.25, 122]), dik: 10, begin: 'staand', eind: 'staand' }],
+    strengen: [{ p: zet(VLINDER, [1.6, 0, 158, 0, 1.25, 122]), dik: 10, begin: 'staand', eind: 'staand' }],
     labels: [{ t: 'lus', x: 186, y: 22, naar: [170, 30] }],
   },
   // Werpankersteek: the rondtorn, then the end round the standing part (in front of it) and under both turns, so it
@@ -860,17 +866,26 @@ export const TEKENINGEN = {
     [226, 78, 1.5], [222, 94, 1.5], [219, 108, 1.5], [216, 124, 0.3], [211, 140, 1], [206, 154, 1]],
   'Zo niet: de laatste halve steek is verkeerd om gelegd. Hij ligt langs de kikker in plaats van schuin, en vormt geen acht.',
   [{ t: 'ligt recht, geen acht', x: 274, y: 172, anker: 'end', naar: [238, 120] }]),
-  // Scheerlijnknoop: the mastworp met voorslag above, mirrored and tied around the line's own standing part, with
-  // the loop around a peg. The two turns lie inside the loop, toward the peg.
+  // Scheerlijnknoop: a mastworp met voorslag around the line's own standing part, with the loop around a peg. The
+  // part coming back from the peg makes two turns round the standing part, working toward the peg (inside the
+  // loop); then it crosses over both turns, and one more turn outside them is tucked under itself.
   'touw-scheerlijnknoop': {
     w: 320, h: 222, titel: 'Scheerlijnknoop: de lijn gaat om de haring, en het eind maakt twee slagen om de lijn binnen de lus en één erbuiten. Schuif hem om de lijn strak te zetten.',
     voor: '<path d="M4 206H316" class="lijn stil"/>',
     strengen: [
       { p: [[28, 70], [28, 214]], soort: 'paal', dik: 12 },
       { p: [[316, 96, 0], [240, 96, 0], [150, 96, 0], [80, 96, 0], [44, 98, 0.5], [28, 102, 1], [16, 112, 0], [18, 124, -0.5], [28, 128, -1], [46, 132, 0],
-        [90, 142, 0], [128, 138, 0.6], [146, 126, 1], ...zet(VOORSLAG, [-1, 0, 320, 0, 1, 0]).reverse().slice(3)], dik: 9, begin: 'staand', eind: 'eind' },
+        [90, 140, 0], [130, 142, 0], [176, 138, 0], [190, 128, 0.4],
+        // two turns, toward the peg
+        [189, 112, 1], [187, 96, 1], [184, 86, 1], [180, 79, 0.5], [175, 77, 0], [170, 80, -0.5], [168, 96, -1], [166, 110, -0.5], [162, 116, 0],
+        [157, 112, 0.5], [155, 104, 1], [154, 96, 1], [152, 87, 1], [149, 80, 0.5], [144, 78, 0], [140, 82, -0.5], [138, 96, -1], [136, 110, -0.5],
+        [138, 117, 0], [145, 117, 0.6],
+        // over both turns, and one turn outside them, under itself
+        [156, 110, 2], [180, 98, 2], [204, 86, 2], [218, 79, 1], [226, 79, 0], [230, 86, -0.6], [231, 96, -1], [231, 107, -0.6], [228, 114, 0],
+        [222, 112, 0.6], [218, 96, 1], [213, 86, 0.6], [208, 76, 0.6], [204, 66, 0.8], [202, 56, 1]], dik: 9, begin: 'staand', eind: 'eind' },
     ],
-    labels: [{ t: 'naar de tent', x: 312, y: 84, anker: 'end' }, { t: 'haring', x: 48, y: 196, anker: 'start' }],
+    labels: [{ t: 'naar de tent', x: 312, y: 84, anker: 'end' }, { t: 'haring', x: 48, y: 196, anker: 'start' },
+      { t: 'twee slagen binnen de lus', x: 110, y: 44, naar: [146, 74] }, { t: 'één slag erbuiten', x: 262, y: 156, naar: [232, 118] }],
   },
   // Marlsteek: the line runs along the boom; at every turn it goes round, first over the lengthwise line and then
   // under it (Scoutpedia, "Marlsteek"), so each turn clamps.
@@ -985,28 +1000,69 @@ export const TEKENINGEN = {
     });
     return svg(320, 230, 'Een knopenbord: een plank met knopen en hun namen.', uit);
   },
-  // Fluitkoord: the parts of the traditional Dutch whistle lanyard (Scoutpedia, "Fluitkoord"), as a sketch.
+  // Fluitkoord: the whole traditional Dutch whistle lanyard standing up, from the plaited neck loop down to the
+  // whistle, with the length of each part. Drawn after the sheet by Theo Slijkerman (knoopenzo.nl).
   'touw-fluitkoord': () => {
-    let uit = '';
-    const y = 70;
-    uit += stukTouw([[14, y], [64, y]], 'garen', 8);
-    for (let x = 18; x < 62; x += 8) uit += `<path d="M${x} ${y - 3}l4 3l-4 3" class="tw-lijn tw-patroon"/>`;
-    uit += stukTouw([[64, y], [124, y]], 'garen', 14);
-    for (let x = 70; x < 122; x += 10) uit += `<ellipse cx="${x + 4}" cy="${y}" rx="4.5" ry="6" class="tw-lijn tw-patroon"/>`;
-    uit += stukTouw([[124, y], [184, y]], 'garen', 12);
-    for (let x = 128; x < 182; x += 7) uit += `<path d="M${x} ${y - 5}v10" class="tw-lijn tw-patroon"/><path d="M${x + 3.5} ${y - 5}v10" class="tw-lijn tw-patroon dun"/>`;
-    uit += stukTouw([[184, y], [244, y]], 'garen', 12);
-    for (let x = 186; x < 242; x += 8) uit += `<path d="M${x} ${y + 5}l6 -10" class="tw-lijn tw-patroon"/>`;
-    uit += stukTouw([[244, y], [272, y]], 'garen', 9);
-    for (let x = 246; x < 270; x += 3) uit += `<path d="M${x} ${y - 4}v8" class="tw-lijn tw-patroon dun"/>`;
-    uit += stukTouw([[272, y], [284, y], [292, 84], [292, 100]], 'garen', 5);
-    uit += '<path d="M282 102h22v12a6 6 0 0 1 -6 6h-10a6 6 0 0 1 -6 -6z" class="tw-metaal"/><circle cx="293" cy="110" r="3" class="tw-metaal-licht"/>';
-    const namen = [[39, 'vlechting', 1], [94, 'bootsmansplatting', 0], [154, 'ronde kroonplatting', 1], [214, 'spiraalplatting', 0], [258, 'bezetting', 1]];
-    for (const [x, t, boven] of namen) {
-      const ty = boven ? 34 : 112;
-      uit += `<path d="M${x} ${boven ? ty + 4 : ty - 12}L${x} ${boven ? y - 10 : y + 10}" class="tw-wijs"/>` + tekst(x, ty, t, { maat: 10.5, klasse: 'stil' });
+    const X = 150; let uit = '';
+    const touw = (p, dik) => stukTouw(p, 'garen', dik);
+    const lijn = (d, klasse = 'tw-lijn tw-patroon') => `<path d="${d}" class="${klasse}"/>`;
+    const knop = (x, y, rx, ry, hoek = 0) => `<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${rx}" ry="${ry}"${hoek ? ` transform="rotate(${r1(hoek)} ${r1(x)} ${r1(y)})"` : ''} class="tw-garen-knop"/>`;
+    // a plait from a to b: links leaning left and right in turn, as in a three-strand plait
+    const vlecht = ([x0, y0], [x1, y1], breed) => {
+      const l = Math.hypot(x1 - x0, y1 - y0); const [ux, uy] = [(x1 - x0) / l, (y1 - y0) / l]; const r = (Math.atan2(uy, ux) * 180) / Math.PI;
+      let v = touw([[x0, y0], [x1, y1]], breed);
+      for (let t = 2, k = 0; t < l - 1; t += 2.6, k++) {
+        const s = k % 2 ? 1 : -1;
+        v += knop(x0 + ux * t - uy * s * breed * 0.2, y0 + uy * t + ux * s * breed * 0.2, breed * 0.36, breed * 0.24, r + s * 40);
+      }
+      return v;
+    };
+    // the loose strands between the plattings
+    const los = (y0, y1, b0, b1 = b0, n = 4) => Array.from({ length: n }, (_, k) => {
+      const f = k / (n - 1) - 0.5;
+      return touw([[X + f * b0, y0], [X + f * b1, y1]], 2.4);
+    }).join('');
+    // 1: one plait laid in a loop round the neck; its two ends come together here, crossing over each other
+    uit += vlecht([X + 44, 2], [X - 4, 50], 8) + vlecht([X - 44, 2], [X + 4, 50], 8);
+    // 2: bootsmansplatting: the bars of the flat knots in the middle, their loops on both sides
+    uit += touw([[X, 44], [X, 82]], 20);
+    for (let k = 0, y = 47; y < 80; k++, y += 3.6) {
+      const s = k % 2 ? 1 : -1;
+      uit += knop(X - 7.5, y + (s > 0 ? 1 : 0), 3, 2.1) + knop(X + 7.5, y + (s > 0 ? 0 : 1), 3, 2.1);
+      uit += lijn(`M${X - 5} ${r1(y - 0.6)}L${X} ${r1(y + 1.2 * s)}L${X + 5} ${r1(y - 0.6)}`);
     }
-    return svg(320, 130, 'Fluitkoord, schets: van links naar rechts een vlechting, een bootsmansplatting, een ronde kroonplatting, een spiraalplatting en een bezetting, met de fluit.', `<g class="tw">${uit}</g>`);
+    uit += los(82, 120, 9, 7);
+    // 3: ronde kroonplatting: a round plait of crowns, links slanting in two rows
+    uit += touw([[X, 120], [X, 158]], 12);
+    for (let k = 0, y = 122; y < 157; k++, y += 2.6) uit += knop(X + (k % 2 ? 2.6 : -2.6), y, 3.2, 1.9, k % 2 ? -32 : 32);
+    uit += los(158, 194, 7, 6);
+    // 4: spiraalplatting: half knots that wind round, in three twisted bulbs
+    uit += touw([[X, 192], [X, 234]], 6);
+    for (const y of [200, 213, 226]) {
+      uit += `<path d="M${X - 2} ${y - 7}C${X + 9} ${y - 6} ${X + 8} ${y + 4} ${X + 2} ${y + 7}C${X - 9} ${y + 6} ${X - 8} ${y - 4} ${X - 2} ${y - 7}Z" class="tw-garen-knop"/>`;
+      for (const d of [-3.5, 0, 3.5]) uit += lijn(`M${X - 5} ${r1(y + d - 2)}Q${X} ${r1(y + d + 1)} ${X + 5} ${r1(y + d + 2.5)}`, 'tw-lijn tw-patroon dun');
+    }
+    uit += knop(X, 194, 4, 2.6);
+    // the long taper of loose strands down to the whipping
+    uit += los(234, 270, 12, 5, 6);
+    // 5: the doubled strands, sewn and whipped
+    uit += touw([[X, 268], [X, 300]], 11);
+    for (let y = 270; y < 299; y += 1.8) uit += lijn(`M${X - 5.5} ${r1(y)}q5.5 1 11 0`, 'tw-lijn tw-patroon dun');
+    uit += los(300, 324, 5, 4);
+    // 6: the loop round the whistle's ring with a leeuwerikskop, and the whistle
+    uit += `<circle cx="${X}" cy="334" r="5" class="tw-metaal-lijn"/>`;
+    uit += touw([[X - 4, 324], [X - 7, 330], [X - 4, 335]], 3) + touw([[X + 4, 324], [X + 7, 330], [X + 4, 335]], 3);
+    uit += `<rect x="${X - 7}" y="322" width="14" height="6" rx="3" class="tw-garen-knop"/>`;
+    uit += `<path d="M${X - 7} 344h14v48h-14z" class="tw-metaal"/><rect x="${X - 9}" y="340" width="18" height="6" rx="2" class="tw-metaal"/><path d="M${X - 5} 392h10v3h-10z" class="tw-metaal"/><rect x="${X - 8}" y="395" width="16" height="6" rx="2.5" class="tw-metaal"/>`;
+    uit += `<rect x="${X - 4}" y="378" width="8" height="3" class="tw-metaal-binnen"/><path d="M${X - 4} 350v24" class="tw-metaal-licht-lijn"/>`;
+    // the lengths, on the left
+    const maat = (y0, y1, t) => lijn(`M70 ${y0}h8M74 ${y0}V${y1}M70 ${y1}h8`, 'lijn stil') + tekst(64, r1((y0 + y1) / 2 + 3.5), t, { maat: 10, anker: 'end', klasse: 'stil' });
+    uit += maat(44, 82, '6 cm') + maat(82, 120, '6 cm') + maat(120, 158, '6 cm') + maat(158, 196, '6 cm') + maat(196, 234, '6 cm') + maat(268, 300, '5 cm');
+    // the names, on the right
+    const naam = (y, wijsY, n, t, wijsX = X + 14) => lijn(`M196 ${y - 4}L${wijsX} ${wijsY}`, 'tw-wijs') + tekst(200, y, `${n}  ${t}`, { maat: 10.5, anker: 'start' });
+    uit += naam(20, 20, 1, 'vlecht in een lus', X + 30) + naam(66, 63, 2, 'bootsmansplatting') + naam(142, 139, 3, 'ronde kroonplatting', X + 9)
+      + naam(216, 213, 4, 'spiraalplatting', X + 10) + naam(288, 285, 5, 'lus met takeling', X + 8) + naam(334, 330, 6, 'leeuwerikskop', X + 9);
+    return svg(320, 406, 'Het traditionele fluitkoord van boven naar beneden: 1 één vlecht in een lus om je hals, 2 een bootsmansplatting, 3 een ronde kroonplatting, 4 een spiraalplatting, 5 de dubbele lus met een takeling, 6 met een leeuwerikskop aan de fluit. Tussen de plattingen hangen de strengen los. De plattingen en de losse stukken zijn elk zo’n 6 cm, de takeling 5 cm.', `<g class="tw">${uit}</g>`);
   },
   // Zeilmakerstakeling: the same wrapping, with the twine also laid over it along the grooves between the strands.
   'touw-zeilmakerstakeling': () => {
@@ -1055,12 +1111,21 @@ export const TEKENINGEN = {
     uit += label({ t: 'draaier', x: 27, y: 28 }) + label({ t: 'klos', x: 194, y: 160 }) + label({ t: 'strengen', x: 112, y: 30, naar: [118, 80] }) + label({ t: 'touw', x: 250, y: 74 });
     return svg(320, 172, 'Touwslaan: drie haken draaien elk een bundel garen tot een streng; achter de klos draaien de strengen samen tot touw.', `<g class="tw">${uit}</g>`);
   },
-  // Marlpriem and splitsijzer (a fid).
+  // Marlpriem and splitsijzer: a steel marlinspike, a hollow fid (a steel trough open along the top, with a wooden
+  // knob; the strand lies in it), with its cross-section, and a wooden fid.
   'touw-marlpriem': () => {
     let uit = '<path d="M40 44L270 58L40 72Z" class="tw-metaal"/><path d="M40 52L250 58" class="tw-metaal-licht-lijn"/><circle cx="30" cy="58" r="12" class="tw-metaal"/><circle cx="30" cy="58" r="5.5" class="vlak"/>';
-    uit += '<path d="M40 112L270 130L40 148Z" class="tw-hout"/><path d="M60 122L230 130M60 138L230 132" class="tw-nerf"/>';
-    uit += label({ t: 'marlpriem (staal)', x: 160, y: 30 }) + label({ t: 'splitspen (hout)', x: 160, y: 168 });
-    return svg(300, 180, 'Een marlpriem, een stalen priem, en een houten splitspen. Daarmee duw je de strengen van een touw uit elkaar.', `<g class="tw">${uit}</g>`);
+    // the hollow fid: the knob, the far wall and the open inside, a strand in it, and the near wall over it
+    uit += '<rect x="22" y="96" width="52" height="54" rx="22" class="tw-hout-licht"/>';
+    uit += '<path d="M60 100L272 124L60 146Z" class="tw-metaal"/><path d="M64 104L262 124L64 135Z" class="tw-metaal-binnen"/>';
+    uit += stukTouw([[96, 121], [180, 122.5], [262, 124], [292, 125]], 'a', 7);
+    uit += '<path d="M60 135L262 124L272 124L60 146Z" class="tw-metaal"/><path d="M66 141L254 125" class="tw-metaal-licht-lijn"/>';
+    // its cross-section: a gutter, open at the top, with the strand in it
+    uit += '<path d="M252 156v8a16 16 0 0 0 32 0v-8" class="tw-metaal-lijn"/><circle cx="268" cy="166" r="6" class="tw-lijf-vul a"/>';
+    uit += '<path d="M40 186L270 204L40 222Z" class="tw-hout"/><path d="M60 196L230 204M60 212L230 206" class="tw-nerf"/>';
+    uit += label({ t: 'marlpriem (staal)', x: 160, y: 30 }) + label({ t: 'holle splitspen: open, de streng ligt erin', x: 150, y: 92 })
+      + label({ t: 'doorsnede', x: 244, y: 172, anker: 'end' }) + label({ t: 'splitspen (hout)', x: 160, y: 242 });
+    return svg(300, 250, 'Een marlpriem, een stalen priem; een holle splitspen, een stalen goot die aan de bovenkant open is, met een houten knop, en de streng ligt erin; en een houten splitspen. Daarmee duw je de strengen van een touw uit elkaar.', `<g class="tw">${uit}</g>`);
   },
   // Natuurlijk of kunststof: a natural rope frays into fibres; a synthetic one can be melted shut.
   'touw-natuur-kunststof': () => {
@@ -1071,19 +1136,72 @@ export const TEKENINGEN = {
     uit += label({ t: 'natuurtouw: rafelt uit', x: 112, y: 22 }) + label({ t: 'kunststof: smelt je dicht', x: 112, y: 182 });
     return svg(300, 194, 'Natuurtouw rafelt uit tot pluizige vezels; kunststof touw kun je dichtsmelten.', `<g class="tw">${uit}</g>`);
   },
-  // Opbouw: fibres, yarn, strand, rope; and below: rope in wantslag and in kabelslag.
+  // Opbouw, one under the other, each a length of its own: short fibres of all lengths; yarn twisted from them, with
+  // fibre ends sticking out; a strand of many yarns, twisted the other way; three strands laid into rope (wantslag),
+  // again the other way; and three ropes laid together, the other way once more (kabelslag).
   'touw-opbouw': () => {
-    let uit = '';
-    for (let i = 0; i < 5; i++) uit += `<path d="M10 ${40 + i * 4}q12 -4 24 0t24 0" class="tw-vezel"/>`;
-    uit += geslagen(84, 140, 48, 7, 'a');
-    uit += geslagen(166, 222, 48, 13, 'a');
-    uit += geslagen(248, 312, 48, 24, 'a');
-    for (const x of [62, 144, 226]) uit += pijl([x, 48], [x + 16, 48]);
-    for (const [x, t] of [[34, 'vezels'], [112, 'garen'], [194, 'streng'], [280, 'touw']]) uit += tekst(x, 82, t, { maat: 10, klasse: 'stil' });
-    uit += geslagen(10, 140, 140, 24, 'a');
-    uit += geslagen(170, 312, 140, 44, 'a', -1);
-    uit += tekst(75, 178, 'wantslag: strengen', { maat: 10, klasse: 'stil' }) + tekst(241, 178, 'kabelslag: drie touwen', { maat: 10, klasse: 'stil' });
-    return svg(320, 190, 'Opbouw van geslagen touw: vezels worden garen, garen strengen, strengen touw (wantslag). Drie touwen samen, de andere kant op geslagen, is kabelslag.', `<g class="tw">${uit}</g>`);
+    const [x1, x2] = [140, 312]; let uit = '';
+    const rij = (y, t, o) => tekst(8, y + 4, t, { maat: 10.5, anker: 'start', klasse: 'vet' }) + tekst(8, y + 17, o, { maat: 9, anker: 'start', klasse: 'stil' });
+    // fibres: short, each of its own length, lying overlapped
+    const lang = [34, 22, 48, 28, 40, 18, 52, 30, 26, 44, 20, 36, 46, 24, 32, 50, 22, 38, 28, 42];
+    let x = x1; let k = 0;
+    while (x < x2 - 14) {
+      const l = Math.min(lang[k % lang.length], x2 - x); const y = 26 + ((k * 5) % 11) - 5; const g = ((k % 3) - 1) * 2;
+      uit += `<path d="M${r1(x)} ${y}q${r1(l / 2)} ${g - 2} ${r1(l)} ${g}" class="tw-vezel"/>`;
+      x += l * 0.45; k++;
+    }
+    uit += rij(26, 'vezels', 'kort, van alle lengtes');
+    // yarn: fibres twisted together; here and there a fibre end sticks out
+    uit += geslagen(x1, x2, 72, 6, 'a', 1, { steil: 1.4, dicht: 0.8 });
+    for (let i = 0, xv = x1 + 10; xv < x2 - 8; i++, xv += 17 + (i % 3) * 6) {
+      const op = i % 2 ? 1 : -1; const l = 5 + (i % 4) * 2;
+      uit += `<path d="M${r1(xv)} ${72 + op * 2}q${r1(l * 0.6)} ${op * 2} ${r1(l)} ${r1(op * (3 + (i % 3)))}" class="tw-vezel"/>`;
+    }
+    for (const [dy, dx, ey] of [[-2, 9, -5], [-1, 12, -2], [1, 7, 1], [2, 11, 5]]) uit += `<path d="M${x2 - 2} ${72 + dy}l${dx} ${ey}" class="tw-vezel"/>`;
+    uit += rij(72, 'garen', 'vezels in elkaar gedraaid');
+    // strand: many yarns side by side, twisted the other way, and less
+    uit += geslagen(x1, x2, 118, 15, 'a', -1, { steil: 3.4, dicht: 1.8 });
+    uit += rij(118, 'streng', 'garens, de andere kant op');
+    // rope, wantslag
+    // in each strand of the rope its yarns show faintly: by the opposite twist they run along the rope
+    uit += geslagen(x1, x2, 170, 26, 'a', 1, { steil: 1.5 });
+    for (const dy of [-8, -4, 0, 4, 8]) uit += `<path d="M${x1 + 2} ${170 + dy}H${x2 - 4}" class="tw-garenlijn"/>`;
+    uit += geslagen(x1, x2, 170, 26, 'a', 1, { steil: 1.5, alleenLijnen: true });
+    uit += rij(170, 'touw', 'strengen: wantslag');
+    // cable-laid: three ropes, the other way
+    // cable-laid: three ropes laid together, the other way. Each rope is round: dark at its edges where it dives under
+    // the next, light along its middle; its strands show as plump bits slanting the other way. Over it all the cable's
+    // own roundness: darker at the top and bottom.
+    {
+      const [y, dik] = [236, 44]; const stap = dik * 0.62; const schuin = -dik * 0.42; const h = dik / 2;
+      // the tops of the grooves, one more on each side than fit, so the ropes fill the cable to its ends
+      const toppen = []; for (let xx = x1 - stap; xx < x2 + stap - schuin; xx += stap) toppen.push(xx);
+      const kleur = (c, o = 1) => `stop-color:var(${c});stop-opacity:${o}`;
+      const lang = Math.hypot(schuin, 2 * h); const [nx, ny] = [(2 * h) / lang, -schuin / lang];
+      let defs = `<radialGradient id="tw-kabel-lens" cx="0.45" cy="0.4" r="0.6"><stop offset="0" style="${kleur('--tw-a-kern')}"/><stop offset="0.55" style="${kleur('--tw-a')}"/><stop offset="1" style="${kleur('--tw-a-rand')}"/></radialGradient>`;
+      defs += `<linearGradient id="tw-kabel-rond" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="${kleur('--tw-a-rand', 0.55)}"/><stop offset="0.3" style="${kleur('--tw-a-rand', 0)}"/><stop offset="0.42" style="${kleur('--tw-a-kern', 0.18)}"/><stop offset="0.6" style="${kleur('--tw-a-rand', 0)}"/><stop offset="1" style="${kleur('--tw-a-rand', 0.7)}"/></linearGradient>`;
+      let kabel = '';
+      toppen.slice(0, -1).forEach((t, i) => {
+        const v = toppen[i + 1]; const w = v - t; const d = w * nx;
+        const vlak = `${r1(t)},${r1(y - h)} ${r1(v)},${r1(y - h)} ${r1(v + schuin)},${r1(y + h)} ${r1(t + schuin)},${r1(y + h)}`;
+        const [gx, gy] = [t + schuin / 2, y];
+        defs += `<clipPath id="tw-kabel-${i}"><polygon points="${vlak}"/></clipPath>`;
+        defs += `<linearGradient id="tw-kabel-s${i}" gradientUnits="userSpaceOnUse" x1="${r1(gx)}" y1="${r1(gy)}" x2="${r1(gx + nx * d)}" y2="${r1(gy + ny * d)}"><stop offset="0" style="${kleur('--tw-a-rand', 0.85)}"/><stop offset="0.28" style="${kleur('--tw-a-rand', 0)}"/><stop offset="0.68" style="${kleur('--tw-a-rand', 0)}"/><stop offset="1" style="${kleur('--tw-a-rand', 0.9)}"/></linearGradient>`;
+        let streng = `<polygon points="${vlak}" class="tw-kabel-touw"/>`;
+        for (let u = -0.15, r = 0; u < 1.15; u += 0.19, r++) {
+          for (const q of [-0.25, 0.25]) {
+            const [mx, my] = [t + w / 2 + q * w + (r % 2 ? 0.25 : 0) * w + schuin * u, y - h + 2 * h * u];
+            streng += `<ellipse cx="${r1(mx)}" cy="${r1(my)}" rx="8" ry="3.6" transform="rotate(62 ${r1(mx)} ${r1(my)})" class="tw-kabel-streng"/>`;
+          }
+        }
+        kabel += `<g clip-path="url(#tw-kabel-${i})">${streng}<polygon points="${vlak}" fill="url(#tw-kabel-s${i})"/></g>`;
+      });
+      uit += `<defs>${defs}<clipPath id="tw-kabel-band"><rect x="${x1}" y="${y - h}" width="${x2 - x1}" height="${2 * h}"/></clipPath></defs>`;
+      uit += `<g clip-path="url(#tw-kabel-band)">${kabel}<rect x="${x1}" y="${y - h}" width="${x2 - x1}" height="${2 * h}" fill="url(#tw-kabel-rond)"/></g>`;
+      uit += `<path d="M${x1} ${y - h}H${x2}M${x1} ${y + h}H${x2}" class="tw-kabel-rand"/>`;
+    }
+    uit += rij(236, 'kabelslag', 'drie touwen samen');
+    return svg(320, 266, 'Opbouw van geslagen touw, van boven naar beneden: korte vezels van allerlei lengtes; die in elkaar gedraaid tot garen, met hier en daar een uitstekend vezeltje; veel garens de andere kant op gedraaid tot een streng; drie strengen weer de andere kant op tot touw (wantslag); en drie touwen samen, nog eens de andere kant op, is kabelslag.', `<g class="tw">${uit}</g>`);
   },
   // Onderhoud: hang rope up, dry; not on the ground.
   'touw-onderhoud': () => {
@@ -1125,23 +1243,23 @@ export const TEKENINGEN = {
       + label({ t: 'begin van het touw', x: 102, y: 172, anker: 'end', naar: [108, 195] });
     return svg(320, 206, 'Touw opschieten: in lussen van dezelfde grootte, een paar slagen om de bos, en een bocht van het eind door het oog erboven om hem aan op te hangen.', `<g class="tw">${uit}</g>`);
   },
-  // Vrachtrijdersteek: a slipped loop in the standing part, the end round the anchor, back through the loop, pulled.
-  'touw-vrachtrijdersteek': (() => {
-    const [rechts, links] = dubbel([[208, 116, 0.5], [206, 100, 1], [214, 90, 0], [229, 84, -1], [244, 84, -1], [262, 90, -1]], 5);
-    return {
-      w: 320, h: 222, titel: 'Vrachtrijdersteek: een lus in het touw, het eind om het vaste punt en terug door de lus. De lus werkt als een katrol.',
-      strengen: [
-        { p: [[200, 198], [312, 198]], soort: 'paal', dik: 14 },
-        { p: [[4, 100, 0], [100, 100, 0], [158, 100, 0], [186, 100, 1], [198, 100, 0], [206, 100, -1], [220, 96, 0], [229, 84, 1], [232, 72, 0], [226, 58, 0],
-          [210, 50, 0], [194, 56, 0], [189, 72, 0], [187, 86, -0.6], [186, 100, -1], [186, 116, -0.5], [194, 128, 0], [201, 126, 0.3], ...links,
-          [278, 82, 0], [296, 86, 0], [300, 100, 0], [288, 110, 0], [272, 104, 0], ...rechts.reverse(), [214, 132, 0], [222, 160, 0], [236, 182, 0.5],
-          [242, 198, 1], [250, 214, 0.5], [262, 214, 0], [268, 206, -0.5], [270, 198, -1], [272, 182, 0], [282, 150, 0], [290, 124, 0], [292, 108, -1],
-          [292, 94, 0], [292, 80, 1], [298, 66, 0.5], [310, 72, 0], [312, 110, 0], [312, 150, 0]], dik: 9, begin: 'staand', eind: 'eind' },
-      ],
-      labels: [{ t: 'lus', x: 274, y: 40, naar: [282, 82] }, { t: 'vast punt', x: 196, y: 214, anker: 'end' }, { t: 'trek', x: 306, y: 170, anker: 'end' }, { t: 'staand part', x: 8, y: 88, anker: 'start' }],
-      na: pijl([316, 132], [316, 166]),
-    };
-  })(),
+  // Vrachtrijdersteek: the line comes down from the load, with a vlinderknoop in it whose loop hangs down to the
+  // anchor below. The end goes on down round the anchor, back up behind the bottom of the loop and through it, and
+  // over the bottom of the loop back down, where you pull: everything pulls up and down, in one line.
+  'touw-vrachtrijdersteek': {
+    w: 320, h: 300, titel: 'Vrachtrijdersteek: een vaste lus in het touw, het eind om het vaste punt, terug omhoog door de lus en weer omlaag. De lus werkt als een katrol.',
+    strengen: [
+      { p: [[40, 274], [300, 274]], soort: 'paal', dik: 14 },
+      { p: [[70, 2, 1], [70, 30, 1], [78, 46, 1], ...zet(VLINDER.slice(1, -1), [1.28, 0, 150, 0, -1, 80]), [218, 54, 1], [228, 70, 1], [228, 110, 1],
+        [214, 150, 1], [206, 180, 1], [206, 250, 1], [206, 266, 1], [208, 282, 0.5], [200, 289, 0], [192, 283, -0.5], [190, 273, -1], [188, 262, -0.5],
+        [184, 250, 0], [176, 214, 0], [168, 190, 0], [163, 176, -1], [156, 161, 0], [148, 157, 0.5], [140, 166, 1], [135, 180, 1], [134, 210, 0.5],
+        [134, 250, 0]], dik: 9, begin: 'staand', eind: 'eind' },
+    ],
+    labels: [{ t: 'naar de lading', x: 80, y: 14, anker: 'start' }, { t: 'vlinderknoop', x: 250, y: 30, anker: 'start', naar: [196, 64] },
+      { t: 'vaste lus', x: 232, y: 150, anker: 'start', naar: [172, 138] }, { t: 'vast punt', x: 300, y: 296, anker: 'end' },
+      { t: 'trek', x: 114, y: 236, anker: 'end' }],
+    na: pijl([120, 206], [120, 244]),
+  },
   'touw-platte-knoop': {
     w: 316, h: 178, titel: 'Platte knoop: twee touwen met elk een bocht door de bocht van het andere; beide eindjes van een touw liggen aan dezelfde kant.',
     strengen: [
@@ -1382,5 +1500,131 @@ function enkeleKnoop(cx, cy, sx = 10, sy = 12, n = 40) {
   }
   return uit;
 }
+
+// ---- the plattingen step by step ----
+
+/** A row of steps: each cell a knot drawing (a def as for knoop) scaled into its box, with its number and two lines
+ *  under it. */
+function touwStappen(kop, cellen, hoog, titel) {
+  const n = cellen.length; const w = (380 - 4 * (n - 1)) / n; let d = tekst(2, 14, kop, { maat: 12, anker: 'start', klasse: 'vet' });
+  cellen.forEach(({ def, regels: [boven, onder = ''] }, i) => {
+    const x = r1(i * (w + 4)); const vak = hoog - 60;
+    const f = Math.min((w - 10) / def.w, vak / def.h);
+    let c = `<rect x="${x}" y="0" width="${r1(w)}" height="${hoog}" rx="8" class="vlak2"/>`;
+    c += `<g transform="translate(${r1(x + (w - def.w * f) / 2)} ${r1(26 + (vak - def.h * f) / 2)}) scale(${r1(f * 1000) / 1000})">${knoopBinnen(def)}</g>`;
+    c += `<circle cx="${x + 13}" cy="13" r="9" class="tw-nummer"/>` + tekst(x + 13, 17, String(i + 1), { maat: 11, klasse: 'vet' });
+    c += tekst(r1(x + w / 2), hoog - 22, boven, { maat: 9.5 }) + tekst(r1(x + w / 2), hoog - 9, onder, { maat: 9.5 });
+    d += `<g transform="translate(0 22)">${c}</g>`;
+  });
+  return svg(380, hoog + 22, titel, d);
+}
+
+/** Boerenplatting with `n` steps done: three strands from a whipping at the top; in turn the right and the left one
+ *  goes over the middle one and becomes the middle one. Below the plait the strands hang loose. */
+function vlechtStap(n) {
+  const X = 50; const d = 14; const y0 = 20; const rij = 12;
+  const xp = (pos) => X + (pos - 1) * d;
+  const pos = [0, 1, 2]; const p = [0, 1, 2].map((i) => [[X + (i - 1) * 4, 6, 0], [xp(i), y0, 0]]);
+  for (let j = 0; j < n; j++) {
+    const y1 = y0 + j * rij; const y2 = y1 + rij;
+    const buiten = j % 2 === 0 ? 2 : 0; // right first, then left
+    const over = pos.indexOf(buiten); const midden = pos.indexOf(1);
+    for (let i = 0; i < 3; i++) {
+      const van = pos[i]; const naar = i === over ? 1 : i === midden ? buiten : van;
+      const z = i === over ? 1 : i === midden ? -1 : 0;
+      p[i].push([r1((xp(van) + xp(naar)) / 2), r1((y1 + y2) / 2), z], [xp(naar), y2, 0]);
+      pos[i] = naar;
+    }
+  }
+  const yEind = y0 + n * rij;
+  for (let i = 0; i < 3; i++) p[i].push([r1(X + (pos[i] - 1) * (d + 4)), r1(Math.max(yEind + 14, 60)), 0], [r1(X + (pos[i] - 1) * (d + 8)), 146, 0]);
+  return {
+    w: 100, h: 150, na: `<rect x="${X - 10}" y="2" width="20" height="9" rx="3" class="tw-garen-knop"/>`,
+    strengen: ['a', 'b', 'c'].map((soort, i) => ({ soort, dik: 8, eind: 'eind', p: p[i] })),
+  };
+}
+
+/** An open half knot round a core at x 50, from y 36: the front cord comes down on the left, bows out and goes over
+ *  the core to the right ("a 4"); the other cord comes down on the right, over the front cord's end, behind the core
+ *  and up through the loop of the 4, over its left side, and hangs down on the left. Mirror it for the other side. */
+const HALF_OPEN_VOOR = [[32, 36, 0], [28, 54, 0], [30, 66, 0], [38, 72, 0.5], [50, 74, 1], [62, 74, 1], [70, 80, 0.5], [72, 94, 0]];
+const HALF_OPEN_ACHTER = [[68, 50, 0], [70, 64, 0.5], [70, 78, 1.5], [64, 88, 0.4], [57, 93, -0.8], [50, 94, -1], [42, 92, -1], [36, 82, -1],
+  [35, 70, -0.3], [34, 60, 0.3], [29, 52, 1], [20, 50, 0.5], [13, 58, 0]];
+
+/** A platting of half knots round a core, at some step: `vast` half knots pulled tight, then perhaps an open one:
+ *  `open` 'vier' (only the front cord laid) or 'door' (the other cord through too). `plat`: the front cord comes from
+ *  the other side each time (bootsmansplatting); otherwise always from the left (spiraalplatting). */
+function plattingStap({ vast = 0, open = '', plat = true }) {
+  const X = 50; const B = 11; const a = [[40, 0, 0], [40, 4, 0]]; const b = [[60, 0, 0], [60, 4, 0]];
+  let links = a; let rechts = b; let y = 14;
+  const kant = (k) => (plat ? (k % 2 === 0 ? -1 : 1) : -1);
+  // a tight half knot: the front cord over the core from side s to the other side; the other cord, on that other
+  // side, in a neat U round the outside and over the front cord's end, then behind the core to side s
+  for (let k = 0; k < vast; k++, y += 13) {
+    const s = kant(k); const voor = s < 0 ? links : rechts; const achter = s < 0 ? rechts : links;
+    voor.push([X + s * B, y - 5, 0], [X + s * 6, y - 2, 0.8], [X, y, 1], [X - s * 6, y + 2, 0.8], [X - s * B, y + 5, 0]);
+    achter.push([X - s * B, y - 6, 0], [X - s * (B + 4), y, 0.3], [X - s * (B + 2), y + 6, 1], [X - s * (B - 3), y + 8, 0.8], [X - s * 5, y + 8.5, -0.5],
+      [X, y + 8.5, -1], [X + s * 5, y + 8.5, -0.5], [X + s * (B - 1), y + 8, 0]);
+    if (s < 0) { links = achter; rechts = voor; } else { links = voor; rechts = achter; }
+  }
+  if (open) {
+    const s = kant(vast); const m = (x) => (s < 0 ? x : 100 - x); const dy = y - 24;
+    const voor = s < 0 ? links : rechts; const achter = s < 0 ? rechts : links;
+    voor.push(...HALF_OPEN_VOOR.map(([x, yy, z]) => [m(x), yy + dy, z]), [m(72), 146, 0]);
+    if (open === 'vier') achter.push([m(68), 46 + dy, 0], [m(76), 64 + dy, 0], [m(84), 80 + dy, 0], [m(86), 146, 0]);
+    else achter.push(...HALF_OPEN_ACHTER.map(([x, yy, z]) => [m(x), yy + dy, z]), [m(12), 76 + dy, 0], [m(12), 146, 0]);
+  } else {
+    links.push([X - B, Math.max(y + 2, 40), 0], [X - B, 146, 0]); rechts.push([X + B, Math.max(y + 2, 40), 0], [X + B, 146, 0]);
+  }
+  return {
+    w: 100, h: 150,
+    strengen: [{ p: [[X, 0], [X, 150]], soort: 'kern', dik: 12 }, { p: a, soort: 'b', dik: 6, eind: 'eind' }, { p: b, soort: 'c', dik: 6, eind: 'eind' }],
+  };
+}
+
+/** A kroonplatting from above, at some step: `n` strands laid (each over the next one), `trek`: pulled tight. */
+function kroonStap(n, trek = false) {
+  const [cx, cy] = [36, 50]; const u = (r, g) => [r1(cx + r * Math.cos((g * Math.PI) / 180)), r1(cy + r * Math.sin((g * Math.PI) / 180))];
+  const f = trek ? 0.75 : 1.3;
+  const strengen = ['a', 'b', 'c', 'garen'].map((soort, i) => {
+    const g = -90 + 90 * i;
+    // the end of strand i goes under the bight of the next strand, if that one is laid already; the last one under
+    // the bight of the first
+    const onder = i < n - 1 || (i === 3 && n === 4) ? -1 : 0;
+    const p = i >= n
+      ? [[...u(5, g), 0], [...u(18, g), 0], [...u(32, g), 0]]
+      : [[...u(5, g), 0], [...u(11 * f, g), 0], [...u(17 * f, g + 45), 0.5], [...u(10 * f, g + 90), 1], [...u(14 * f, g + 130), onder],
+        [...u(24, g + 140), 0], [...u(33, g + 145), 0]];
+    return { soort, dik: 8, eind: 'eind', p };
+  });
+  return { w: 72, h: 100, voor: `<circle cx="${cx}" cy="${cy}" r="6" class="vlak"/>`, strengen };
+}
+
+Object.assign(TEKENINGEN, {
+  'touw-stappen-boerenplatting': () => touwStappen('Boerenplatting', [
+    { def: vlechtStap(0), regels: ['Drie strengen,', 'bovenaan vast'] },
+    { def: vlechtStap(1), regels: ['Rechts over', 'het midden'] },
+    { def: vlechtStap(2), regels: ['Links over', 'het midden'] },
+    { def: vlechtStap(8), regels: ['Zo om en om,', 'en trek strak'] },
+  ], 200, 'Boerenplatting in vier stappen: drie strengen die bovenaan vastzitten; de rechter over de middelste; de linker over de middelste; zo om en om verder.'),
+  'touw-stappen-bootsmansplatting': () => touwStappen('Bootsmansplatting', [
+    { def: plattingStap({ open: 'vier' }), regels: ['Blauw over de kern', 'naar rechts'] },
+    { def: plattingStap({ open: 'door' }), regels: ['Rood over blauw,', 'achter, erdoor'] },
+    { def: plattingStap({ vast: 1, open: 'door' }), regels: ['Trek aan en wissel:', 'nu van rechts'] },
+    { def: plattingStap({ vast: 8 }), regels: ['Zo om en om:', 'platte knopen'] },
+  ], 200, 'Bootsmansplatting in vier stappen: het blauwe koord over de kern naar rechts; het rode over het blauwe, achter de kern om en door de lus van het blauwe; aantrekken, en wissel van kant: nu van rechts; zo om en om verder, dan krijg je platte knopen.'),
+  'touw-stappen-spiraalplatting': () => touwStappen('Spiraalplatting', [
+    { def: plattingStap({ open: 'door', plat: false }), regels: ['Blauw van links,', 'rood erdoor'] },
+    { def: plattingStap({ vast: 1, open: 'door', plat: false }), regels: ['Niet wisselen: weer', 'van links erover'] },
+    { def: plattingStap({ vast: 9, plat: false }), regels: ['Hij gaat vanzelf', 'draaien'] },
+  ], 200, 'Spiraalplatting in drie stappen: een halve knoop, blauw van links over de kern en rood erdoor; aantrekken, en niet van kant wisselen: weer het koord dat links hangt erover; na een paar knopen draait de platting vanzelf rond de kern.'),
+  'touw-stappen-kroonplatting': () => touwStappen('Kroonplatting (van bovenaf)', [
+    { def: kroonStap(0), regels: ['Vier strengen,', 'onder bijeen'] },
+    { def: kroonStap(1), regels: ['Geel over', 'blauw'] },
+    { def: kroonStap(3), regels: ['Dan blauw', 'en rood'] },
+    { def: kroonStap(4), regels: ['Wit over geel,', 'door de bocht'] },
+    { def: kroonStap(4, true), regels: ['Trek aan', 'en herhaal'] },
+  ], 200, 'Kroonplatting in vijf stappen, van bovenaf: vier strengen die onderaan bij elkaar zitten; de gele over de blauwe; de blauwe over de rode en de rode over de witte; de witte over de gele en door de bocht van de gele; alle vier gelijk aantrekken, en weer van voren af aan.'),
+});
 
 export default Object.fromEntries(Object.entries(TEKENINGEN).map(([naam, def]) => [naam, typeof def === 'function' ? def : () => knoop(def)]));

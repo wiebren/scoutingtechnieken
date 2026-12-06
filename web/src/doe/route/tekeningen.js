@@ -60,14 +60,15 @@ function kruispunt(it, nr, { noord = false } = {}) {
   return s('svg', { viewBox: '0 0 100 100', class: 'rw-tegel-svg', 'aria-hidden': 'true' }, g);
 }
 
+// the crossing at (30, 25); the leg below it ends in the bolletje, where you come from
 function bolletje(it) {
-  const c = 30; const g = s('g');
+  const [c, k] = [30, 25]; const g = s('g', {}, lijn(c, 46, c, k, 'rw-stomp'));
   it.draaien.forEach((d, i) => {
     if (i === it.pijl) return;
-    const [x, y] = pol(c, c, 16, d); g.append(lijn(c, c, x, y, 'rw-stomp'));
+    const [x, y] = pol(c, k, 14, d); g.append(lijn(c, k, x, y, 'rw-stomp'));
   });
-  const [x, y] = pol(c, c, 25, it.draaien[it.pijl]);
-  g.append(pijl(c, c, x, y, 'rw-pijl inkt', 7), s('circle', { cx: c, cy: c, r: 5, class: 'rw-bol' }));
+  const [x, y] = pol(c, k, 22, it.draaien[it.pijl]);
+  g.append(pijl(c, k, x, y, 'rw-pijl inkt', 7), s('circle', { cx: c, cy: 46, r: 5, class: 'rw-bol' }));
   return s('svg', { viewBox: '0 0 60 60', class: 'rw-bp-svg', 'aria-hidden': 'true' }, g);
 }
 
@@ -76,6 +77,13 @@ const STOK = { N: 0, O: 90, Z: 180, W: 270 };
 function windBolletje(x, y, letter) {
   const [sx, sy] = pol(x, y, 11, STOK[letter]);
   return s('g', {}, lijn(x, y, sx, sy, 'rw-stok'), s('circle', { cx: x, cy: y, r: 4, class: 'rw-bol' }));
+}
+// a bolletjesroute: one stack per junction, read from the bottom up, with its number under it
+function bolletjesStapel(it, nr) {
+  const letters = [...it.streek]; const hoog = letters.length * 24 + 26;
+  const g = s('g', {}, ...letters.map((l, i) => windBolletje(16, hoog - 32 - i * 24, l)),
+    s('text', { x: 16, y: hoog - 4, class: 'rw-nr', 'text-anchor': 'middle' }, String(nr)));
+  return s('svg', { viewBox: `0 0 32 ${hoog}`, width: 32, height: hoog, class: 'rw-bs-svg', 'aria-hidden': 'true' }, g);
 }
 function windGroep(it) {
   const letters = [...it.streek];
@@ -192,6 +200,8 @@ export function tekenNotatie(techniek, codes, { hier = 0, toon = false, variant 
       return h('ol.rw-tegels', items.map((it, i) => h(`li.rw-tegel${stapKlas(i, hier, toon)}`, label(`Kruispunt ${i + 1}`), kruispunt(it, i + 1, { noord: techniek === 'noordpijl' }))));
     case 'bolletje-pijltje':
       return h('ol.rw-bp', items.map((it, i) => h(`li.rw-bp-item${stapKlas(i, hier, toon)}`, label(`Teken ${i + 1}`), bolletje(it))));
+    case 'bolletjes':
+      return h('ol.rw-bs', items.map((it, i) => h(`li.rw-bs-item${stapKlas(i, hier, toon)}`, label(`Kruispunt ${i + 1}: ${it.streek}`), bolletjesStapel(it, i + 1))));
     case 'windrichting':
       return h('ol.rw-wr', items.map((it, i) => h(`li.rw-wr-item${toon && i === groep && !klaar ? '.hier' : ''}${toon && (i < groep || klaar) ? '.gehad' : ''}`,
         label(`Aanwijzing ${i + 1}: ${it.streek}, ${it.streepjes} streepje${it.streepjes === 1 ? '' : 's'}${it.laatste ? ', dan de post' : ''}`), windGroep(it))));

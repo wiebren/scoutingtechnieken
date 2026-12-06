@@ -49,3 +49,15 @@
 .wr-graden { color: var(--stil); font-size: 0.8125rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .wr-score { color: var(--stil); font-variant-numeric: tabular-nums; }
 .wr-score:empty { display: none; }
+
+/* Benoemen: the point asked stands out clearly. The others go pale, it gets a strong colour and an outline, its line runs to the edge, and a question mark sits where its name would be. */
+.wr-svg.vraagt .wr-punt:not(.licht) { opacity: 0.35; }
+.wr-svg.vraagt .wr-punt.noord { opacity: 1; }
+.wr-punt.licht .wr-links { fill: var(--oranje); }
+.wr-punt.licht .wr-rechts { fill: color-mix(in srgb, var(--oranje) 60%, var(--paneel)); }
+.wr-punt.licht .wr-links, .wr-punt.licht .wr-rechts { stroke: var(--inkt); stroke-width: 1.5; stroke-linejoin: round; }
+.wr-punt.licht .wr-streep { stroke: var(--oranje); stroke-width: 5; }
+.wr-vraagteken { display: none; }
+.wr-punt.licht .wr-vraagteken { display: inline; }
+.wr-vraagteken circle { fill: var(--oranje); stroke: var(--paneel); stroke-width: 2; }
+.wr-vraagteken text { fill: #2a1200; font-weight: 800; }

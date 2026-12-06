@@ -16,7 +16,7 @@ import { TECHNIEKEN, VOLGORDE, codeer } from './notaties.js';
 import { tekenNotatie, sleutel } from './tekeningen.js';
 import { overzicht, maakKaart2d } from './kaart2d.js';
 
-const KORT = { kruispunten: 'Kruispuntenroute', noordpijl: 'Kruispunten met noordpijl', 'bolletje-pijltje': 'Bolletje-pijltje',
+const KORT = { kruispunten: 'Kruispuntenroute', noordpijl: 'Kruispunten met noordpijl', 'bolletje-pijltje': 'Bolletje-pijltje', bolletjes: 'Bolletjesroute',
   windrichting: 'Bolletje-pijltje met windrichting', stripkaart: 'Stripkaart', ogen: 'Ogenroute / smileyroute', kralen: 'Kralentocht',
   knopen: 'Knopenroute', tijden: 'Tijdenroute', rll: 'RLL-LLL-tocht', beschrijving: 'Beschrijvende route' };
 
@@ -88,9 +88,9 @@ export default function routeLoper({ techniek = 'kruispunten', stil = false } = 
 
   const el = h('div.rw',
     kop,
-    h('div.rw-hoofd',
-      h('div.rw-links', wereldBox, knoppen, waar, actieRij, melding, einde),
-      h('div.rw-rechts', h('div.rw-notatie-kop', h('strong', 'De route')), extraChips, notatie)));
+    h('div.rw-hoofd',                                   // the route first, then the walk
+      h('div.rw-route', h('div.rw-notatie-kop', h('strong', 'De route')), extraChips, notatie),
+      h('div.rw-lopen', wereldBox, knoppen, waar, actieRij, melding, einde)));
   el.addEventListener('keydown', toets);
 
   // -- the view (3D or the map), made again for every network. `beurt` counts views, `ronde` routes: a walk that

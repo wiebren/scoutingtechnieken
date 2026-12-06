@@ -7,8 +7,7 @@
 @container (min-width: 520px) { .rw-kiezers { grid-template-columns: 1fr 1fr; } }
 
 .rw-hoofd { display: grid; gap: 14px; min-width: 0; }
-@container (min-width: 700px) { .rw-hoofd { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } }
-.rw-links, .rw-rechts { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rw-route, .rw-lopen { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
 /* the world: a box with a fixed shape that the canvas (or the map) fills */
 .rw-wereld { position: relative; }
@@ -48,10 +47,7 @@
 /* the notation */
 .rw-notatie-kop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
 .rw-notatie { display: grid; gap: 14px; }
-@container (min-width: 700px) {
-  .rw-rechts { max-height: calc(100cqw * 0.58 * 0.75 + 120px); overflow-y: auto; padding-right: 2px; }
-}
-@container (min-width: 560px) and (max-width: 699px) { .rw-notatie.twee { grid-template-columns: 1fr 1fr; } }
+@container (min-width: 560px) { .rw-notatie.twee { grid-template-columns: 1fr 1fr; } }
 .rw-blok { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .rw-blok h4 { margin: 0; font-size: 0.875rem; color: var(--stil); }
 .rw-sleutel { font-size: 0.875rem; }
@@ -105,6 +101,8 @@
 /* bolletje-pijltje: a row read from left to right */
 .rw-bp { display: flex; flex-wrap: wrap; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .rw-bp-svg { display: block; width: 52px; height: 52px; }
+.rw-bs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 6px; margin: 0; padding: 0; list-style: none; }
+.rw-bs-svg { display: block; }
 .rw-wr { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0; padding: 0; list-style: none; }
 .rw-wr-svg { display: block; }
 

@@ -637,7 +637,7 @@ function geenSporen() {
     ['4', 'Laat liggen', '<path d="M0 12V-2" class="kp-stam"/><circle cx="0" cy="-6" r="8" class="kp-kruin"/>'],
     ['5', 'Klein vuur', '<path d="M-6 10l6 -16l6 16z" class="kp-vlam"/><path d="M-12 12h24" class="kp-tak"/>'],
     ['6', 'Dieren met rust', '<ellipse cx="0" cy="4" rx="11" ry="7" class="vol"/><circle cx="10" cy="-4" r="5" class="vol"/>'],
-    ['7', 'Denk aan anderen', '<circle cx="-6" cy="-4" r="5" class="vol"/><circle cx="7" cy="-4" r="5" class="vol"/><path d="M-13 12q7 -12 14 0M0 12q7 -12 14 0" class="vol"/>'],
+    ['7', ['Denk aan', 'anderen'], '<circle cx="-6" cy="-4" r="5" class="vol"/><circle cx="7" cy="-4" r="5" class="vol"/><path d="M-13 12q7 -12 14 0M0 12q7 -12 14 0" class="vol"/>'],
   ];
   let uit = '';
   tegels.forEach(([nr, naam, beeld], i) => {
@@ -646,7 +646,8 @@ function geenSporen() {
     uit += `<rect x="${x}" y="${y}" width="78" height="86" rx="8" class="vlak2"/>`;
     uit += `<circle cx="${x + 14}" cy="${y + 14}" r="9" class="accent"/>${tekst(x + 14, y + 18, nr, { maat: 11, klasse: 'vet kp-op-accent' })}`;
     uit += `<g transform="translate(${x + 39} ${y + 40})">${beeld}</g>`;
-    uit += tekst(x + 39, y + 76, naam, { maat: 9.5 });
+    const regels = [naam].flat();
+    regels.forEach((r, j) => { uit += tekst(x + 39, y + 76 - (regels.length - 1) * 11 + j * 11, r, { maat: 9.5 }); });
   });
   return svg(352, 200, 'De zeven principes van Laat geen sporen na als zeven tegels', uit);
 }
