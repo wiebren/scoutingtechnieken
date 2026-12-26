@@ -8,6 +8,7 @@ export default [
   // Eindknopen
   { id: 'achtknoop', naam: 'Achtknoop', ook: ['Vlaamse acht', 'achtvormige knoop'], en: 'figure-eight knot', abok: '520', groep: 'eindknopen', bron: 'TKN §1.1, VIA08 §2.3.6',
     plaatje: 'touw-achtknoop',
+    doe: 'leg-achtknoop',
     waarvoor: 'Een stopknoop aan het eind van een touw, zodat het niet door een oog of blok glipt.',
     uitleg: [
       'Hij is dikker dan een gewone knoop. Ook na een flinke ruk krijg je hem weer los. Daarom is hij de gewone stopknoop, op een boot en bij het klimmen.',
@@ -54,6 +55,7 @@ export default [
   // Lussen
   { id: 'paalsteek', naam: 'Paalsteek', ook: ['bulinknoop'], en: 'bowline', abok: '1010', groep: 'lussen', bron: 'TKN §1.1',
     plaatje: 'touw-paalsteek',
+    doe: 'leg-paalsteek',
     waarvoor: 'Een vaste lus aan het eind van een touw, die niet kleiner wordt als je eraan trekt.',
     uitleg: [
       'Het eind is het stuk waarmee je de knoop legt; het staande part is de rest van het touw. Maak in het staande part een klein lusje. Het deel naar het eind toe ligt er bovenop. Dan gaat het zo:',
@@ -76,6 +78,7 @@ export default [
     naar: [{ blad: 'paalsteek' }, { blad: 'zitsteek' }, { blad: 'zekeren-touwbanen' }] },
   { id: 'vlinderknoop', naam: 'Vlinderknoop', ook: ['middenmansknoop', 'dievensteek'], en: 'alpine butterfly', abok: '1053', groep: 'lussen', bron: 'TKN §1.1',
     plaatje: 'touw-vlinderknoop',
+    doe: 'leg-vlinderknoop',
     waarvoor: 'Een vaste lus midden in een touw, die je in elke richting kunt belasten.',
     uitleg: [
       'Zo leg je hem om je hand: wikkel het touw twee keer om je hand, zo dat de middelste slag aan de kant van je vingertoppen ligt. Pak die slag, leg hem over de andere twee heen naar je pols, en steek hem eronder door weer terug. Schuif alles van je hand en trek aan de lus en de twee einden.',
@@ -124,6 +127,7 @@ export default [
     naar: [{ blad: 'slipsteek' }, { blad: 'rondtorn' }, { blad: 'mastworp' }] },
   { id: 'mastworp', naam: 'Mastworp', en: 'clove hitch', abok: '1245', groep: 'steken', bron: 'TKN §1.1',
     plaatje: 'touw-mastworp',
+    doe: 'leg-mastworp',
     waarvoor: 'Een lijn vastmaken aan een ronde paal. De meeste sjorringen beginnen en eindigen ermee.',
     uitleg: [
       'Het touw gaat twee keer om de paal, en die twee slagen kruisen elkaar. De schuine slag ligt over beide einden heen. De einden komen er onder uit, elk een andere kant op.',
@@ -369,6 +373,7 @@ export default [
     naar: [{ blad: 'mastworp' }] },
   { id: 'trompetsteek', naam: 'Trompetsteek', ook: ['touwverkortingssteek', 'touwverkorting'], en: 'sheepshank', abok: '1152', groep: 'klem', bron: 'TKN §1.1',
     plaatje: 'touw-trompetsteek',
+    doe: 'leg-trompetsteek',
     waarvoor: 'Een touw korter maken zonder het door te snijden, of een zwak stuk ontlasten.',
     uitleg: [
       'Bepaal hoeveel korter het touw moet. Leg het touw in een S van drie parten naast elkaar, elk zo lang als dat stuk. Maak aan elk eind in het staande part een lusje en leg dat over de bocht ernaast, als een halve steek.',

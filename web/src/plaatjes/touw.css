@@ -8,16 +8,17 @@
   --tw-paal: #a2723f; --tw-paal-rand: #4a2f14;
   --tw-ring: #b3bdc4; --tw-ring-rand: #434f57; --tw-ring-kern: #eef2f4;
   --tw-garen: #f3efe4; --tw-garen-rand: #5d5546;
+  --tw-hand: #f2d3b3; --tw-hand-rand: #8a5a3a; --tw-greep: #d2452d; --tw-paal-kop: #d3a874;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --tw-a: #cf9f55; --tw-a-kern: #e9c98b; --tw-b: #569fc6; --tw-b-kern: #a9d4e8; --tw-c: #d5735a; --tw-c-kern: #eeb2a2;
-    --tw-paal: #946638; --tw-ring: #9eaab2; --tw-ring-kern: #d9e1e5; --tw-garen: #e4dfd2;
+    --tw-paal: #946638; --tw-ring: #9eaab2; --tw-ring-kern: #d9e1e5; --tw-garen: #e4dfd2; --tw-hand: #c79a77; --tw-hand-rand: #59371f; --tw-greep: #ff8a6b; --tw-paal-kop: #bd9160;
   }
 }
 :root[data-theme="dark"] {
   --tw-a: #cf9f55; --tw-a-kern: #e9c98b; --tw-b: #569fc6; --tw-b-kern: #a9d4e8; --tw-c: #d5735a; --tw-c-kern: #eeb2a2;
-  --tw-paal: #946638; --tw-ring: #9eaab2; --tw-ring-kern: #d9e1e5; --tw-garen: #e4dfd2;
+  --tw-paal: #946638; --tw-ring: #9eaab2; --tw-ring-kern: #d9e1e5; --tw-garen: #e4dfd2; --tw-hand: #c79a77; --tw-hand-rand: #59371f; --tw-greep: #ff8a6b; --tw-paal-kop: #bd9160;
 }
 
 .plaatje .tw-rand, .plaatje .tw-lijf, .plaatje .tw-kern, .plaatje .tw-pijl, .plaatje .tw-wijs, .plaatje .tw-takel, .plaatje .tw-lijn { fill: none; stroke-linejoin: round; }
@@ -27,6 +28,13 @@
 .plaatje .tw-rand-vul.a, .plaatje .tw-takel.a { fill: var(--tw-a-rand); stroke: var(--tw-a-rand); }
 .plaatje .tw-lijf-vul.a { fill: var(--tw-a); }
 .plaatje .tw-naad.a { stroke: var(--tw-a); stroke-width: 0.6; }
+.plaatje .tw-naad-lijn { fill: none; opacity: 0.36; stroke-linejoin: round; }
+.plaatje .tw-naad-lijn.a { stroke: var(--tw-a-rand); }
+.plaatje .tw-naad-lijn.b { stroke: var(--tw-b-rand); }
+.plaatje .tw-naad-lijn.c { stroke: var(--tw-c-rand); }
+.plaatje .tw-lichtvlek.a { fill: var(--tw-a-kern); }
+.plaatje .tw-lichtvlek.b { fill: var(--tw-b-kern); }
+.plaatje .tw-lichtvlek.c { fill: var(--tw-c-kern); }
 .plaatje .tw-rand.b { stroke: var(--tw-b-rand); }
 .plaatje .tw-lijf.b { stroke: var(--tw-b); }
 .plaatje .tw-kern.b { stroke: var(--tw-b-kern); }
