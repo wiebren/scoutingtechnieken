@@ -232,10 +232,10 @@ export default [
       '- Leg een stevige paal dwars tussen twee bomen, in de oksels van twee zijtakken: daar waar een tak uit de stam komt. Daar ligt hij vast. Of leg hem op twee palen met een vork bovenaan.',
       '- Zet aan één kant takken schuin tegen die dwarspaal.',
       '- Bedek de takken met een dikke laag blad, gras of dennentakken. Begin onderaan. Dan vallen de lagen over elkaar, net als dakpannen.',
-      'Zet de dichte kant naar de wind. Aan de open kant kan een vuurtje. Dat geeft zijn warmte onder het dak.',
+      'Zet de dichte kant naar de wind. Aan de open kant kan een vuurtje. Dat geeft zijn warmte onder het dak. Houd het klein en een flink stuk van het dak af: droog blad en gras vatten snel vlam, ook door een vonk. Doe het vuur uit voordat je gaat slapen.',
     ],
     letOp: 'Bouwen in de natuur mag alleen als de eigenaar of de boswachter het goedvindt. Vraag het dus eerst. Gebruik dood hout. Breek je afdak na afloop weer af.',
-    naar: [{ blad: 'a-frame-shelter' }, { blad: 'tarp' }, { blad: 'terrein-ontzien' }] },
+    naar: [{ blad: 'a-frame-shelter' }, { blad: 'tarp' }, { blad: 'stookplek' }, { blad: 'terrein-ontzien' }] },
   { id: 'a-frame-shelter', naam: 'A-frame-shelter', ook: ['A-frame', 'driehoekshut'], en: 'A-frame shelter', groep: 'onderkomen', bron: 'TKN §9',
     plaatje: 'shelter-a-frame', doe: 'a-frame-3d',
     uitleg: [

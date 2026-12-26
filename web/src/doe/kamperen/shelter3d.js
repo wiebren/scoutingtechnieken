@@ -114,6 +114,7 @@ const metTijd = (stappen) => stappen.map((st, i) => ({ ...st, t: i / (stappen.le
 const AFDAK = (() => {
   // the cross pole lies at BX, against the trunks, in the crook (oksel) of a side branch of each tree
   const BALK = 1.35; const BX = -0.17; const YB = 1.3; const VOET = -1.75; const N = 9; const DIK = 0.28;
+  const VUUR = 2.2;                    // well away from the dry leaves of the roof
   const n = eenheid([-BALK, 0, BX - VOET]);
   const dak = { id: 'dak', n, m: [(VOET + BX) / 2, 0, BALK / 2] };
   return {
@@ -127,7 +128,7 @@ const AFDAK = (() => {
       { naam: 'Dwars­paal', tekst: 'Stap 1: leg een stevige paal dwars tussen de twee bomen, in de oksels van twee zijtakken: daar waar een tak uit de stam komt. Daar ligt hij vast.' },
       { naam: 'Takken', tekst: 'Stap 2: zet aan één kant takken schuin tegen de dwarspaal, dicht naast elkaar. Die kant komt naar de wind.' },
       { naam: 'Blad erop', tekst: 'Stap 3: bedek de takken met een dikke laag blad, gras of dennentakken. Begin onderaan: dan vallen de lagen over elkaar, net als dakpannen.' },
-      { naam: 'Vuurtje', tekst: 'Stap 4: aan de open kant kan een vuurtje, als het mag. Dat geeft zijn warmte onder het dak.' },
+      { naam: 'Vuurtje', tekst: 'Stap 4: aan de open kant kan een vuurtje, als het mag. Dat geeft zijn warmte onder het dak. Houd het klein, en een flink stuk van het droge blad af.' },
     ]),
     klaar: 'Klaar: de dichte kant staat naar de wind. Je zit of ligt onder het dak, met het vuur aan de open kant.',
     delen([balk, takken, blad, vuur]) {
@@ -165,9 +166,9 @@ const AFDAK = (() => {
         const op = klem(vuur * 2);
         for (let i = 0; i < 8; i++) {
           const a = (i / 8) * 2 * Math.PI;
-          uit.push({ soort: 'bol', p: [1.45 + 0.24 * Math.cos(a), 0.24 * Math.sin(a), 0.04], r: 0.06, kleur: 'steen', op, plat: true });
+          uit.push({ soort: 'bol', p: [VUUR + 0.24 * Math.cos(a), 0.24 * Math.sin(a), 0.04], r: 0.06, kleur: 'steen', op, plat: true });
         }
-        uit.push({ soort: 'vuur', p: [1.45, 0, 0], grootte: 0.35 * zacht(klem(vuur * 1.5)), op });
+        uit.push({ soort: 'vuur', p: [VUUR, 0, 0], grootte: 0.3 * zacht(klem(vuur * 1.5)), op });
         uit.push(...slaapzak(-0.85, 0.85, 0.02, klem((vuur - 0.5) * 2), -0.7));
       }
       return { delen: uit, labels };
