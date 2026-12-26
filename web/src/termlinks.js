@@ -15,6 +15,8 @@ const NIET_BIJ = {
   'geen-keuring-3m': ['tocht-logboek'], 'materiaalkeuring': ['tocht-logboek'], 'zekeren-touwbanen': ['tocht-logboek'],
   'maankompas': ['windrichting'], 'bolletje-pijltje-windrichting': ['windrichting'], 'hierogliefenroute': ['windrichting'], 'kompasroute': ['windrichting'],
   'eetbare-planten': ['schaal'], 'regels-natuurgebied': ['schaal'], 'beaufort': ['schaal'],
+  'slipsteek': ['doorsteek'], 'kompas-onderdelen': ['windrichting'], 'bolletjesroute': ['windrichting'],
+  'kompas-onbetrouwbaar': ['storm'], 'geocaching': ['tocht-logboek'], 'weerlogboek': ['tocht-logboek'],
 };
 
 let patroon = null;
