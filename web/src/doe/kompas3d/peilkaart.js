@@ -111,7 +111,7 @@ export default function peilkaart({ modus: start = 'twee', stil = false } = {}) 
       schakel('Namen', true, (v) => kijker.zetNamen(v))),
     opdrachtRegel, stappen, peilDeel, kaartDeel,
     acties(
-      actie('Opnieuw, ergens anders', 'opnieuw', () => nieuw(), { klein: true }),
+      actie('Opnieuw, zelfde plek', 'opnieuw', () => nieuw(), { klein: true }),
       actie('Ander landschap', 'opnieuw', () => { veld = maakVeld(1 + Math.floor(Math.random() * 99999)); kijker.zetVeld(veld); tekenKaart(); nieuw(); }, { klein: true })),
     melding, uitslag,
     h('p.doe-stil.k3-hulp', 'Op de kaart doet de naald niet mee: je legt het kompas met de noordlijnen langs de blauwe noord-zuidlijnen. De lijn loopt van het baken naar jou, dus je zet de terugkoers uit: je peiling plus of min 180°. Hier wijst de naald precies langs de noord-zuidlijnen; in het echt wijst hij in Nederland ongeveer 3° oostelijker (declinatie), en dat merk je over een paar honderd meter nauwelijks.'));

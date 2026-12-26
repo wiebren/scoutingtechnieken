@@ -166,7 +166,7 @@ export default function declinatie() {
     const n = nulJaar(plaats);
     const bijNul = n != null && Math.abs(jaar + (NU - JAAR) - n) < 1;
     nul.hidden = !bijNul;
-    nul.textContent = bijNul ? `Rond ${Math.round(n)} ging de declinatie in ${plaats.naam} door nul: de naald wees toen precies naar het ware noorden. Daarvoor wees hij westelijk; dat staat nog in oudere boeken.` : '';
+    nul.textContent = bijNul ? `Rond ${Math.round(n)} ging de declinatie in ${plaats.naam} door nul: de naald wees toen precies naar het ware noorden. Daarvoor wees hij westelijk.` : '';
     noot.textContent = `${dec < 0 && !bijNul ? `In ${jaar} wees de naald hier nog westelijk van het ware noorden. ` : ''}`
       + `De getallen van ${JAAR} kloppen tot op ongeveer 0,4°. Hoe verder ervandaan, hoe minder precies.`;
   }

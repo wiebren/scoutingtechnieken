@@ -8,6 +8,15 @@ import { h } from './dom.js';
 /** Names that in the text are nearly always an ordinary word: "teken" is a sign there, the blad is about ticks. */
 const NIET = new Set(['teken']);
 
+/** Per blad the bladen its text does not link to: the word is there, but means something else (a ship's log is not the
+ *  Logboek of a hike, and wild boars that "woelen" do not lash poles). */
+const NIET_BIJ = {
+  'lichaamsmaten': ['meetlat'], 'leeuw': ['achterstevoren'], 'wild-zwijn': ['woelen'],
+  'geen-keuring-3m': ['tocht-logboek'], 'materiaalkeuring': ['tocht-logboek'], 'zekeren-touwbanen': ['tocht-logboek'],
+  'maankompas': ['windrichting'], 'bolletje-pijltje-windrichting': ['windrichting'], 'hierogliefenroute': ['windrichting'], 'kompasroute': ['windrichting'],
+  'eetbare-planten': ['schaal'], 'regels-natuurgebied': ['schaal'], 'beaufort': ['schaal'],
+};
+
 let patroon = null;
 let naarId = null;
 
@@ -32,7 +41,7 @@ function idVan(woord) {
  */
 export function termLinks(eigen, linkNaar) {
   if (!patroon) maak();
-  const al = new Set([eigen]);
+  const al = new Set([eigen, ...(NIET_BIJ[eigen] ?? [])]);
   return (tekst) => {
     const uit = [];
     let i = 0;

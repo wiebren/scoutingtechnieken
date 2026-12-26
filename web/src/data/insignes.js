@@ -157,7 +157,8 @@ export const INSIGNES = [
           { titel: 'Bijl', bladen: ['bijl-doorgeven', 'bloedcirkel'] },
           { titel: 'Zaag', bladen: ['zagen-houtbewerking'] },
           { titel: 'Kennis en onderhoud', bladen: ['hout-voor-snijwerk', 'mes-onderhoud'] },
-          { titel: 'Sierwerk', bladen: ['snijwerk'] },
+          { titel: 'Sierwerk', bladen: ['snijwerk'], zonderBlad: [
+            { k: 'houtbewerken-1-schilmesje', t: 'Een schilmesje gebruiken: een appel schillen en komkommer in reepjes snijden.' }] },
         ] },
       2: { kort: 'De snijgrepen beheersen en er een tentharing mee snijden. Met een handbijl een stammetje doorhakken met een V, weten waar je op let en wat het lastig maakt, en soorten handbijlen kennen. Met een beugelzaag werken en een schijf van een stam zagen. Weten welk hout je wel en niet gebruikt, een zakmes slijpen, en bijlen en zagen opbergen. Een werkstuk van vers hout maken en afwerken.',
         delen: [

@@ -567,6 +567,7 @@ export default [
       '- De lijn van het eerste naar het tweede steentje loopt van west naar oost. Ga staan met het eerste steentje links en het tweede rechts: je kijkt naar het noorden.',
       'Preciezer: begin een uur voordat de zon het hoogst staat, en markeer later het moment dat de schaduw weer even lang is als de eerste keer. Die twee punten liggen precies oost-west.',
     ],
+    letOp: 'Doe het zo dicht mogelijk bij het midden van de dag. Halverwege de ochtend kan het in de zomer 20° en in de winter meer dan 30° mis zijn.',
     naar: [{ blad: 'noorden-zonder-kompas' }] },
   { id: 'zonnewijzer', naam: 'Zelfgemaakte zonnewijzer', ook: ['middagschaduw', 'kortste schaduw'], groep: 'zonderkompas', bron: 'KK §14c',
     doe: 'zonnewijzer',

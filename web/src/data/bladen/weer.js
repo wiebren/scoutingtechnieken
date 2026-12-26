@@ -62,7 +62,7 @@ export default [
     'Hij ontstaat bijvoorbeeld als mist optrekt, of tegen de avond, als stapelwolken uitzakken.',
   ]),
   wolk('stratus', 'Stratus', ['laaghangende bewolking', 'grijze lucht'], 'stratus', [
-    'Een egale grijze laag, laag boven de grond: soms zie je de top van een toren of een flat er niet meer boven uitkomen. Er kan motregen uit vallen.',
+    'Een egale grijze laag, laag boven de grond. Soms verdwijnt de top van een toren of een flat erin. Er kan motregen uit vallen.',
     'Stratus lijkt op mist die los van de grond hangt. Hij kan overgaan in stratocumulus.',
   ], { naar: [{ blad: 'mist' }] }),
   wolk('cumulus', 'Cumulus', ['stapelwolk', 'stapelwolken', 'mooiweerwolk'], 'cumulus', [
@@ -274,7 +274,7 @@ export default [
     naar: [{ blad: 'hitte' }, { blad: 'zon-door-het-jaar' }] },
 
   // Onweer
-  { id: 'flits-donder', naam: 'Flits en donder tellen', ook: ['onweer', 'bliksem', 'afstand onweer'], groep: 'onweer',
+  { id: 'flits-donder', naam: 'Flits en donder tellen', ook: ['onweer', 'bliksem', 'afstand onweer'], en: 'flash-to-bang', groep: 'onweer',
     doe: 'onweer',
     bron: 'KNMI-O (afstand); Scouting Nederland (veiligheid bij onweer)',
     uitleg: [
@@ -347,7 +347,7 @@ export default [
       'Het is ongeveer elke 12 uur en 25 minuten hoogwater. Elke dag is het dus bijna een uur later dan de dag ervoor.',
       '- Staan zon, maan en aarde op één lijn, bij nieuwe en bij volle maan, dan trekken zon en maan samen. Het verschil tussen hoog- en laagwater is dan het grootst: springtij. Dat valt ruim twee dagen na nieuwe of volle maan.',
       '- Staan zon en maan haaks, bij eerste en laatste kwartier, dan werken ze elkaar tegen. Het verschil is dan het kleinst: doodtij.',
-      'Extreem hoog water heet springvloed. Valt springtij samen met een zware noordwesterstorm, dan kan het water gevaarlijk hoog komen. Zo ontstond in 1953 de Watersnoodramp in Zeeland en Zuid-Holland.',
+      'Het hoge water bij springtij heet springvloed. Duwt een zware storm het water nog hoger, dan heet dat een stormvloed. Valt springtij samen met een zware noordwesterstorm, dan kan het water gevaarlijk hoog komen. Zo ontstond in 1953 de Watersnoodramp in Zeeland, Zuid-Holland en Noord-Brabant.',
       'Hoe hoog het water komt en hoe laat, verschilt per plek. Ga je naar het strand of het wad, kijk dan vooraf wanneer het hoog- en laagwater is.',
     ],
     verwijs: [{ naam: 'Rijkswaterstaat Waterinfo: waterstanden en getij', url: 'https://waterinfo.rws.nl' }],
@@ -360,7 +360,7 @@ export default [
       '- Daarbuiten zie je een hap uit de zon: een gedeeltelijke verduistering.',
       'Bij een maansverduistering staat de aarde tussen de zon en de maan. De maan schuift door de schaduw van de aarde. Dat kan alleen bij volle maan. Bij een totale maansverduistering wordt de maan koperrood: een bloedmaan. Je ziet hem overal waar het dan nacht is.',
       'Waarom niet elke maand? De baan van de maan staat een beetje scheef, ongeveer 5 graden. Meestal schuift de maan net boven of onder de zon of de schaduw langs.',
-      'Ergens op aarde zijn er een paar zonsverduisteringen per jaar. Maar op één plek zie je maar zelden een totale.',
+      'Ergens op aarde zijn er een paar zonsverduisteringen per jaar. Maar op één plek zie je maar zelden een totale. In Nederland is de volgende gedeeltelijke op 2 augustus 2027, het meest rond 11 uur ’s ochtends.',
     ],
     letOp: 'Kijk nooit zonder bescherming naar de zon, ook niet als hij voor een groot deel bedekt is. Een zonnebril helpt niet: je ogen kunnen blijvend beschadigd raken. Gebruik een echte eclipsbril (met de norm ISO 12312-2) zonder krassen of gaatjes, of kijk naar een beeld van de zon dat je op papier laat vallen. Naar een maansverduistering kun je gewoon kijken.',
     naar: [{ blad: 'maan-waarom' }, { blad: 'getijden' }] },
@@ -372,7 +372,7 @@ export default [
       '- De zon blaast steeds kleine, elektrisch geladen deeltjes de ruimte in. Bij een uitbarsting op de zon zijn het er heel veel.',
       '- Het magnetisch veld van de aarde buigt ze af naar de polen.',
       '- Daar botsen ze, hoog in de lucht, op zuurstof en stikstof. Die geven dan licht. Groen komt van zuurstof op 100 tot 300 km hoogte, rood van zuurstof nog hoger.',
-      'In Nederland zie je het een of twee keer per jaar, na een flinke uitbarsting op de zon. Kijk dan naar het noorden, op een donkere plek zonder wolken. Van mei tot en met augustus is het hier ’s nachts te licht.',
+      'In Nederland zie je het een of twee keer per jaar, na een flinke uitbarsting op de zon. Kijk dan naar het noorden, op een donkere plek zonder wolken. Van eind mei tot eind juli wordt het hier ’s nachts niet helemaal donker: dan zie je het minder goed.',
       'Op 10 mei 2024 en in de nacht van 19 op 20 januari 2026 was het noorderlicht in grote delen van Nederland te zien.',
       'De zon is niet elk jaar even onrustig: het gaat op en neer in ongeveer elf jaar. In de drukke jaren is de kans op noorderlicht het grootst.',
     ],
@@ -490,9 +490,9 @@ export default [
   { id: 'iss', naam: 'ISS en satellieten', ook: ['ruimtestation', 'satelliet', 'International Space Station'], en: 'International Space Station', groep: 'sterren', bron: 'TKN §6.6, WP-ISS', plaatje: 'iss-baan', ken: true,
     uitleg: [
       'Zie je een licht dat rustig en snel over de hemel schuift, zonder te knipperen? Dan is het een satelliet. De helderste is het ruimtestation ISS: in een paar minuten gaat het over de hele hemel, en het verdwijnt soms ineens als het in de schaduw van de aarde komt.',
-      'Een vliegtuig knippert, met rode en groene lichtjes. Een ster beweegt niet. Op de site van NASA zie je wanneer het ISS over Nederland komt.',
+      'Een vliegtuig knippert, met rode en groene lichtjes. Een ster beweegt niet. In de gratis app Spot the Station van NASA zie je wanneer het ISS over jouw plek komt.',
     ],
-    verwijs: [{ naam: 'Spot the Station (NASA)', url: 'https://spotthestation.nasa.gov/' }],
+    verwijs: [{ naam: 'Spot the Station (NASA)', url: 'https://www.nasa.gov/spot-the-station/' }],
     naar: [{ blad: 'planeten' }] },
   { id: 'planeten', naam: 'Planeten aan de hemel', ook: ['Venus', 'avondster', 'morgenster', 'Jupiter', 'Mars'], en: 'planets', groep: 'sterren', bron: 'NAV §6', plaatje: 'planeten-avond', ken: true,
     uitleg: [
@@ -530,7 +530,7 @@ export default [
     uitleg: [
       'Sterren staan zo ver weg dat kilometers niet handig zijn. Sterrenkundigen rekenen in lichtjaren: de afstand die licht in een jaar aflegt. Licht gaat bijna 300.000 km per seconde, dus een lichtjaar is ongeveer 9,46 biljoen km.',
       'Het licht dat je nu van een ster ziet, is dus lang geleden vertrokken. Het licht van Wega is 25 jaar onderweg: je ziet Wega zoals hij 25 jaar geleden was.',
-      'De dichtstbijzijnde ster, na de zon, is Proxima Centauri: 4,25 lichtjaar, in het sterrenbeeld Centaur. Hij is te zwak voor het blote oog, en de Centaur komt in Nederland niet boven de horizon.',
+      'De dichtstbijzijnde ster, na de zon, is Proxima Centauri: 4,25 lichtjaar, in het sterrenbeeld Centaur. Hij is te zwak voor het blote oog, en in Nederland komt hij nooit boven de horizon.',
       'Een sterrenkaart met afstanden: zoek zeven heldere sterren op de draaiende sterrenkaart en schrijf de afstanden uit de tabel erbij.',
     ],
     tabel: {
@@ -564,7 +564,7 @@ export default [
     tabel: {
       kop: ['Zwerm', 'Wanneer', 'Lijken te komen uit'],
       rijen: [
-        ['Quadrantiden', '1 tot 6 januari', 'Ossenhoeder'],
+        ['Quadrantiden', 'het meest rond 3 januari', 'Ossenhoeder'],
         ['Perseïden', 'het meest rond 13 augustus', 'Perseus'],
         ['Geminiden', 'het meest rond 14 december', 'Tweelingen'],
       ],

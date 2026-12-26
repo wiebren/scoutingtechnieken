@@ -159,7 +159,7 @@ export default function hoogteprofiel() {
       h('p.hp-uitleg', 'Sleep A en B over de kaart. Onder de kaart zie je hoe hoog het is langs de lijn.'),
       h('div.chips', { role: 'group', 'aria-label': 'Welk punt verschuiven de pijltjes?' }, chips),
       stand,
-      h('p.hp-noot', 'Om de 2,5 m hoogte een lijn, de lijn van elke 10 m het dikst, zoals op de topografische kaart. Liggen ze dicht bij elkaar, dan is het steil.')));
+      h('p.hp-noot', 'Om de 2,5 m hoogte een lijn, zoals op de topografische kaart. De lijn van elke 10 m is hier dikker getekend; op de kaart is hij donkerder. Liggen ze dicht bij elkaar, dan is het steil.')));
 
   // -- drawing
   function teken(vertel = true) {

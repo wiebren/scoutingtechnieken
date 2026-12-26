@@ -264,8 +264,8 @@ function warmtefront() {
   uit += `<path d="M20 196 L20 140 Q40 118 76 126 L96 150 Z" class="w-donker"/>${regen(26, 94, 160, 196, 8)}`;
   uit += tekst(52, 142, 'Ns', { maat: 11, klasse: 'vet op-donker' });
   uit += '<path d="M96 146 Q140 108 176 112 L170 122 Q130 120 104 152Z" class="w-laag"/>' + tekst(140, 128, 'As', { maat: 11, klasse: 'vet' });
-  uit += '<rect x="182" y="84" width="74" height="8" rx="4" class="w-sluier"/>' + tekst(218, 106, 'Cs', { maat: 11, klasse: 'vet' });
-  uit += '<path d="M262 50 C278 50 292 44 304 36 q4 -5 9 -3 M270 58 C284 58 296 52 306 46" class="w-veeg"/>' + tekst(286, 76, 'Ci', { maat: 11, klasse: 'vet' });
+  uit += '<rect x="182" y="84" width="74" height="8" rx="4" class="w-sluier"/>' + tekst(218, 79, 'Cs', { maat: 11, klasse: 'vet' });
+  uit += '<path d="M262 50 C278 50 292 44 304 36 q4 -5 9 -3 M270 58 C284 58 296 52 306 46" class="w-veeg"/>' + tekst(250, 54, 'Ci', { maat: 11, klasse: 'vet' });
   // you, on the ground, with the front coming towards you from the left
   uit += '<path d="M0 196 H340 V230 H0Z" class="w-grond"/>';
   uit += '<circle cx="296" cy="206" r="5" class="vol"/>' + tekst(296, 224, 'jij', { maat: 10.5 });

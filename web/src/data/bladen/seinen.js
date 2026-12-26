@@ -18,7 +18,6 @@ export default [
       'De tabel volgt de internationale norm, van de ITU (de wereldorganisatie voor telecommunicatie). Leer de letters niet als rijtje punten en strepen, maar als een ritme: zo herken je ze als je ze hoort.',
       'SOS sein je als één teken, zonder pauze tussen de letters: · · · – – – · · ·.',
     ],
-    letOp: 'In sommige morsetabellen op internet, ook van scoutingsites, staan fouten (bij de haakjes, de puntkomma en het foutteken).',
     naar: [{ blad: 'morse-hulpwoorden' }, { blad: 'morse-leren' }, { blad: 'morseboom' }, { blad: 'morse-tijd' }, { blad: 'morse-procedure' }] },
   { id: 'morse-hulpwoorden', naam: 'Morse-hulpwoorden', ook: ['ezelsbruggetjes', 'woordjesmethode', 'o-methode', 'Coca-cola'], groep: 'morse', bron: 'NAV §4a (IND, EZB)',
     doe: 'morse-hulpwoorden',
@@ -166,7 +165,7 @@ export default [
     doe: 'vreede',
     uitleg: [
       'Het seinstelsel van de Nederlandse padvinders van vroeger. Luitenant ter zee Vreede bedacht het in 1886. Tot in de jaren dertig seinden de welpen met Vreede, en verkenners mochten kiezen: morse of Vreede.',
-      'Je seint met twee vlaggetjes: een rode in je rechterhand en een andere in je linker. Elke arm staat in een van vijf standen, altijd recht opzij van je lichaam: 0 omlaag (rust), 1 recht omhoog, 2 schuin omhoog, 3 opzij en 4 schuin omlaag. Een letter is een stand van de rechterarm samen met een stand van de linkerarm. Na elke letter ga je terug naar rust.',
+      'Je seint met twee vlaggetjes: een rode in je rechterhand en een andere in je linker. Elke arm staat in een van vijf standen, naast je lichaam en niet ervoor: 0 omlaag (rust), 1 recht omhoog, 2 schuin omhoog, 3 opzij en 4 schuin omlaag. Een letter is een stand van de rechterarm samen met een stand van de linkerarm. Na elke letter ga je terug naar rust.',
       'De ezelsbruggetjes van toen:',
       '- Arie Eet Ook Uien: met de rechterarm in rust zijn het de klinkers A, E, O en U.',
       '- Ben Heden Niet Thuis: met de linkerarm in rust zijn het B, H, N en T.',
@@ -206,8 +205,8 @@ export default [
   { id: 'groepen-van-drie', naam: 'Noodsein van drie', ook: ['drie vuren', 'drie fluitstoten', 'drie flitsen'], groep: 'nood', bron: 'NAV §4d (WP-Dist)', ken: true,
     plaatje: 'groep-van-drie',
     uitleg: [
-      'In Groot-Brittannië en Noord-Amerika is drie het getal van nood: drie vuren in een driehoek, drie steenhopen, drie fluitstoten, drie lichtflitsen. Het antwoord is ook drie.',
-      'In de Alpen gebruik je het alpiene noodsein: zes keer per minuut, met drie als antwoord.',
+      'In Noord-Amerika is drie het getal van nood: drie vuren in een driehoek, drie steenhopen, drie fluitstoten, drie lichtflitsen. Het antwoord is ook drie.',
+      'In de Alpen en in de Britse bergen gebruik je het alpiene noodsein: zes keer per minuut, met drie als antwoord. Drie betekent daar dus: we hebben je gehoord.',
     ],
     naar: [{ blad: 'alpien-noodsein' }] },
   { id: 'grond-luchtcode', naam: 'Grond-luchtcode', ook: ['grondseinen', 'tekens voor een vliegtuig', 'V X N Y'], en: 'ground-air emergency code', groep: 'nood', bron: 'NAV §4d (FAA)',
@@ -330,7 +329,7 @@ export default [
       '- Drie kort en één lang: patrouilleleiders, kom hier.',
       'De scoutingfluit lijkt op een Engelse politiefluit. Zeeverkenners gebruiken ook de bootsmansfluit.',
     ],
-    letOp: '‘Drie keer kort is gevaar’ hoor je vaak, maar dat staat niet bij Baden-Powell. Het noodsein in de bergen is zes stoten per minuut.',
+    letOp: 'Drie keer kort is hier geen teken voor gevaar. In nood in de bergen geef je zes stoten per minuut: het alpiene noodsein.',
     naar: [{ blad: 'alpien-noodsein' }, { blad: 'handsignalen' }] },
 
   // Portofoon

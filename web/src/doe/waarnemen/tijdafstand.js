@@ -51,7 +51,7 @@ export default function tijdAfstand() {
       klok, klokTekst));
 
   function reken(van) {
-    tempoTekst.textContent = `${getal(tempo, 1)} km per uur is ${mmss(60 / tempo)} minuut per kilometer.`;
+    tempoTekst.textContent = `${getal(tempo, 1)} km per uur is ${mmss(60 / tempo)} minuten per kilometer.`;
     if (van === 'min') {
       const m = Number(minVeld.value);
       kmVeld.value = minVeld.value === '' ? '' : Math.round((m / 60) * tempo * 10) / 10;

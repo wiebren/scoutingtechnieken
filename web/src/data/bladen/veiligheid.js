@@ -123,7 +123,7 @@ export default [
       '- Kijk voor je vertrekt naar de weersverwachting. Bij zware regen of onweer gaat de tocht niet door.',
       '- Spreek van tevoren af wat je doet als het toch gaat onweren, en een plek waar de leiding je kan ophalen.',
       '- Hoor je onweer, zoek dan een veilige schuilplaats: niet onder een losse boom, niet bij ijzeren hekken of palen, geen paraplu, en weg van open water.',
-      '- Is er geen schuilplaats, maak jezelf dan klein: op je hurken, en wacht tot het ergste voorbij is.',
+      '- Is er geen schuilplaats, maak jezelf dan klein: op je hurken, met je voeten tegen elkaar en je armen om je knieën. Ga niet liggen. Blijf als groep minstens 2 meter uit elkaar, en wacht tot het ergste voorbij is.',
     ],
     naar: [{ blad: 'flits-donder' }, { blad: 'onweer-schuilplek' }, { blad: 'storm' }] },
   { id: 'storm', naam: 'Storm', ook: ['harde wind', 'windkracht 9'], en: 'storm', groep: 'oppad', bron: 'TKN §8.3 (SN-VK)', ken: true,
@@ -483,7 +483,8 @@ export default [
     uitleg: [
       'Een gebroken bot. Je ziet het soms aan een rare stand, zwelling, of omdat iemand het niet kan bewegen van de pijn.',
       'Eerst: laat het liggen zoals het ligt, en voorkom dat het beweegt. Bij een arm of schouder houdt de gewonde de arm zelf vast. Een duidelijke breuk koel je niet. Niets eten of drinken. Doe ringen en armbanden af voordat het dik wordt. Is er een wond, dek die dan voorzichtig af, zonder het been of de arm te bewegen. Ligt iemand, leg dan iets over hem heen tegen de kou.',
-      '112 bij een gebroken been, heup of bekken, een open breuk (bot door de huid), een rare stand, hevige pijn, of als een arm of been blauw of heel bleek wordt. Bij een hand, arm, schouder, voet, enkel, onderbeen of knie: de huisarts of de huisartsenpost. Breng iemand alleen zelf naar het ziekenhuis als de huisarts dat zegt.',
+      '112 bij een gebroken been, heup of bekken, ook als je alleen maar denkt dat een bovenbeen, heup of bekken gebroken is. En altijd bij een open breuk (bot door de huid), een rare stand, hevige pijn, of als een arm of been blauw of heel bleek wordt.',
+      'Zie je dat allemaal niet, maar is een hand, arm, schouder, voet, enkel, onderbeen of knie misschien gebroken? Bel dan de huisarts of de huisartsenpost. Twijfel je, bel dan 112. Breng iemand alleen zelf naar het ziekenhuis als de huisarts dat zegt.',
     ],
     verwijs: EHBO,
     naar: [{ blad: 'verstuiking' }, { blad: 'verbanden' }, { blad: 'verplaatsen' }] },
@@ -508,7 +509,7 @@ export default [
   { id: 'ernstige-bloeding', naam: 'Hevige bloeding', ook: ['levensbedreigende bloeding', 'slagaderlijke bloeding', 'bloeding stelpen', 'drukpunten', 'tourniquet', 'stuk vinger eraf'], en: 'severe bleeding', groep: 'ehbo', bron: 'VIA08 §5.4; WU NREH26',
     plaatje: 'bloeding-drukken',
     uitleg: [
-      'Bloed dat hard uit een wond stroomt of spuit, of een wond die maar niet stopt met bloeden. Dan kan iemand in een paar minuten te veel bloed verliezen.',
+      'Bloed dat hard uit een wond stroomt of spuit. Dan kan iemand in een paar minuten te veel bloed verliezen. Een kleine wond die een beetje blijft bloeden is iets anders: bel daarvoor meteen de huisarts of de huisartsenpost.',
       'Eerst: bel 112, of laat dat doen, met de telefoon op de luidspreker. Druk meteen hard op de wond zelf: met twee handen en een doek of een kledingstuk ertussen, en leun er met je gewicht op. Is de wond diep, prop de doek er dan in. Druk minstens 3 minuten, en kijk dan pas of het bloeden gestopt is.',
       'Gestopt? Leg dan een wonddrukverband aan. Bloedt het nog? Blijf drukken tot de ambulance het overneemt.',
       'Laat de gewonde gaan liggen, met zo min mogelijk moeite, of zoals het voor hem het prettigst is. Leg iets onder hem en iets over hem heen, zodat hij niet afkoelt.',
@@ -517,7 +518,7 @@ export default [
     ],
     letOp: 'Druk geen slagader dicht tussen de wond en het hart: druk op de wond zelf. Een tourniquet, een band die een arm of been afknelt, is alleen voor wie daarvoor getraind is, met een goedgekeurde tourniquet. Maak er geen van een das of een riem.',
     verwijs: EHBO,
-    naar: [{ blad: '112-bellen' }, { blad: 'verbanden' }, { blad: 'shock' }, { blad: 'eerste-hulp-basis' }, { blad: 'ehbo-set' }] },
+    naar: [{ blad: '112-bellen' }, { blad: 'schaafwond' }, { blad: 'verbanden' }, { blad: 'shock' }, { blad: 'eerste-hulp-basis' }, { blad: 'ehbo-set' }] },
   { id: 'shock', naam: 'Shock', ook: ['in shock', 'circulatieshock', 'veel bloedverlies'], en: 'shock', groep: 'ehbo', bron: 'VIA08 §5.6; WU NREH26',
     plaatje: 'shock-liggen',
     uitleg: [

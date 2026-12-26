@@ -190,7 +190,7 @@ function blijde() {
   const vast = armPunt(kort - 0.12, -d / 2);
   b.lijn([vast, plus(katrol, [0.04, 0.03, 0]), plus(katrol, [-0.02, -0.05, 0]), [-5.0, 0.8, 0], [-5.6, 0.03, 0.4]], 'trektouw',
     { dik: 0.007, naam: 'trektouw', volgt: ['arm', null, null, null, null] });
-  b.stap('Schieten', 'Leg een zachte bal in het bakje. Iedereen staat achter de blijde, het schietveld voor de blijde is afgezet en leeg. Op het commando trekken de trekkers het touw in één keer hard naar achteren: de arm zwaait omhoog en slaat tegen de aanslag, en de bal vliegt naar voren.');
+  b.stap('Schieten', 'Leg een zachte bal in het bakje. Iedereen staat achter de blijde, buiten het bereik van de arm; het schietveld voor de blijde is afgezet en leeg. Op het commando trekken de trekkers het touw in één keer hard naar achteren: de arm zwaait omhoog en slaat tegen de aanslag, en de bal vliegt naar voren.');
   return {
     naam: 'Blijde', ...m, grond: 'gras', zicht: { theta: 0.95, phi: 1.12 },
     extra: ['1 emmer of bakje', 'zachte ballen (sponsballen, tennisballen)', '1 katrol', '1 trektouw van ±10 m', 'een jutezak om de aanslag'],
@@ -246,7 +246,7 @@ function binnenbandKatapult() {
   b.ding('zeil', { punten: [[zak[0], 1.2, -0.12], [zak[0], 1.2, 0.12], [zak[0], 0.96, 0.12], [zak[0], 0.96, -0.12]], normaal: eenheid([-1, 0.3, 0]) });
   b.ding('koord', { p: [zak[0] - 0.08, 1.08, 0], r: 0.07 });
   b.beweeg(null);
-  b.stap('Schieten', 'Eén scout trekt de zak met de bal naar achteren, tussen de langsliggers door, en laat los. Iedereen anders staat achter de katapult; het schietveld ervoor is afgezet.');
+  b.stap('Schieten', 'Eén scout trekt de zak met de bal naar achteren, tussen de langsliggers door, en laat los. Iedereen anders staat ruim achter de schutter en opzij, niet in één lijn met de banden; het schietveld ervoor is afgezet.');
   return {
     naam: 'Katapult met binnenbanden', ...m, grond: 'gras', zicht: { theta: 1.0, phi: 1.1 },
     extra: ['3 oude fietsbinnenbanden', 'een zak of lap voor de bal', 'zachte ballen'],
@@ -363,7 +363,7 @@ function hangbrug() {
   b.stap('Ankers', 'Zet achter elk portaal, zo’n 4,5 m verder, twee zware ankers: haringen in serie (3-2-1) met slingersjorringen.');
   const zt = 0.62;
   const ankers = portalen.map((p) => [-1, 1].map((k) => b.anker([p.s * (XP + 4.5), 0, k * zt], [p.s, 0, 0], [3, 2, 1])));
-  b.stap('Draagtouwen', 'Leg twee dikke draagtouwen over de bovenregels. Span ze achter elk portaal met een vierloper naar het anker, en laat ze ruim doorhangen: hoe strakker, hoe harder ze aan de ankers trekken.');
+  b.stap('Draagtouwen', 'Leg twee dikke draagtouwen over de bovenregels. Span ze achter elk portaal met een vierloper naar het anker, en laat ze ruim doorhangen: hoe strakker, hoe harder ze aan de ankers trekken. Zet het touw daarna vast aan het anker en haal de takel eraf. Het model laat de takels zitten, zodat je ziet waar ze komen.');
   const ytop = 3.6 + rr / 2 + 0.012; const ymid = 2.25;
   const yDraag = (x) => ytop - (ytop - ymid) * (1 - (x / xr(1)) ** 2);
   for (const [i, k] of [[0, -1], [1, 1]]) {
@@ -411,7 +411,7 @@ function hangbrug() {
   }
   return {
     naam: 'Hangbrug', ...m, grond: 'gras', zicht: { theta: 0.55, phi: 1.2 },
-    extra: ['2 draagtouwen van ±20 m (kunststof, 16–20 mm)', '2 dektouwen van ±10 m', '2 vierlopers (4 blokken met 2 schijven)', '±20 korte touwen als hangers'],
+    extra: ['2 draagtouwen van ±20 m (kunststof, 16–20 mm)', '2 dektouwen van ±10 m', '2 vierlopers (4 blokken met 2 schijven), alleen om te spannen', '±20 korte touwen als hangers'],
   };
 }
 

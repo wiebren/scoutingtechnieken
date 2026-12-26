@@ -36,6 +36,8 @@ const DINGEN = {
   schaar: () => [s('circle', { cx: 10, cy: 30, r: 5, class: 'km-lijn-dik' }), s('circle', { cx: 22, cy: 32, r: 5, class: 'km-lijn-dik' }), s('path', { d: 'M13 26 L34 6 M19 28 L30 8', class: 'km-steel' })],
 };
 const NAMEN = { sleutel: 'sleutel', potlood: 'potlood', munt: 'munt', knoop: 'knoop', schelp: 'schelp', dennenappel: 'dennenappel', eikel: 'eikel', veer: 'veer', kompas: 'kompas', fluitje: 'fluitje', touw: 'touwtje', lepel: 'lepel', steen: 'steen', blad: 'blad', kaars: 'kaars', batterij: 'batterij', paperclip: 'paperclip', dobbelsteen: 'dobbelsteen', lucifer: 'lucifer', pleister: 'pleister', ballon: 'ballon', ster: 'ster', bril: 'bril', schaar: 'schaar' };
+const HET = new Set(['potlood', 'kompas', 'fluitje', 'touw', 'blad']);
+const metLid = (d, hoofd = false) => `${HET.has(d) ? (hoofd ? 'Het' : 'het') : hoofd ? 'De' : 'de'} ${NAMEN[d]}`;
 const VAKKEN = [4, 4];              // the cloth: 4 by 4 places, each 80 by 70
 
 export default function kim({ soort = 'noemen' } = {}) {
@@ -179,7 +181,7 @@ export default function kim({ soort = 'noemen' } = {}) {
       if (b.dataset.ding === weg) b.classList.add('goed');
       else if (b.dataset.ding === ding) b.classList.add('fout');
     }
-    melding.textContent = ding === weg ? `Goed! De ${NAMEN[weg]} is weg.` : `Nee, de ${NAMEN[weg]} is weg.`;
+    melding.textContent = ding === weg ? `Goed! ${metLid(weg, true)} is weg.` : `Nee, ${metLid(weg)} is weg.`;
     opnieuw();
   }
 
@@ -187,7 +189,7 @@ export default function kim({ soort = 'noemen' } = {}) {
     if (fase !== 'raden') return;
     fase = 'uitslag';
     legNeer();
-    melding.textContent = ding === verplaatst ? `Goed! De ${NAMEN[verplaatst]} lag eerst ergens anders.` : `Nee, het was de ${NAMEN[verplaatst]} (met de rand).`;
+    melding.textContent = ding === verplaatst ? `Goed! ${metLid(verplaatst, true)} lag eerst ergens anders.` : `Nee, het was ${metLid(verplaatst)} (met de rand).`;
     opnieuw();
   }
 

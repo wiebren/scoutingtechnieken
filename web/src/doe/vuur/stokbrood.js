@@ -31,7 +31,9 @@ export function oordeel({ afstand, draaien, minuten }) {
   if (ergste >= 185 && binnen < 100) return { soort: 'fout', tekst: 'Zwart vanbuiten en klef vanbinnen: te dicht bij de kolen. Houd het hoger, ongeveer een hand boven de gloed.' };
   if (ergste >= 185) return { soort: 'fout', tekst: 'Verbrand. Haal het er eerder af, of houd het iets hoger.' };
   if (binnen < 100) return { soort: 'fout', tekst: `Vanbinnen nog klef: het deeg is niet gaar. ${ergste < 80 ? 'Houd het langer boven de kolen, of iets lager.' : 'Bak het langer, iets hoger, zodat de korst niet verbrandt.'}` };
-  if (minuten > 22 || (ergste < 80 && binnen >= 100)) return { soort: 'half', tekst: 'Gaar, maar het duurde lang: het brood is uitgedroogd tot één harde korst. Te lang, te ver van de kolen. Houd het iets lager.' };
+  if (!draaien) return { soort: 'half', tekst: 'Gaar, maar de onderkant is veel bruiner dan de bovenkant. Draai het brood langzaam rond, dan wordt het overal even bruin.' };
+  if (minuten <= 22 && ergste < 80) return { soort: 'half', tekst: 'Gaar, maar nog bleek. Houd het iets lager, of een paar minuten langer boven de kolen: dan wordt het lichtbruin.' };
+  if (minuten > 22) return { soort: 'half', tekst: 'Gaar, maar het duurde lang: het brood is uitgedroogd tot één harde korst. Te lang, te ver van de kolen. Houd het iets lager.' };
   if (ergste >= 135) return { soort: 'half', tekst: 'Gaar, maar wel erg donker. Iets hoger houden, of iets eerder eraf.' };
   return { soort: 'goed', tekst: `Lichtbruin vanbuiten, zacht en gaar vanbinnen. Het schuift los van de stok. Na ${minuten} minuten: smakelijk eten!` };
 }

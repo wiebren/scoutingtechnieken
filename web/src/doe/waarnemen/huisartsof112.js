@@ -25,7 +25,7 @@ const GEVALLEN = [
   ['Na een warme dag lopen is iemand suf en verward, en loopt hij wankel.', '112', 'Dat kan een hitteberoerte zijn: 112.'],
   ['Hoofdpijn en misselijk door de hitte. Na 20 minuten koelen is het niet beter.', 'spoed', 'Niet beter na 20 minuten: spoedcontact met de huisarts.'],
   ['Een schaafwond op je knie, goed schoongespoeld.', 'zelf', 'Afdekken is genoeg. Is je laatste tetanusprik meer dan 10 jaar geleden, of weet je het niet? Vraag het dan aan de huisarts.'],
-  ['Een wond die maar blijft bloeden.', 'spoed', 'Een wond die blijft bloeden, of waarin iets vastzit: spoedcontact.'],
+  ['Een kleine wond bloedt maar een beetje, maar het stopt niet.', 'spoed', 'Een wond die blijft bloeden, of waarin iets vastzit: spoedcontact. Stroomt of spuit het bloed er hard uit: 112.'],
   ['Je raakte een hete pan: een rood plekje op je vinger.', 'zelf', 'Koelen met lauw, zacht stromend water, 10 tot 20 minuten.'],
   ['Een brandwond op je arm met blaren, na een steekvlam.', 'spoed', 'Een brandwond die verder gaat dan rode huid: spoedcontact. Is hij groot of ernstig: 112.'],
   ['Iemand viel in koud water, rilt niet meer en wordt suf.', '112', 'Suf worden bij onderkoeling: 112.'],

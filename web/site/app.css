@@ -2,6 +2,9 @@
    The colours of the app (light, dark, and data-theme to force one), and the classes of its drawings. */
 :root {
   color-scheme: light dark;
+  /* words in a sketch drawn by hand: the handwriting fonts that come with the system (no web font, so the app stays
+     small and offline), else the browser's own cursive */
+  --hand: 'Segoe Print', 'Bradley Hand', Noteworthy, 'Chalkboard SE', 'Comic Sans MS', cursive;
   --bg: #f4f6f3;
   --paneel: #ffffff;
   --zacht: #edf1ed;
@@ -365,7 +368,8 @@
 .plaatje .nt-spriet { fill: none; stroke: #1a1a1a; stroke-width: 1.3; stroke-linecap: round; }
 .plaatje .nt-schors { fill: none; stroke: #4e3f2a; stroke-width: 1.4; }
 .plaatje .nt-spinsel { fill: #e9e6dc; stroke: #a8a296; stroke-width: 1; }
-.plaatje .nt-rups { fill: #5a5448; }
+.plaatje .nt-processie { fill: #5a5448; }
+.plaatje .nt-processiekop { fill: #2e2a24; }
 .plaatje .nt-rupshaar { stroke: #c9c2b0; stroke-width: 0.8; }
 /* mushrooms */
 .plaatje .nt-padlijn { stroke: #4a3a2a; stroke-width: 1.1; }
@@ -476,7 +480,7 @@
 /* morse */
 .mo-teken { fill: var(--inkt); }
 .mo-aan { fill: var(--fam-sein); }
-.mo-optekst { fill: var(--paneel); }
+.plaatje .tekst.mo-optekst { fill: var(--paneel); }
 
 /* the morseboom (doe/seinen/lib/boom.js) */
 .mb-tak { stroke: var(--lijn-sterk); stroke-width: 1.6; }
@@ -508,7 +512,7 @@
 .dr-vlam { fill: #e63322; }
 .dr-fakkel { fill: color-mix(in srgb, var(--rood) 55%, var(--paneel)); stroke: var(--inkt); stroke-width: 1; }
 .dr-rook { fill: #f08a24; opacity: 0.75; }
-.dl-op-accent { fill: var(--op-accent); }
+.plaatje .tekst.dl-op-accent { fill: var(--op-accent); }
 .pf-kast { fill: color-mix(in srgb, var(--inkt) 75%, var(--paneel)); stroke: var(--inkt); stroke-width: 1; }
 
 /* src/plaatjes/sjorren.css */
@@ -800,6 +804,13 @@
 .plaatje .tw-vlam { fill: #f08c1a; }
 .plaatje .tw-vlam-binnen { fill: #ffd23f; }
 .plaatje .tw-smelt { fill: var(--tw-a-rand); }
+.plaatje .tw-garen-knop { fill: var(--tw-garen); stroke: var(--tw-garen-rand); stroke-width: 1; }
+.plaatje .tw-metaal-binnen { fill: color-mix(in srgb, var(--tw-ring-rand) 70%, var(--tw-ring)); }
+.plaatje .tw-nummer { fill: var(--paneel); stroke: var(--accent); stroke-width: 1.4; }
+.plaatje .tw-garenlijn { fill: none; stroke: var(--tw-a-rand); stroke-width: 0.7; opacity: 0.3; }
+.plaatje .tw-kabel-touw { fill: var(--tw-a); }
+.plaatje .tw-kabel-rand { fill: none; stroke: var(--tw-a-rand); stroke-width: 1.6; }
+.plaatje .tw-kabel-streng { fill: url(#tw-kabel-lens); stroke: var(--tw-a-rand); stroke-width: 0.7; stroke-opacity: 0.6; }
 
 /* src/plaatjes/veiligheid.css */
 /* Classes for the drawings of veiligheid (./veiligheid.js), next to .plaatje in src/style.css. */
@@ -808,9 +819,6 @@
 .plaatje .vh-oever { fill: color-mix(in srgb, var(--fam-natuur) 35%, var(--paneel)); }
 .plaatje .vh-wak { fill: color-mix(in srgb, #1d4f7a 80%, var(--paneel)); }
 .plaatje .vh-tak { fill: none; stroke: #8a5a2b; stroke-width: 4; stroke-linecap: round; }
-.plaatje .vh-buiten { fill: color-mix(in srgb, var(--fam-natuur) 14%, var(--paneel)); }
-.plaatje .vh-gat { stroke: var(--paneel); stroke-width: 6; }
-.plaatje .vh-route { fill: none; stroke: #11904a; stroke-width: 3; stroke-dasharray: 8 5; stroke-linecap: round; }
 .vh-strandvlag { max-width: 200px; }
 .plaatje .vh-zand { fill: color-mix(in srgb, #d9b56a 45%, var(--paneel)); }
 .plaatje .vh-golf { fill: none; stroke: #ffffff; stroke-width: 2.4; stroke-linecap: round; opacity: 0.85; }
@@ -864,6 +872,32 @@
 .plaatje .vh-slip { fill: none; stroke: #b9b3a2; stroke-width: 4; stroke-linecap: round; }
 .plaatje .vh-mitella-slip { fill: none; stroke: #e2ded2; stroke-width: 7; stroke-linecap: round; }
 .plaatje .vh-shirt { fill: color-mix(in srgb, #3f8f5a 45%, var(--paneel)); }
+
+/* the vluchtplan: grey rooms, the way out in green, the signs in their own colours */
+.plaatje .vh-kamer { fill: color-mix(in srgb, var(--lijn-sterk) 30%, var(--paneel)); }
+.plaatje .vh-gang { fill: color-mix(in srgb, #11904a 24%, var(--paneel)); }
+.plaatje .vh-muur { fill: none; stroke: color-mix(in srgb, var(--inkt) 72%, var(--paneel)); stroke-width: 2.4; stroke-linecap: square; }
+.plaatje .vh-muur.dik { stroke-width: 4; }
+.plaatje .vh-opening-gang { stroke: color-mix(in srgb, #11904a 24%, var(--paneel)); stroke-width: 5; }
+.plaatje .vh-opening-kamer { stroke: color-mix(in srgb, var(--lijn-sterk) 30%, var(--paneel)); stroke-width: 5; }
+.plaatje .vh-opening-buiten { stroke: var(--paneel); stroke-width: 6; }
+.plaatje .vh-deurblad { stroke: var(--inkt); stroke-width: 1.2; }
+.plaatje .vh-zwaai { fill: none; stroke: var(--stil); stroke-width: 0.7; }
+.plaatje .vh-route { fill: none; stroke: #11904a; stroke-width: 2.6; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+.plaatje .vh-route-kop { fill: #11904a; }
+.plaatje .vh-noodroute { fill: none; stroke: #ec7414; stroke-width: 2.6; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+.plaatje .vh-noodroute-kop { fill: #ec7414; }
+.plaatje .vh-hier { fill: #1f5fa8; }
+.plaatje .vh-hier-lijn { stroke: #1f5fa8; stroke-width: 1.4; }
+.plaatje .vh-melder { fill: #ffffff; stroke: var(--stil); stroke-width: 1.2; }
+.plaatje .vh-trap { fill: var(--paneel); stroke: var(--stil); stroke-width: 0.8; }
+.plaatje .vh-trede { stroke: var(--stil); stroke-width: 0.8; }
+.plaatje .vh-raam { stroke: #3c78c8; stroke-width: 4; }
+.plaatje .vh-straat { fill: color-mix(in srgb, var(--lijn-sterk) 45%, var(--paneel)); }
+.plaatje .vh-gaas { fill: none; stroke: #e2ded2; stroke-width: 0.6; }
+.plaatje .vh-pakje { fill: #d9c49a; stroke: #8f7a4c; stroke-width: 1; }
+.plaatje .vh-tape { fill: #f4ead0; stroke: #b8a77a; stroke-width: 0.8; }
+.plaatje .vh-handschoen { fill: #a9d4f2; stroke: #3c78c8; stroke-width: 1.2; }
 
 /* src/plaatjes/vuur.css */
 /* Classes for the drawings of vuur, koken and gereedschap (./vuur.js, ./koken.js, ./gereedschap.js), next to
@@ -959,6 +993,9 @@
 .plaatje .wn-pop.ver { stroke: var(--stil); }
 .plaatje .wn-kop { fill: var(--inkt); }
 .plaatje .wn-spriet { fill: none; stroke: var(--fam-natuur); stroke-width: 1.2; stroke-linecap: round; }
+/* a sketch drawn by hand (situatieschets, plattegrond op schaal): larger, and the words in handwriting (--hand) */
+.plaatje.wn-schets { max-width: 600px; }
+.plaatje.wn-schets .tekst { font-family: var(--hand); }
 
 /* src/plaatjes/weer.css */
 /* Classes for the drawings of weer (./weer.js), next to .plaatje in src/style.css. Mixed from the colour tokens, so
@@ -1078,3 +1115,15 @@
 .plaatje .w-meteoor { stroke: #fff8d6; stroke-width: 1.6; stroke-linecap: round; opacity: 0.85; }
 .plaatje .w-radiantlijn { stroke: rgb(255 255 255 / 0.5); stroke-width: 1; stroke-dasharray: 2 3; }
 .plaatje .w-nachtvlak { fill: #0f1b2d; }
+
+/* the weather log: a page of a spiral notebook, written by hand in ballpoint and pencil */
+.plaatje.w-hand .tekst { font-family: var(--hand); }
+.plaatje.w-hand .tekst.w-druk { font-family: inherit; }
+.plaatje .w-papier { fill: color-mix(in srgb, #f3e7c0 22%, var(--paneel)); }
+.plaatje .w-regel { stroke: color-mix(in srgb, var(--blauw) 30%, var(--paneel)); stroke-width: 0.7; }
+.plaatje .w-kantlijn { stroke: color-mix(in srgb, var(--rood) 55%, var(--paneel)); stroke-width: 0.9; }
+.plaatje .w-gat { fill: var(--zacht); stroke: var(--lijn-sterk); stroke-width: 0.6; }
+.plaatje .w-ring { fill: none; stroke: var(--stil); stroke-width: 1.6; stroke-linecap: round; }
+.plaatje .w-pen { fill: color-mix(in srgb, var(--blauw) 75%, var(--inkt)); }
+.plaatje .w-pen-lijn { fill: none; stroke: color-mix(in srgb, var(--blauw) 75%, var(--inkt)); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.plaatje .w-vink { fill: none; stroke: var(--rood); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

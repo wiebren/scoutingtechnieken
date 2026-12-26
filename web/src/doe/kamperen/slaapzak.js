@@ -21,7 +21,7 @@ export default function slaapzak() {
 
   const veld = (label, min, max, stap, waarde, zet, eenheid) => {
     const uit = h('output');
-    const schuif = h('input.doe-schuif', { type: 'range', min, max, step: stap, value: waarde, oninput: () => { zet(Number(schuif.value)); reken(); } });
+    const schuif = h('input.doe-schuif', { type: 'range', min, max, step: stap, value: waarde, 'aria-label': label.replace(/:$/, ''), oninput: () => { zet(Number(schuif.value)); reken(); } });
     const toon = () => { uit.textContent = `${getal(Number(schuif.value))}${eenheid}`; };
     return { el: h('label.doe-label', h('span', label, ' ', uit), schuif), schuif, toon };
   };

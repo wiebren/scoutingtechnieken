@@ -327,10 +327,10 @@ function houtBrandt() {
   for (const [x, y] of [[236, 124], [260, 140], [284, 122], [248, 146], [290, 142]]) uit += `<ellipse cx="${x}" cy="${y}" rx="7" ry="3.4" class="vk-kool"/>`;
   uit += vlam(244, y1 + 2, 50, 30) + vlam(278, y1 + 2, 64, 34);
   for (const x of [182, 196, 210]) uit += `<path d="M${x} ${y1 - 4}q-5 -8 0 -14q5 -6 0 -12" class="vk-rook"/>`;
-  uit += label(110, 196, 'hout: eerst moet het water eruit', 110, y2 + 2, 'middle');
+  uit += tekst(110, 196, 'hout: eerst moet het water eruit', { maat: 10.5 }) + `<path d="M110 ${y2 + 2}V184" class="vk-wijs"/>`;
   uit += label(172, 74, 'damp en houtgas komen vrij', 186, 92, 'end');
   uit += label(236, 30, 'vlammen: brandend gas', 268, 58, 'end');
-  uit += label(262, 182, 'houtskool gloeit', 262, y2 + 2, 'middle');
+  uit += tekst(262, 182, 'houtskool gloeit', { maat: 10.5 }) + `<path d="M262 ${y2 + 2}V170" class="vk-wijs"/>`;
   return svg(330, 206, 'Hoe een stuk hout brandt, van opzij: links nog hout waar eerst het water uit moet, in het midden komen damp en houtgas vrij, rechts branden de vlammen van het houtgas en gloeit de houtskool', uit);
 }
 
@@ -430,12 +430,12 @@ function kolenAs() {
   let uit = grond(voet, 340) + `<path d="M170 20V${voet + 16}" class="lijn dun stil" stroke-dasharray="4 4"/>`;
   uit += `<path d="M34 ${voet}Q84 ${voet - 52} 134 ${voet}Z" class="vol-licht"/>` + kolen(84, voet - 5, 5, 46);
   uit += `<path d="M84 ${voet - 4}V${voet - 30}" class="lijn dun stil"/>` + tekst(84, 56, 'dikke laag as erop:', { maat: 10.5 }) + tekst(84, 70, 'weinig lucht, kolen smeulen', { maat: 10.5 });
-  uit += tekst(84, 158, "'s avonds", { maat: 12, klasse: 'vet' });
+  uit += tekst(84, 158, '’s avonds', { maat: 12, klasse: 'vet' });
   uit += kolen(256, voet - 4, 6, 70) + `<path d="M196 ${voet}q8 -14 18 -10q4 4 2 10Z" class="vol-licht"/>`;
   for (const x of [238, 252, 266, 280]) uit += `<path d="M${x - 8} ${voet - 10}L${x + 8} ${voet - 32}" class="vk-hout" stroke-width="2.4"/>`;
   uit += pijl(196, voet - 22, 226, voet - 14);
   uit += tekst(256, 56, 'as weg, voorzichtig blazen,', { maat: 10.5 }) + tekst(256, 70, 'dun aanmaakhout erop', { maat: 10.5 });
-  uit += tekst(256, 158, "'s ochtends", { maat: 12, klasse: 'vet' });
+  uit += tekst(256, 158, '’s ochtends', { maat: 12, klasse: 'vet' });
   return svg(340, 166, "Kolen tot de ochtend: 's avonds een dikke laag as over de gloeiende kolen, zodat ze met weinig lucht smeulen; 's ochtends de as weg, voorzichtig aanblazen en meteen dun aanmaakhout erop", uit);
 }
 

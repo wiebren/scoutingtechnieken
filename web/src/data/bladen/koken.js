@@ -17,7 +17,7 @@ export default [
       '- Pak hete pannen altijd met een doek, een pannenlap of een stok met een inkeping.',
       'Iets eenvoudigs om mee te beginnen: popcorn, een worstje aan een stok, of een banaan met chocola in folie.',
     ],
-    letOp: 'Frituur niet op een houtvuur. Kookt het hete vet over, dan wordt het brandstof voor het vuur. Vlam in de pan? Doe er een deksel of een vochtige doek op. Nooit water: dan blaast de stoom het brandende vet als een steekvlam de lucht in.',
+    letOp: 'Frituur niet op een houtvuur. Kookt het hete vet over, dan wordt het brandstof voor het vuur. Vlam in de pan? Doe er een deksel op. Heb je dat niet, leg er dan een vochtige, goed uitgewrongen doek overheen. Nooit water: dan blaast de stoom het brandende vet als een steekvlam de lucht in.',
     naar: [{ blad: 'pan-boven-vuur' }, { blad: 'stervuur' }, { blad: 'jagersvuur' }, { blad: 'foliepakket' }, { blad: 'vlam-in-de-pan' }] },
   { id: 'pan-boven-vuur', naam: 'Een pan boven het vuur', ook: ['driepoot', 'ketelhaak', 'zwerversvuur', 'kookkraan', 'pothaak'], en: 'pot crane, tripod', groep: 'houtvuur',
     bron: 'VKG SW-KOK, MPSE-VS, BP29, SN-VM',
@@ -63,7 +63,7 @@ export default [
       '- Hete stenen: leg stenen in het vuur en doe ze daarna met een stok of tang in een bak soep of water. Zo wordt dat warm.',
       '- Kuilkoken: hete stenen of kolen in een kuil, het eten erop of ertussen, en alles afgedekt met aarde. Het gaart langzaam.',
     ],
-    letOp: 'Gebruik nooit stenen uit een rivier of een sloot: het water erin kan de steen in het vuur laten barsten. Ook kiezels kunnen springen.',
+    letOp: 'Gebruik nooit stenen uit een rivier of een sloot: het water erin kan de steen in het vuur laten barsten. Ook kiezels kunnen springen. Neem stenen die al lang op een droge plek liggen, zonder scheuren, en houd afstand als ze heet worden.',
     naar: [{ blad: 'foliepakket' }, { blad: 'stokbrood' }] },
 
   // Branders
@@ -134,9 +134,9 @@ export default [
       ['Twee zones (50/50)', 'Kolen aan één kant, de andere kant leeg.', 'Heet en koel naast elkaar: je schuift het eten waar je het wilt hebben.'],
       ['Roken', 'Stukjes rookhout op de kolen, laag vuur, deksel dicht.', 'Smaak. Warm roken maakt het eten ook gaar. Koud roken (onder 25 °C) doet dat niet.'],
     ] },
-    letOp: 'Rook alleen met onbehandeld hout, nooit met geverfd, geïmpregneerd of ander bewerkt hout. Snijd zwartgeblakerde stukjes eraf. Gebruik aparte tangen voor rauw en voor gaar.',
+    letOp: 'Rook alleen met onbehandeld hout, nooit met geverfd, geïmpregneerd of ander bewerkt hout. Bak vlees, kip en vis door en door gaar: snijd een stuk open en kijk of het vanbinnen niet meer rauw is. Snijd zwartgeblakerde stukjes eraf. Gebruik aparte tangen voor rauw en voor gaar.',
     verwijs: [{ naam: 'Weber: grillmethoden', url: 'https://www.weber.com/NL/nl/tips-tricks/grillmethoden/weber-49375.html' }],
-    naar: [{ blad: 'barbecue' }] },
+    naar: [{ blad: 'barbecue' }, { blad: 'vijf-keer-veilig' }] },
 
   // Ovens
   { id: 'dutch-oven', naam: 'Dutch oven', ook: ['gietijzeren pan', 'kampoven', 'camp oven'], en: 'Dutch oven', groep: 'ovens', bron: 'VKG SW-DO, MDC, SN-Ko',
@@ -338,7 +338,7 @@ export default [
       ['Ten minste houdbaar tot (THT)', 'Kwaliteit: smaak, geur en hoe het eruitziet. Bijvoorbeeld op melk, rijst en groente in een pot.', 'Vaak nog goed. Kijk, ruik en proef: merk je iets vreemds, eet het dan niet.'],
       ['Te gebruiken tot (TGT)', 'Veiligheid. Bijvoorbeeld op vlees, vis en voorgesneden groente.', 'Niet meer gebruiken. Er kunnen ziekmakers in groeien die je niet ziet, ruikt of proeft.'],
     ] },
-    letOp: 'Beschimmeld eten gooi je weg. Schep geen schimmel van jam of appelmoes: vaak zit de schimmel onzichtbaar ook in de rest, en sommige schimmels maken gif. Alleen bij harde kaas mag je de schimmel er ruim afsnijden, 1 cm eromheen.',
+    letOp: 'Beschimmeld eten gooi je weg. Schep geen schimmel van jam of appelmoes: vaak zit de schimmel onzichtbaar ook in de rest, en sommige schimmels maken gif. Alleen van een stuk harde kaas mag je de schimmel ruim afsnijden, 1 cm eromheen. Plakjes en geraspte kaas gooi je weg.',
     verwijs: [{ naam: 'Voedingscentrum: twee houdbaarheidsdatums', url: 'https://www.voedingscentrum.nl/encyclopedie/houdbaarheidsdatums-tht-tgt.aspx' }],
     naar: [{ blad: 'e-nummers' }, { blad: 'restjes' }, { blad: 'vijf-keer-veilig' }] },
   { id: 'e-nummers', naam: 'E-nummers en conserveermiddelen', ook: ['E-nummer', 'conserveermiddel', 'etiket', 'ingrediënten', 'EFSA', 'ADI'], en: 'E numbers, preservatives', groep: 'eten', ken: true,
@@ -369,7 +369,7 @@ export default [
       'Zo blijven restjes veilig:',
       '- Laat ze binnen 2 uur afkoelen. Zet de pan in koud water, dan gaat het sneller.',
       '- Doe ze in een bakje met een deksel. Schrijf de datum erop, en zet het in de koelkast of de vriezer.',
-      '- Uit de koelkast: binnen 2 dagen opeten. In de vriezer blijft het 3 maanden goed.',
+      '- Uit de koelkast (4 °C): binnen 2 dagen opeten. In een koelbox met koelelementen: binnen 1 dag. In de vriezer blijft het 3 maanden goed. Heb je op kamp geen koeling? Bewaar restjes dan niet.',
       '- Ontdooi in de koelkast of in de magnetron, niet op het aanrecht.',
       '- Warm het op tot het stomend heet is, en schep het goed om.',
     ],

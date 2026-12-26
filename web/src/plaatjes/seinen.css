@@ -21,7 +21,7 @@
 /* morse */
 .mo-teken { fill: var(--inkt); }
 .mo-aan { fill: var(--fam-sein); }
-.mo-optekst { fill: var(--paneel); }
+.plaatje .tekst.mo-optekst { fill: var(--paneel); }
 
 /* the morseboom (doe/seinen/lib/boom.js) */
 .mb-tak { stroke: var(--lijn-sterk); stroke-width: 1.6; }
@@ -53,5 +53,5 @@
 .dr-vlam { fill: #e63322; }
 .dr-fakkel { fill: color-mix(in srgb, var(--rood) 55%, var(--paneel)); stroke: var(--inkt); stroke-width: 1; }
 .dr-rook { fill: #f08a24; opacity: 0.75; }
-.dl-op-accent { fill: var(--op-accent); }
+.plaatje .tekst.dl-op-accent { fill: var(--op-accent); }
 .pf-kast { fill: color-mix(in srgb, var(--inkt) 75%, var(--paneel)); stroke: var(--inkt); stroke-width: 1; }

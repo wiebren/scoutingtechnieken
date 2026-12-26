@@ -5,7 +5,7 @@ sjorringen, kaart en kompas, tochttechnieken, seinen en geheimschriften, vuur, k
 Interface en documentatie in het Nederlands, code in het Engels. Zusterproject van
 [lelievlet](https://scoutvaardig.nl/lelievlet/), dat het water voor zijn rekening neemt.
 
-De app heeft Zoeken (ruim 550 onderwerpen in veertien categorieën), Insignes, Oefenen (alles om zelf te doen, per
+De app heeft Zoeken (ruim 700 onderwerpen in veertien categorieën), Insignes, Oefenen (alles om zelf te doen, per
 categorie) en Instellingen (achter het tandwiel: licht, donker of automatisch, en wat er over de app te weten valt). In het menu kies je een niveau (1, 2, 3 of Extra, zoals bij de insignes); de lijsten tonen dan
 wat daarbij hoort. De knopen hebben voorlopig een eenvoudige tekening; de stappen en animaties komen later uit een apart project.
 
@@ -53,7 +53,7 @@ de site via `.github/workflows/pages.yml`.
   icoon is een windroos.
 - **Offline**: `web/sw.js` houdt alles wat de app nodig heeft; de build schrijft de bestandslijst en de versie erin.
 - **Op dit toestel** (`web/src/opslag.js`, localStorage): wat je afvinkt bij de insignes en welke insignes je hebt
-  gekregen, je niveaukeuze, het thema, welke updates je gezien hebt, en je naam als je die bij een melding
+  gekregen, je niveaukeuze, het thema, de tekstgrootte, welke updates je gezien hebt, en je naam als je die bij een melding
   invult (`web/src/melden.js`). Er gaat niets naar een server, behalve een melding die je zelf verstuurt: die
   wordt een openbaar issue op GitHub.
 
@@ -71,7 +71,7 @@ Wat van anderen is, valt niet onder deze licentie:
   noemt de namen van de insignes en de niveaus; de samenvattingen zijn in eigen woorden. De afbeeldingen van de
   insignes in `web/public/insignes/` komen uit de insignebladen van Scouting Nederland (© Scouting Nederland).
 - De kaartvoorbeelden in `web/public/kaarten/` komen van het Kadaster (TOPraster, CC BY 4.0), OpenStreetMap
-  (© OpenStreetMap-bijdragers, ODbL), OpenSeaMap en Waymarked Trails (CC BY-SA). De app zet de bron onder elk beeld.
+  (© OpenStreetMap-bijdragers, ODbL), OpenSeaMap en Waymarked Trails (CC BY-SA). De luchtfoto is van Beeldmateriaal Nederland, via PDOK (CC BY 4.0), de uitsnede van de ICAO-luchtvaartkaart is © LVNL. De app zet de bron onder elk beeld.
   De legenda in `web/src/doe/legenda/` is nagetekend naar de legenda TOP25raster van het Kadaster (CC BY 4.0).
 - De bronnen die `reference/` beschrijft houden hun eigen voorwaarden; de downloads zelf staan niet in de repository.
 - Tekst van Scoutpedia (CC BY-NC-SA 4.0, dezelfde licentie) mag met naamsvermelding worden overgenomen.

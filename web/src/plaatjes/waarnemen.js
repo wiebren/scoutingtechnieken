@@ -190,9 +190,9 @@ export default {
 
   voetsporen: () => {
     const sporen = [
-      ['lopen', 'gewone stappen, hele voet', 48, 8, 0.5, 0.5, 0],
-      ['rennen', 'lange stappen, diepe tenen', 82, 4, 0.95, 0.2, 0],
-      ['achteruit', 'korte stappen, tenen naar binnen, diepe hielen', 30, -11, 0.3, 0.95, 180],
+      ['lopen', ['gewone stappen,', 'hele voet'], 48, 8, 0.5, 0.5, 0],
+      ['rennen', ['lange stappen,', 'diepe tenen'], 82, 4, 0.95, 0.2, 0],
+      ['achteruit', ['korte stappen,', 'tenen naar binnen,', 'diepe hielen'], 30, -11, 0.3, 0.95, 180],
     ];
     let d = '<rect x="0" y="0" width="380" height="238" rx="6" class="wn-zand"/>';
     sporen.forEach(([naam, uitleg, pas, hoek, teen, hiel, om], k) => {
@@ -204,9 +204,9 @@ export default {
         if (naam === 'rennen') d += [[-6, 26], [3, 30], [8, 24]].map(([sx, sy]) => `<circle cx="${r1(x + (links ? -7 : 7) + sx)}" cy="${r1(y + sy)}" r="1.3" class="wn-korrel"/>`).join('');
       }
       d += `<path d="M${x + 30} 200 V150 M${x + 25} 158 L${x + 30} 148 L${x + 35} 158" class="lijn dik accent-lijn"/>`;
-      d += tekst(x, 252, naam, { maat: 12, klasse: 'vet' }) + tekst(x, 265, uitleg.length > 26 ? uitleg.slice(0, uitleg.indexOf(',')) : uitleg, { maat: 8.5, klasse: 'stil' });
+      d += tekst(x, 252, naam, { maat: 12, klasse: 'vet' }) + uitleg.map((t, r) => tekst(x, 265 + r * 11, t, { maat: 8.5, klasse: 'stil' })).join('');
     });
-    return svg(380, 270, 'Drie sporen die alle drie naar boven gaan. Lopen: gewone stappen, de hele voet even diep. Rennen: lange stappen, diepe tenen, opgeschopt zand. Achteruit: korte stappen, de tenen wijzen naar beneden en naar binnen, diepe hielen', d);
+    return svg(380, 294, 'Drie sporen die alle drie naar boven gaan. Lopen: gewone stappen, de hele voet even diep. Rennen: lange stappen, diepe tenen, opgeschopt zand. Achteruit: korte stappen, de tenen wijzen naar beneden en naar binnen, diepe hielen', d);
   },
   'schetsen-rooster': () => {
     // the Winterhike grid: what you draw (columns) by how much detail (rows), each with a tiny example

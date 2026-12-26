@@ -579,7 +579,7 @@ function daslook() {
   uit += g(186, 214, 10, blad({ lengte: 118, breedte: 40, a: 0.9, b: 1, steel: 0, nerven: 0, klasse: 'blad nt-glanzend' }));
   uit += '<path d="M182 214 V196 Q180 200 182 214" class="nt-schede"/><path d="M182 214 Q200 150 214 112" class="nt-steel-groen"/>';
   for (let i = 0; i < 5; i++) { const x = 205 + i * 2.2; const y = 128 + i * 15; uit += `<path d="M${x} ${y} q6 2 8 8" class="nt-steel-groen dun"/><path d="M${x + 4} ${y + 8} q4 -4 8 0 v4 q-4 3 -8 0z" class="nt-bloem-wit"/>`; }
-  uit += onderAan(184, 'Lelietje-van-dalen', ['twee bladeren om', 'één stengel; geen', 'knoflookgeur; giftig']);
+  uit += onderAan(184, 'Lelietje-van-dalen', ['twee bladeren om', 'één stengel; ruikt niet', 'zo; zeer giftig']);
   // herfsttijloos: a tuft of glossy leaves without stalks (spring); the purple flower comes in autumn
   for (const [k, l] of [[-16, 110], [-6, 128], [5, 124], [15, 104]]) uit += g(300, 214, k, blad({ lengte: l, breedte: 26, a: 0.5, b: 0.9, steel: 0, nerven: 0, klasse: 'blad nt-glanzend' }));
   uit += onderAan(298, 'Herfsttijloos', ['bladeren in een', 'bundel, zonder', 'steel; zeer giftig']);

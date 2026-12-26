@@ -93,7 +93,7 @@ export default [
       '- Snijd vanaf de kant van de punt schuin naar de zaagsnede toe. Duw het mes daarbij met je duim, en houd je andere hand stil. Zo ontstaat een inkeping met een vlakke bovenkant, waar de lijn achter blijft haken.',
       '- De punt: snijd aan het andere eind een korte, stompe punt, met de kniegreep of de borstgreep.',
       '- De kop: snijd een randje van de bovenkant af. Dan splijt hij niet als je erop slaat.',
-      'In de grond zet je hem schuin, met de kop van de tent af, en de inkeping naar de tent toe.',
+      'In de grond zet je hem schuin, met de kop en de inkeping van de tent af. Leg de lus van de scheerlijn om de haring, in de inkeping.',
     ],
     naar: [{ blad: 'snijgrepen' }, { blad: 'haringen' }, { blad: 'oefenstok' }] },
   { id: 'batonneren', naam: 'Batonneren', ook: ['batonnen', 'splijten met een mes'], en: 'batoning', groep: 'mes', bron: 'VKG MPSE-MG, SN-H',
@@ -174,7 +174,7 @@ export default [
     uitleg: [
       'Een kindling cracker is een gietijzeren ring op een voet, met in het midden een vast mes met de snede omhoog. Je zet een blok in de ring op het mes, en slaat er bovenop met een houten hamer of een stuk hout. Zo splijt je aanmaakhout zonder een bijl vlak bij je handen. Het is bedacht in Nieuw-Zeeland, door een meisje dat het als schoolproject maakte.',
       '- Zet hem op een stevige, vlakke ondergrond: buiten op de grond of op een hakblok, niet op tegels. Je kunt hem ook vastschroeven op een stronk.',
-      '- Kies blokken met een rechte draad, zonder knoesten, die in de ring passen. Bij het gewone model is de ring vanbinnen 17 cm.',
+      '- Kies blokken met een rechte draad, zonder knoesten, die in de ring passen. Bij het gewone model is de ring vanbinnen 16,5 cm.',
       '- Tik eerst zacht, tot het blok vanzelf op het mes blijft staan. Haal dan je hand weg, en sla pas daarna hard.',
       '- Past een blok niet in de ring, dan is het groot genoeg om gewoon met een bijl te kloven.',
     ],

@@ -30,7 +30,7 @@ export default function spelalfabet() {
         C2000[t] && h('span.sa-ook', `hulpdiensten: ${C2000[t]}`));
     }));
     zin.textContent = kaal(invoer.value).trim().split(/\s+/).map((w) => [...w].map((t) => SPELALFABET[t] ?? t).join(' ')).join(' – ');
-    opmerking.textContent = overig ? 'Cijfers en leestekens staan niet in het spelalfabet: die zeg je gewoon.' : '';
+    opmerking.textContent = overig ? 'Cijfers en leestekens staan niet in het spelalfabet. Hoe je cijfers over de radio zegt, lees je bij Cijfers over de radio.' : '';
   }
 
   // -- Oefenen: a letter, four words

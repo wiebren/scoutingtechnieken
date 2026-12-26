@@ -156,8 +156,8 @@ function beugelzaag() {
 }
 
 /** A fixed knife lying along the x axis from (x, y): the grip behind, the blade ahead, the edge down. */
-const mes = (x, y, hoek = 0, greep = 62, lemmet = 74) => `<g transform="translate(${x} ${y}) rotate(${hoek})">`
-  + `<rect x="${-greep}" y="-7" width="${greep}" height="14" rx="6" fill="#c8302b" stroke="#7a1a16" stroke-width="1.2"/>`
+const mes = (x, y, hoek = 0, greep = 62, lemmet = 74, heft = 'fill="#c8302b" stroke="#7a1a16"') => `<g transform="translate(${x} ${y}) rotate(${hoek})">`
+  + `<rect x="${-greep}" y="-7" width="${greep}" height="14" rx="6" ${heft} stroke-width="1.2"/>`
   + `<path d="M0 -7H${lemmet - 22}Q${lemmet - 8} -6 ${lemmet} 0Q${lemmet - 12} 8 ${lemmet - 28} 8H0Z" class="vk-staal"/>`
   + `<path d="M0 8H${lemmet - 28}Q${lemmet - 12} 8 ${lemmet} 0" class="vk-snede"/></g>`;
 
@@ -180,7 +180,7 @@ function batonneren() {
   let uit = `<rect x="70" y="${voet - 16}" width="200" height="22" rx="3" class="vk-hout-vol" opacity="0.6"/>`;
   uit += `<rect x="124" y="112" width="74" height="${voet - 16 - 112}" class="vk-hout-vol"/><ellipse cx="161" cy="112" rx="37" ry="7" class="vk-kop"/>`;
   uit += `<path d="M160 116L162 152" class="vk-hout-rand" stroke-width="1.6"/>`;
-  uit += mes(110, 102, 0, 66, 126) + hand(76, 102, 0);
+  uit += mes(110, 102, 0, 66, 126, 'class="vk-hout-vol"') + hand(76, 102, 0);
   uit += blok(214, 34, 168, 86, 10) + pijl(238, 44, 196, 86, { warm: true });
   uit += pijl(236, 84, 236, 104, { warm: true });
   uit += label(250, 30, 'slaghout', 214, 40, 'start');
@@ -437,19 +437,19 @@ function kindlingCracker() {
 function tentharing() {
   const voet = 150;
   let uit = grond(voet, 320);
-  // the peg, leaning away from the tent (the tent is to the left), point in the ground; the notch faces the tent,
-  // with a flat top that the line pulls against and a sloping bottom
+  // the peg, leaning away from the tent (the tent is to the left), point in the ground; the notch faces away
+  // from the tent: the loop of the line lies round the peg and pulls against the far side
   uit += `<g transform="rotate(20 200 ${voet})">`;
   uit += `<path d="M190 40H210V${voet + 14}L200 ${voet + 34}L190 ${voet + 14}Z" class="vk-hout-vol"/>`;
   uit += `<path d="M190 ${voet + 14}L200 ${voet + 34}L210 ${voet + 14}" class="vk-kop" opacity="0.7"/>`;
-  uit += `<path d="M189 64H201L189 82Z" class="vk-kop"/><path d="M190 64H201L190 81" class="vk-hout-rand" stroke-width="1.4"/>`;
+  uit += `<path d="M211 64H199L211 82Z" class="vk-kop"/><path d="M210 64H199L210 81" class="vk-hout-rand" stroke-width="1.4"/>`;
   uit += `<ellipse cx="200" cy="40" rx="10" ry="3" class="vk-kop"/></g>`;
-  // the guy line from the tent to the notch
-  uit += `<path d="M20 36L226 70" class="vk-touw"/>`;
-  uit += label(204, 112, 'inkeping: de lijn haakt erachter', 216, 78, 'end');
+  // the guy line from the tent, with its loop across the peg into the notch
+  uit += `<path d="M20 36L206 66L236 77" class="vk-touw"/>`;
+  uit += label(250, 112, 'inkeping: de lus', 238, 80, 'start') + tekst(250, 125, 'ligt erin', { anker: 'start', maat: 10.5 });
   uit += tekst(24, 26, 'naar de tent', { anker: 'start', maat: 10.5, klasse: 'stil' });
   uit += label(232, 190, 'punt', 194, 178, 'start');
-  return svg(340, 200, 'Een houten tentharing: schuin in de grond, van de tent af, met een punt onderaan en bovenaan een inkeping aan de kant van de tent, waar de scheerlijn achter haakt', uit);
+  return svg(340, 200, 'Een houten tentharing: schuin in de grond, van de tent af, met een punt onderaan en bovenaan een inkeping aan de kant van de tent af, waar de lus van de scheerlijn in ligt', uit);
 }
 
 /** The four grips of the insigne Houtbewerken, each in a small panel (MPSE Mesgrepen; Vershout; Scouts UK): the knife

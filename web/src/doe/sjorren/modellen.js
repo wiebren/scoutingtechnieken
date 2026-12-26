@@ -64,11 +64,11 @@ export const SOORTEN = {
   hangtouw: { naam: 'Draagtouw', blad: 'bouw-hangbrug', uitleg: 'Een dik kunststof touw over de portalen, met ruime doorhang. Een takel erachter spant het, een anker houdt het.' },
   hanger: { naam: 'Hanger', blad: 'bouw-hangbrug', uitleg: 'Een kort touw van het draagtouw naar een dwarsligger eronder: zo hangt het dek aan de draagtouwen.' },
   hijstouw: { naam: 'Hijstouw', blad: 'oprichten-takel', uitleg: 'Het touw waarmee je het bouwwerk overeind trekt, over een katrol in een hulpbok of driepoot.' },
-  binnenband: { naam: 'Binnenband', blad: 'bouw-katapult', uitleg: 'Een oude fietsbinnenband, om de staander geknoopt: hij rekt als je de zak naar achteren trekt.' },
+  binnenband: { naam: 'Binnenband', blad: 'bouw-reuzenkatapult', uitleg: 'Een oude fietsbinnenband, om de staander geknoopt: hij rekt als je de zak naar achteren trekt.' },
   ligvlak: { naam: 'Ligvlak', blad: 'bouw-brancard', uitleg: 'Begin met een mastworp, haal het touw steeds om en om rond beide palen, trek het strak en eindig met een mastworp.' },
   lint: { naam: 'Afzetlint', blad: 'bouw-zweefmolen', uitleg: 'Een lint rondom, op paaltjes: binnen het lint komt niemand als de molen draait.' },
   dektouw: { naam: 'Dektouw', blad: 'marlsteek', uitleg: 'Een touw langs de rand van het dek, met een marlsteek om elke dwarsligger: zo zit ook elke dwarsligger zonder hanger vast.' },
-  marl: { naam: 'Marlsteek', blad: 'marlsteek', uitleg: 'Een halve steek om de dwarsligger, steeds met hetzelfde touw: zo hangt het hele dek aan één touw.' },
+  marl: { naam: 'Marlsteek', blad: 'marlsteek', uitleg: 'Een slag om de dwarsligger die zichzelf vastklemt, steeds met hetzelfde touw: zo hangt het hele dek aan één touw.' },
   ophangtouw: { naam: 'Ophangtouw', blad: 'beweegbare-verbinding', uitleg: 'Draagt het deel dat beweegt, vanaf een strop of ring waar het om kan draaien.' },
 };
 
@@ -1143,7 +1143,7 @@ function familieschommel() {
     return b.paalL(v, min(doel, v), 5, d, 'poot van de driepoot');
   });
   b.sjor('acht', poten, { p: C, naam: 'de kop van de driepoot' });
-  b.stap('Liggers', 'Sjor twee lange liggers van 6 m op borsthoogte (±1,9 m) aan de poten van de driepoot, een aan de voorkant en een aan de achterkant: kruissjorringen.');
+  b.stap('Liggers', 'Sjor twee lange liggers van 6 m op zo’n 1,9 m hoogte aan de poten van de driepoot, een aan de voorkant en een aan de achterkant: kruissjorringen.');
   const liggers = [-1, 1].map((s) => b.paal([-3, yl, s * Z], [3, yl, s * Z], d, 'ligger'));
   b.sjor('kruis', [poten[0], liggers[1]], { naam: 'ligger aan de driepoot' });
   b.sjor('kruis', [poten[1], liggers[0]], { naam: 'ligger aan de driepoot' });

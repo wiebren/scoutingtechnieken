@@ -68,7 +68,7 @@ export default [
       '- Touwladderbrug: een touwladder die plat is gespannen, zonder handtouw.',
       'Een slackline hoort er ook in het rijtje, maar die is zo lastig dat je hem in een hoge baan beter weglaat. Voor kleine kinderen zijn twee handtouwen fijn; oudere scouts kunnen zonder. Een tokkelbaan is vaak het einde van de baan.',
     ],
-    letOp: `Hoog boven de grond (vanaf zo’n 2,5 meter) word je in een touwbaan gezekerd, en een helm is dan geen overbodige luxe. Bouw zoiets alleen met leiding die er verstand van heeft. ${VEILIG}`,
+    letOp: `Hoog boven de grond (vanaf zo’n 2,5 meter) word je in een touwbaan gezekerd en draag je een helm. Bouw zoiets alleen met leiding die er verstand van heeft. ${VEILIG}`,
     verwijs: [SW('Touwbrug'), SW('Rope course', 'Rope_course')],
     naar: [{ blad: 'bouw-apenbrug' }, { blad: 'bouw-v-touwbrug' }, { blad: 'bouw-lianenbrug' }, { blad: 'bouw-postman-walk' }, { blad: 'zekeren-touwbanen' }, { blad: 'bouw-kabelbaan' }] },
 
@@ -127,9 +127,9 @@ export default [
       '- Begin vlak bij een boom: eerst alleen blijven staan, dan een paar stapjes.',
       'Lukt het op de band, probeer het dan op een touw. Dat is een stuk lastiger, want een touw draait onder je voeten.',
     ],
-    letOp: 'In een hoge touwbaan laat je een slackline weg: daar is hij te moeilijk.',
+    letOp: 'Laat de leiding de band spannen, niet strakker dan nodig, en blijf tijdens het spannen uit het verlengde van de band. In een hoge touwbaan laat je een slackline weg: daar is hij te moeilijk.',
     verwijs: [AB('Koorddansen', '1179-koorddansen')],
-    naar: [{ blad: 'bouw-evenwichtsbalk' }, { blad: 'boombescherming' }, { blad: 'bouw-touwbrug-varianten' }] },
+    naar: [{ blad: 'bouw-evenwichtsbalk' }, { blad: 'boombescherming' }, { blad: 'bouw-touwbrug-varianten' }, { blad: 'touw-spannen' }, { blad: 'touw-onder-spanning' }] },
 
   // ---- Stormbaan en trappersbaan
   { id: 'bouw-stormbaan', naam: 'Stormbaan en trappersbaan', ook: ['stormbaan', 'trappersbaan', 'touwbaan', 'hindernisbaan', 'obstacle run'], en: 'obstacle course', groep: 'touwbanen', bron: 'SN-IKV, PT, SW Trappersbaan, AB 13418, SN-VT, scratchpad bouwwerken',
@@ -169,7 +169,7 @@ export default [
     waarvoor: 'Een rij balken: eroverheen, eronderdoor, en weer eroverheen.',
     uitleg: [
       'Drie balken achter elkaar, om en om hoog en laag.',
-      '- Graaf voor elke balk twee staanders van 1,5 meter een halve meter diep in, zo’n 2,2 meter uit elkaar.',
+      '- Graaf voor elke balk twee staanders van 2 meter een halve meter diep in, zo’n 2,2 meter uit elkaar.',
       '- Sjor de balken van 3 meter met kruissjorringen aan de staanders: de hoge op zo’n 1 meter, de lage op zo’n 55 centimeter.',
       'Kun je niet graven, zet de balken dan op lage bokjes of driepoten. Pas de hoogte aan op wie de baan doet.',
     ],
@@ -182,7 +182,7 @@ export default [
     waarvoor: 'Een steile wand waar je met een touw en met elkaars hulp tegenop klimt.',
     uitleg: [
       'Een wand van palen, zo’n 2 meter hoog, met een klimtouw over de bovenkant.',
-      '- Graaf twee dikke staanders van 2,5 meter een halve meter diep in, 2 meter uit elkaar.',
+      '- Graaf twee dikke staanders van 3 meter een halve meter diep in, 2 meter uit elkaar.',
       '- Sjor aan de voorkant dunne palen dicht boven elkaar, met kruissjorringen: zo ontstaat de wand.',
       '- Zet aan de achterkant twee schoren met een diagonaalsjorring, met de voet tegen een haring, zodat de wand niet achterover kan vallen.',
       '- Leg een klimtouw met knopen over de bovenste paal en zet het achter de wand vast aan een anker.',
@@ -328,7 +328,7 @@ export default [
       '- Ruimte eromheen: waar je kunt vallen, het valgebied, staat niets en ligt niets: geen haringen, palen, stenen of takken.',
       '- Toezicht: er is altijd leiding bij, die weet hoeveel er tegelijk op mogen en die ingrijpt als het mis dreigt te gaan. Laag staat er iemand klaar om op te vangen (spotten); hoog word je gezekerd.',
       '- Nakijken: voor elk gebruik kijkt de leiding de sjorringen, het touw en de grond eronder na.',
-      'Voor een pionierobject dat maar even staat, gelden de regels voor vaste speeltoestellen niet. Wel zijn ze een goede richtlijn. Vaste speeltoestellen (in een speeltuin of bij je clubhuis) moeten aan de norm NEN-EN 1177 voldoen. Die norm komt hierop neer:',
+      'Voor een pionierobject dat maar even staat, gelden de regels voor vaste speeltoestellen niet. Wel zijn ze een goede richtlijn. Vaste speeltoestellen (in een speeltuin of bij je clubhuis) moeten aan de normen NEN-EN 1176 en 1177 voldoen. Die komen hierop neer:',
       '- Kun je meer dan 60 centimeter vallen, dan hoort er een valdempende laag onder.',
       '- Val je tussen 0,6 en 1,5 meter, dan is het valgebied 1,5 meter rondom het toestel.',
       '- Val je tussen 1,5 en 3 meter, dan is het valgebied 2/3 × de valhoogte + 0,5 meter rondom.',

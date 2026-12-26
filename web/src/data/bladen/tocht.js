@@ -29,7 +29,8 @@ export default [
       'De leiding smeert een ui of een goedkope parfum tegen een boom of paaltje. Op elk kruispunt snuffel je aan de bomen en paaltjes: waar de geur zit, ga je heen.',
       'Bij een smaakspoor hangt op elk kruispunt een flesje. Wat erin zit, zegt de richting: appelsap is bijvoorbeeld links, iets zuurs rechts. Geef alles dezelfde kleur, dan moet je echt proeven.',
     ],
-    naar: [{ blad: 'natuurspoor' }] },
+    letOp: 'Leiding: vraag eerst wie een allergie heeft, en gebruik alleen gewoon eten en drinken. Geef iedereen een eigen bekertje of lepeltje.',
+    naar: [{ blad: 'natuurspoor' }, { blad: 'allergie-en-dieet' }] },
   { id: 'reflectortocht', naam: 'Reflectortocht', ook: ['reflectorroute', 'nachttocht'], groep: 'sporen', bron: 'NAV §2a',
     doe: 'reflectortocht',
     uitleg: [
@@ -598,11 +599,11 @@ export default [
   // Tochtvormen
   { id: 'dropping', naam: 'Dropping', ook: ['droppen', 'gedropt worden'], groep: 'vormen', bron: 'NAV §2g',
     uitleg: [
-      'Je groep wordt ergens afgezet waar je niet weet waar je bent, vaak ’s nachts, en je moet zelf de weg terug vinden. Kijk om je heen: plaatsnamen op borden, een kerktoren, de richting van de grote weg. Een kaart en kompas helpen, als je ze mag gebruiken.',
+      'Je groep wordt afgezet op een plek die je niet kent, vaak ’s nachts. Je zoekt zelf de weg terug. Kijk om je heen: plaatsnamen op borden, een kerktoren, de richting van de grote weg. Een kaart en kompas helpen, als je ze mag gebruiken.',
       'Er gaat bijna altijd een noodenvelop mee.',
     ],
     letOp: 'Leiding: kies een gebied waar het veilig lopen is, zorg dat je bereikbaar bent, en laat nooit jonge kinderen zonder begeleiding los.',
-    naar: [{ blad: 'noodenvelop' }, { blad: 'positie-bepalen' }, { blad: 'verdwaald' }] },
+    naar: [{ blad: 'noodenvelop' }, { blad: 'positie-bepalen' }, { blad: 'verdwaald' }, { blad: 'zichtbaar-onderweg' }, { blad: 'hike-verkeer' }] },
   { id: 'noodenvelop', naam: 'Noodenvelop', ook: ['noodenveloppe', 'noodkaart'], groep: 'vormen', bron: 'PT', ken: true,
     uitleg: [
       'Een dichte envelop die je meekrijgt op een hike of dropping, met daarin een kaart met de route en het telefoonnummer van de leiding. Je maakt hem alleen open als je echt de weg kwijt bent.',
@@ -693,7 +694,7 @@ export default [
       '- Je loopt van zender naar zender. Bij elke vos krijg je een opdracht of een stukje van een verhaal.',
       '- Vijf zenders zenden om de beurt één minuut. Aan de morsecode hoor je welke er in de lucht is: MOE, MOI, MOS, MOH of MO5. Zo gaat het bij wedstrijden, en daar ren je vaak.',
       '- Je peilt een zender vanaf twee of meer plekken en tekent de richtingen op de kaart. Waar de lijnen elkaar snijden, staat de zender. Dat is een kruispeiling met de radio.',
-      'Meestal gebruik je de 2-meterband of de 80-meterband. Zelf zenden mag alleen met een machtiging. Daarom gebeurt een radiovossenjacht altijd onder leiding van een zendamateur. Zendamateurs verhuren ook de spullen.',
+      'Meestal gebruik je de 2-meterband of de 80-meterband. Zelf zenden mag alleen als je examen hebt gedaan en geregistreerd bent. Daarom gebeurt een radiovossenjacht altijd onder leiding van een zendamateur. Zendamateurs verhuren ook de spullen.',
     ],
     verwijs: [{ naam: 'VERON: Vossenjachten (ARDF)', url: 'https://veron.nl/activiteiten/vossenjachten-ardf/' }, { naam: 'Scoutpedia: Radio vossenjacht', url: 'https://nl.scoutwiki.org/Radio_vossenjacht' }],
     naar: [{ blad: 'kruispeiling-route' }, { blad: 'morse' }, { blad: 'jota-joti' }] },

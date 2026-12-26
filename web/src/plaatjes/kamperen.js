@@ -79,7 +79,7 @@ function dektent() {
 function belltent() {
   let uit = grond(0, 340, 178);
   for (const [x1, x2] of [[70, 14], [104, 52], [236, 288], [270, 326]]) uit += scheerlijn(x1, 118, x2, 180) + haring(x2, 180, x2 < 170 ? -35 : 35);
-  uit += '<path d="M70 118L170 34L270 118Z" class="kp-doek2"/>';
+  uit += '<path d="M70 118L170 34L270 118Q170 128 70 118Z" class="kp-doek2"/>';
   uit += '<path d="M70 118Q170 128 270 118V178Q170 186 70 178Z" class="kp-doek"/>';
   uit += '<path d="M170 30V112" class="kp-paal"/>';
   uit += '<path d="M146 178V128Q170 92 194 128V178Z" class="kp-binnen"/>';

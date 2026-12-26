@@ -89,7 +89,7 @@ export default [
     plaatje: 'vuurboog',
     uitleg: 'Zonder lucifer of aansteker maak je eerst een vonk of een gloeiend puntje. Dat vang je op in heel droge, fijne tondel, en die blaas je aan tot een vlam. Hoe fijner en droger de tondel, hoe beter.',
     tabel: { kop: ['Manier', 'Hoe het werkt'], rijen: [
-      ['Vuurstaal', 'Een staaf (ferrocerium of magnesium) waar je met een mes of een staaltje hard langs schraapt. Er springen hete vonken af.'],
+      ['Vuurstaal', 'Een staaf van ferrocerium waar je hard langs schraapt met een staaltje, of met de rug van je mes (niet met de snede). Er springen hete vonken af. Soms zit er een blokje magnesium bij: daar schraap je krullen van af, als tondel.'],
       ['Vuursteen en vuurslag', 'Een stalen vuurslag tegen een vuursteen slaan geeft vonken. Zo deden mensen het voordat de lucifer bestond, met een tondeldoosje.'],
       ['Vuurboog', 'Een boog met een touw draait een harde stok (eik, es, beuk) snel heen en weer op een plankje van zachter hout. Er ontstaat fijn, heet houtstof dat gaat gloeien.'],
       ['Batterij en staalwol', 'Houd de twee polen van een batterij tegen fijne staalwol. De draadjes worden gloeiend heet.'],
@@ -131,7 +131,7 @@ export default [
       '- Fakkel: met een fakkel, zoals een kaarsvetfakkel, steek je het vuur aan met je hand ver van de tondel.',
       'Een vuur aansteken op afstand heeft een voordeel: niemand hoeft met zijn hoofd en handen vlak bij de tondel te zijn als het vlam vat.',
     ],
-    letOp: 'Vroeger liet je soms brandend vuur langs een touw met petroleum naar beneden „vliegen”. Doe dat niet: gebruik geen benzine, diesel, petroleum of spiritus. De damp ervan vat in één keer vlam, met een steekvlam die je niet meer tegenhoudt. Zet brandstof en reservemateriaal ver weg, en zet emmers water, zand en een branddeken klaar. Gooi nooit iets brandbaars op een vuur dat al brandt: de vlam kan teruglopen naar de fles of het blik in je hand.',
+    letOp: 'Vroeger liet je soms brandend vuur langs een touw met petroleum naar beneden „vliegen”. Doe dat niet: gebruik geen benzine, diesel, petroleum of spiritus. De damp ervan vat in één keer vlam, met een steekvlam die je niet meer tegenhoudt. Zet brandstof en reservemateriaal ver weg, en zet emmers water, zand en een branddeken klaar. Giet nooit een brandbare vloeistof op een vuur dat al brandt: de vlam kan teruglopen naar de fles of het blik in je hand.',
     verwijs: [{ naam: 'Scouting Nederland Activiteitenbank: grote vuurstarters aanmaakshow', url: 'https://activiteitenbank.scouting.nl/component/k2/item/625-grote-aanmaakshow-fire-starter' }],
     naar: [{ blad: 'kaarsvetfakkel' }, { blad: 'zonder-lucifers' }, { blad: 'stookplek' }] },
   { id: 'kaarsvetfakkel', naam: 'Kaarsvetfakkel', ook: ['fakkel', 'kaarsvet', 'fakkels maken', 'toorts'], en: 'wax torch', groep: 'aanmaken',
@@ -263,7 +263,7 @@ export default [
   { id: 'lets-vuur', naam: 'Lets vuur', ook: ['Lets kookvuur'], groep: 'soorten', bron: 'VKG SW-LV, SN-V',
     plaatje: 'lets-vuur',
     uitleg: [
-      'Een kookvuur van één rechtop gezet blok. Kloof een dik blok in vier stukken, hak van elk stuk de binnenste punt af, en bind de vier weer tegen elkaar. In het midden is nu een schoorsteen. Stop daar tondel en aanmaakhout in en steek het aan.',
+      'Een kookvuur van één rechtop gezet blok. Kloof een dik blok in vier stukken, hak van elk stuk de binnenste punt af, en bind de vier weer tegen elkaar met ijzerdraad: touw brandt door. In het midden is nu een schoorsteen. Stop daar tondel en aanmaakhout in en steek het aan.',
       'Zaag één stuk onderaan iets korter: dan komt daar lucht binnen. Leg twee stokjes bovenop voor je pan, zodat de rook eronderuit kan.',
     ],
     naar: [{ blad: 'zweedse-fakkel' }, { blad: 'kloven' }, { blad: 'soorten-vuren' }] },
@@ -357,10 +357,10 @@ export default [
   { id: 'kolen-bewaren', naam: 'Kolen tot de ochtend', ook: ['vuur bewaren', 'smeulen', 'vuur aanhouden'], groep: 'doven', bron: 'VKG BP29, SN-V',
     plaatje: 'kolen-as',
     uitleg: [
-      'Wil je de volgende ochtend snel weer vuur, bedek dan de gloeiende kolen met een dikke laag as. Zonder veel lucht smeulen ze de hele nacht door. \'s Ochtends haal je de as weg en blaas je de kolen voorzichtig aan; leg er dan meteen dun aanmaakhout op.',
+      'Wil je de volgende ochtend snel weer vuur, bedek dan de gloeiende kolen met een dikke laag as. Zonder veel lucht smeulen ze de hele nacht door. ’s Ochtends haal je de as weg en blaas je de kolen voorzichtig aan; leg er dan meteen dun aanmaakhout op.',
       'Een stervuur houd je ook lang aan: schuif de blokken af en toe naar het midden.',
     ],
-    letOp: 'Een vuur dat smeult, is niet uit. Laat het alleen smeulen op een vaste stookplek, en spreek het af met de leiding. Als het droog is, laat je het nooit zonder toezicht.',
+    letOp: 'Een vuur dat smeult, is niet uit. Laat het alleen smeulen op een vaste stookplek, en spreek het af met de leiding. Er blijft altijd iemand bij die oplet, ook ’s nachts. Kan dat niet, of is het droog? Maak het vuur dan helemaal uit.',
     naar: [{ blad: 'stervuur' }, { blad: 'vuur-doven' }, { blad: 'gloed-meenemen' }] },
 
   { id: 'gloed-meenemen', naam: 'De gloed meenemen', ook: ['vuur meenemen', 'vuur bewaren', 'kooltje', 'vuurpot', 'tondelzwam', 'Ötzi'], groep: 'doven',
@@ -375,7 +375,7 @@ export default [
       '- Op de nieuwe plek leg je het kooltje in je tondel, en blaas je het aan tot een vlam.',
       'Doof daarna het oude vuur helemaal. Dat er nog warmte in de pot zit, betekent niet dat je de stookplek mag laten liggen.',
     ],
-    letOp: 'Een pot met kooltjes wordt heet. Draag hem aan een hengsel of met handschoenen, en zet hem nooit neer in droog gras of bij een tent.',
+    letOp: 'Een pot met kooltjes wordt heet. Draag hem aan een hengsel of met handschoenen, en zet hem nooit neer in droog gras of bij een tent. Neem hem ook nooit mee in een tent of auto: gloeiende kooltjes maken koolmonoxide. Dat ruik je niet, en het kan je doden. Zet hem buiten op zand of kale grond.',
     naar: [{ blad: 'kolen-bewaren' }, { blad: 'vuur-doven' }, { blad: 'tondel' }] },
 
   // Regels

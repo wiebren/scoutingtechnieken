@@ -63,7 +63,7 @@ export default function dutchOven() {
 
     const { c, deel } = schat(inch, op, onder);
     const totaal = op + onder;
-    temp.textContent = totaal ? `Ongeveer ${c} °C` : 'Nog geen briketten.';
+    temp.textContent = !totaal ? 'Nog geen briketten.' : c < 100 ? 'Nog lang niet heet genoeg' : `Ongeveer ${c} °C`;
     let tekst; let soort = 'half';
     if (!totaal) { tekst = `De vuistregel: twee keer de maat in inches. Voor ${inch} inch dus ${2 * inch} briketten.`; soort = ''; }
     else if (c < 150) tekst = `Te koud om te bakken. Voor een pan van ${inch} inch heb je ongeveer ${2 * inch} briketten nodig; je hebt er ${totaal}.`;

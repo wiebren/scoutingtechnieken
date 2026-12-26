@@ -11,7 +11,7 @@ const hangpan = (x, y, w = 40, h = 26) =>
 /** Three ways to hang a pot over the fire: a tripod, a crane on a forked stick, a bridge on two forked poles. */
 function panBovenVuur() {
   const voet = 196;
-  let uit = grond(voet, 420);
+  let uit = grond(voet, 432);
   // tripod
   uit += blok(28, voet, 74, 48, 5) + blok(120, voet, 74, 48, 5) + blok(82, voet - 6, 74, 48, 4);
   uit += `<path d="M74 48V92" class="vk-metaal-lijn" stroke-dasharray="3 2"/>` + hangpan(74, 92) + vlam(74, voet - 2, 34, 30);
@@ -25,7 +25,7 @@ function panBovenVuur() {
   uit += blok(310, voet, 310, 78, 6) + blok(408, voet, 408, 78, 6) + blok(310, 82, 300, 68, 3) + blok(310, 82, 320, 68, 3) + blok(408, 82, 398, 68, 3) + blok(408, 82, 418, 68, 3);
   uit += blok(298, 76, 420, 76, 5) + hangpan(338, 76, 32, 22) + hangpan(380, 76, 32, 22) + vlam(359, voet - 2, 30, 50);
   uit += tekst(359, 222, 'kookbrug', { maat: 13, klasse: 'vet' });
-  return svg(420, 230, 'Drie manieren om een pan boven het vuur te hangen: een driepoot, een schuine stok over een gevorkte steunstok (zwerversvuur), en een dwarsstok op twee gevorkte palen (kookbrug)', uit);
+  return svg(432, 230, 'Drie manieren om een pan boven het vuur te hangen: een driepoot, een schuine stok over een gevorkte steunstok (zwerversvuur), en een dwarsstok op twee gevorkte palen (kookbrug)', uit);
 }
 
 /** A foil packet in the glowing coals; turn it halfway. */
@@ -169,7 +169,7 @@ function bbqDirectIndirect() {
   const ketel = (cx) => `<path d="M${cx - 66} 90A66 50 0 0 0 ${cx + 66} 90Z" class="vk-metaal"/><path d="M${cx - 66} 90H${cx + 66}" class="vk-metaal-lijn"/>`;
   let uit = ketel(84) + kolen(84, 118, 6, 70);
   uit += `<rect x="62" y="80" width="44" height="9" rx="3" class="vk-hout-vol"/>` + pijl(84, 112, 84, 94, { warm: true });
-  uit += ketel(256) + kolen(208, 118, 3, 34) + kolen(304, 118, 3, 34);
+  uit += ketel(256) + kolen(218, 116, 3, 26) + kolen(294, 116, 3, 26);
   uit += `<path d="M190 90A66 46 0 0 1 322 90" class="vk-metaal" opacity="0.85"/><rect x="234" y="80" width="44" height="9" rx="3" class="vk-hout-vol"/>`;
   uit += `<path d="M212 110Q220 60 252 62" class="vk-warm"/><path d="M300 110Q292 60 260 62" class="vk-warm"/>`;
   uit += tekst(84, 164, 'direct: boven de kolen', { maat: 10.5 });

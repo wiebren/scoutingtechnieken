@@ -138,7 +138,7 @@ export default function koers({ soort = 'helikopter' } = {}) {
   let route; let stuk; let pos; let pad; let mik; let klaar; let goedGemeten;
 
   // -- the elements
-  const notatieSvg = s('svg', { viewBox: '0 0 240 266', class: 'ko-notatie', role: 'img' });
+  const notatieSvg = s('svg', { viewBox: '-14 -14 268 294', class: 'ko-notatie', role: 'img' });
   const lijst = h('ol.ko-lijst');
   const terrein = s('svg', { viewBox: `0 0 ${B} ${H}`, class: 'ko-terrein', role: 'application', tabindex: '0' });
   const veldG = h('input.doe-veld.ko-getal', { type: 'number', inputmode: 'numeric', min: 0, max: 359, step: 1, 'aria-label': 'Koers in graden' });

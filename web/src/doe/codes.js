@@ -101,7 +101,7 @@ export const SPELALFABET = {
   K: 'Kilo', L: 'Lima', M: 'Mike', N: 'November', O: 'Oscar', P: 'Papa', Q: 'Quebec', R: 'Romeo', S: 'Sierra', T: 'Tango',
   U: 'Uniform', V: 'Victor', W: 'Whiskey', X: 'X-ray', Y: 'Yankee', Z: 'Zulu',
 };
-export const C2000 = { J: 'Juliet', W: 'Whisky' };
+export const C2000 = { A: 'Alpha', J: 'Juliet', W: 'Whisky', X: 'X ray' };
 
 /** A word from the alphabet, as someone might type it: both spellings count, X-ray with or without the streepje. */
 export const isSpelwoord = (letter, invoer) => {

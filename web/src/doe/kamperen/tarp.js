@@ -23,7 +23,7 @@ const WEER = [
   { tekst: 'Het is droog, er staat wat wind uit het westen, en je wilt een vuurtje voor je slaapplek.', regen: false, wind: 1, goed: 'afdak',
     uitleg: {
       aframe: 'Een A-frame is aan twee kanten dicht, maar dan zit je niet naar je vuurtje toe. Hier past een afdak beter.',
-      afdak: 'Een afdak met de lage, dichte kant in de wind: de wind gaat over je heen, en aan de open kant zit je bij het vuur.',
+      afdak: 'Een afdak met de lage, dichte kant in de wind: de wind gaat over je heen, en aan de open kant zit je bij het vuur. Maak dat niet vlak bij het zeil: vonken branden er gaatjes in.',
       vlieger: 'Een vlieger houdt de wind goed tegen, maar is klein en zit dicht. Voor een plek bij het vuur is een afdak handiger.',
     } },
   { tekst: 'Het regent, en de wind komt steeds uit dezelfde hoek. Je bent alleen en hebt een klein zeil.', regen: true, wind: 1, goed: 'vlieger',

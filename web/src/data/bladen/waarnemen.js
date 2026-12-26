@@ -139,7 +139,7 @@ export default [
     uitleg: [
       'Een tekening van de beek alsof je hem doormidden snijdt: hoe diep is hij op elke plek van oever tot oever.',
       '- Span een touw over de beek, met bijvoorbeeld om de 50 cm een merkteken. Bij een smal beekje om de 10 cm, bij een brede rivier om de meter.',
-      '- Laat bij elk merkteken een steentje aan een touwtje zakken tot het net op de bodem ligt, en meet hoe lang het touwtje is. Bij een brede rivier kan het met een lange stok vanaf een brug of een kano.',
+      '- Laat bij elk merkteken een steentje aan een touwtje zakken tot het net op de bodem ligt, en meet hoeveel van het touwtje onder water zit. Dat is de diepte. Bij een brede rivier kan het met een lange stok vanaf een brug of een kano.',
       '- Zet de metingen op schaal uit op millimeterpapier en verbind de punten.',
       '- Schrijf de schaal en de plek van de meting erbij.',
     ],

@@ -72,8 +72,10 @@ export function tijdSchuif(staat, opnieuw, { van = 0, tot = 1435, stap = 5, labe
 /** Set the state to now (or today with the time left alone); `nacht` as in beginStaat. */
 export function zetNu(staat, { tijd = true, nacht = false } = {}) {
   const nu = klokNL(Date.now());
-  const gisteren = nacht && nu.minuten < 12 * 60 && nu.dagVanJaar > 1;
-  staat.j = nu.j; staat.dag = nu.dagVanJaar - (gisteren ? 1 : 0);
+  const gisteren = nacht && nu.minuten < 12 * 60;
+  const vorigJaar = gisteren && nu.dagVanJaar === 1;               // the night of 31 December, after midnight
+  staat.j = nu.j - (vorigJaar ? 1 : 0);
+  staat.dag = vorigJaar ? dagenIn(staat.j) : nu.dagVanJaar - (gisteren ? 1 : 0);
   if (tijd) staat.minuten = nu.minuten + (gisteren ? 24 * 60 : 0);
 }
 

@@ -438,8 +438,8 @@ function steigersjorring() {
   uit += paal(xa, 384, xa, 120, d, { kop2: true }) + paal(xb, 300, xb, 20, d, { kop1: true, kop2: true });
   for (const y0 of [140, 262]) uit += sjor(xa, xb, d, y0);
   uit += pijl(xa + 14, 96, xa + 14, 124);
-  uit += wijs(8, 72, 'wig: van boven', xa + 10, 128, 'start') + tekst(8, 86, 'naar beneden', { anker: 'start', maat: 10.5 });
-  uit += wijs(8, 206, '2 sjorringen,', xa - d / 2 - 2, 268, 'start') + tekst(8, 220, 'nooit één', { anker: 'start', maat: 10.5 });
+  uit += tekst(8, 58, 'wig: van boven', { anker: 'start', maat: 10.5 }) + wijs(8, 72, 'naar beneden', xa + 10, 128, 'start');
+  uit += tekst(8, 192, '2 sjorringen,', { anker: 'start', maat: 10.5 }) + wijs(8, 206, 'nooit één', xa - d / 2 - 2, 268, 'start');
   uit += wijs(188, 186, 'platte knoop', xb + d / 2 + 8, 276, 'middle');
   uit += tekst(xa + d / 2, 404, '1. overlappen', { maat: 12 });
   // 2: with a spalk
@@ -842,7 +842,7 @@ function dodeMan() {
   uit += wijs(8, 30, 'sleuf weer dicht en aangestampt', 64, 100, 'start');
   uit += wijs(8, 222, 'balk, dwars op de trek', 58, 170, 'start');
   uit += wijs(200, 214, 'piket voor de balk', 112, 196, 'middle');
-  uit += wijs(332, 126, 'touw door een schuine geul,', 200, 106, 'end') + tekst(332, 140, 'niet steiler dan 25°', { anker: 'end', maat: 10.5 });
+  uit += wijs(332, 170, 'touw door een schuine geul,', 200, 106, 'end') + tekst(332, 184, 'niet steiler dan 25°', { anker: 'end', maat: 10.5 });
   return svg(w, h, 'Dode man, in doorsnede: een balk ligt dwars op de trek diep in een sleuf, tegen de vaste grond aan de kant van de last, met een piket ervoor in de vaste grond; het touw komt in een rechte lijn door een smalle schuine geul in de richting van de last naar boven, niet steiler dan 25 graden, en de sleuf is weer dichtgegooid en aangestampt', uit);
 }
 
@@ -873,7 +873,7 @@ function tuien() {
   for (const x of [38, 282]) uit += paal(x + (x < 160 ? 6 : -6), gy + 14, x - (x < 160 ? 6 : -6), gy - 18, 9, { kop2: true });
   uit += wijs(8, 30, 'mastworp hoog aan de mast', 150, 58, 'start');
   uit += wijs(268, 112, 'tui', 232, 172, 'middle');
-  uit += wijs(312, 230, 'derde tui naar achteren', 182, 262, 'end');
+  uit += wijs(312, 282, 'derde tui naar achteren', 184, 268, 'end');
   uit += wijs(56, 280, 'anker', 40, 244, 'middle');
   return svg(w, h, 'Tuien: een mast met touwen van hoog aan de mast schuin naar ankers in de grond, in drie richtingen rondom, met een mastworp aan de mast', uit);
 }

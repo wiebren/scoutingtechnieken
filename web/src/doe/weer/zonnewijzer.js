@@ -13,13 +13,15 @@ import { klok, klokNL, PLAATS, zon, zonOpOnder } from './hemel.js';
 import './zonnewijzer.css';
 
 const C = 180;
-const STOK = 46;                 // the height of the stick in units of the picture
+const RAND = 168;                // the longest shadow that fits in the picture
 // the style of the sundial: from the centre to its back, seen from above. Short, so that even at midday in December
 // (sun 14.5 degrees high) the shadow of its top still falls inside the picture: then you see it grow and shrink
 const STIJL = 26;
 const BREEDTE = PLAATS.amersfoort.breedte;
 const LENGTE = PLAATS.amersfoort.lengte;
 const RAD = Math.PI / 180;
+/** The height of the stick, for the highest the sun gets that day: shorter in winter, so its long shadow still fits. */
+const stokLengte = (top) => Math.min(46, 96 * Math.tan(top * RAD));
 const draaiing = (a, b) => ((a - b + 540) % 360) - 180;
 
 /** The angle of the hour line of a solar time (hours) on a horizontal sundial at 52 degrees, from the 12 line. */
@@ -70,7 +72,8 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
   const melding = h('p.doe-melding', { 'aria-live': 'polite' });
   const uitleg = h('p');
   const opnieuw = () => teken();
-  const datumS = datumSchuif(staat, opnieuw);
+  // another day has another sun (and stick): the stones of the old day do not count any more
+  const datumS = datumSchuif(staat, () => { stenen = []; klaar = false; teken(); });
   const tijdS = tijdSchuif(staat, opnieuw, { van: 6 * 60, tot: 21 * 60, stap: 1 });
   const legKnop = actie('Leg een steentje', null, () => leg(), { hoofd: true, klein: true });
   const wachtKnop = actie('Wacht een kwartier', 'verder', () => { staat.minuten = Math.min(21 * 60, staat.minuten + 15); tijdS.zet(); teken(); }, { klein: true });
@@ -88,11 +91,15 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
     return { ...z, zonnetijd: 12 + H / RAD / 15 };
   }
 
+  const hoogstePunt = () => { const dt = datum(staat); return zonOpOnder(dt.j, dt.m, dt.d, BREEDTE, LENGTE).top; };
+  /** How long the shadow of the stick really is now, in units of the picture; past RAND it does not fit. */
+  const schaduwLengte = (z, top = hoogstePunt()) => stokLengte(top.hoogte) / Math.tan(z.hoogte * RAD);
+
   function leg() {
     const z = zonNu();
-    if (z.hoogte <= 1) return;
+    if (z.hoogte <= 1 || schaduwLengte(z) > RAND) return;
     if (soort === 'schaduwstok' && stenen.length >= 2) return;
-    stenen.push({ richting: norm(z.richting + 180), lengte: Math.min(168, STOK / Math.tan(z.hoogte * RAD)), minuten: staat.minuten });
+    stenen.push({ richting: z.richting + 180, lengte: schaduwLengte(z), minuten: staat.minuten });
     if (soort === 'schaduwstok' && stenen.length === 2) klaar = true;
     teken();
   }
@@ -120,6 +127,8 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
     const z = zonNu();
     const op = z.hoogte > 1;
     const dt = datum(staat);
+    const top = hoogstePunt();
+    const past = op && (soort === 'uren' || schaduwLengte(z, top) <= RAND);
 
     // the shadow of the stick (or of the style of the sundial)
     if (soort === 'uren') {
@@ -131,7 +140,7 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
       const k = op ? Math.min(2000, STIJL * Math.tan(BREEDTE * RAD) / Math.tan(z.hoogte * RAD)) : 0;   // cut off at the edge
       schaduw.setAttribute('d', `M${C} ${C}L${p(C + vx + k * ux)} ${p(C + vy + k * uy)}`);
     } else {
-      const lengte = op ? Math.min(168, STOK / Math.tan(z.hoogte * RAD)) : 0;
+      const lengte = op ? Math.min(RAND, schaduwLengte(z, top)) : 0;
       const [x, y] = pol(C, C, lengte, wereld + z.richting + 180);
       schaduw.setAttribute('d', `M${C} ${C}L${p(x)} ${p(y)}`);
     }
@@ -188,7 +197,7 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
 
     // the words
     const zt = klok(Math.round(z.zonnetijd * 60));
-    const midden = zonOpOnder(dt.j, dt.m, dt.d, BREEDTE, LENGTE).top.t;
+    const midden = top.t;
     stand.textContent = `${dt.tekst}, ${klok(staat.minuten)} ${tijdNaam(staat)}`
       + (soort === 'uren' ? `: dat is ${zt} zonnetijd.` : '.')
       + (op ? '' : ' De zon is onder.');
@@ -207,9 +216,13 @@ export default function zonnewijzerStuk({ soort: begin = 'middag' } = {}) {
       melding.classList.remove('fout');
       melding.textContent = stenen.length ? `${stenen.length} ${stenen.length === 1 ? 'steentje' : 'steentjes'}; het kortste lag om ${klok(kortste.minuten)}.` : '';
     } else melding.textContent = '';
+    if (op && !past && !klaar) {
+      melding.classList.remove('fout');
+      melding.textContent = 'De zon staat zo laag dat de schaduw buiten het plaatje valt. Kies een tijd dichter bij de middag.';
+    }
 
     knoppen.replaceChildren(...(soort === 'uren' ? [nieuwKnop] : soort === 'middag' ? [legKnop, klaarKnop, nieuwKnop] : [legKnop, wachtKnop, nieuwKnop]));
-    legKnop.disabled = !op || (soort === 'schaduwstok' && stenen.length >= 2) || klaar;
+    legKnop.disabled = !past || (soort === 'schaduwstok' && stenen.length >= 2) || klaar;
     klaarKnop.disabled = stenen.length < 2 || klaar;
     draaiRij.hidden = soort !== 'uren';
     svg.setAttribute('aria-label', `Een ${soort === 'uren' ? 'zonnewijzer' : 'stok'} op de grond, van bovenaf, met de schaduw. ${stand.textContent}`);

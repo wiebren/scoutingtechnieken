@@ -25,22 +25,28 @@ const volgers = new Set();
 const bewaar = () => { schrijf(SLEUTEL.afgevinkt, [...afgevinkt]); for (const fn of volgers) fn(); };
 
 export const isAfgevinkt = (key) => afgevinkt.has(key);
-export function zetAfgevinkt(key, aan) { if (aan) afgevinkt.add(key); else afgevinkt.delete(key); bewaar(); }
+/** Whether this key is stored now; without storage (a private window) what is in memory counts. */
+const isBewaard = (key) => { try { return localStorage.getItem(key) != null; } catch { return false; } };
+// before a change the stored list is read again: a tab that slept missed what another tab ticked, and would write its
+// old list over it
+export function zetAfgevinkt(key, aan) { if (isBewaard(SLEUTEL.afgevinkt)) afgevinkt = leesAfgevinkt(false); if (aan) afgevinkt.add(key); else afgevinkt.delete(key); bewaar(); }
 export function wisAfgevinkt() { afgevinkt = new Set(); bewaar(); }
 export const aantalAfgevinkt = () => afgevinkt.size;
 /** Call fn whenever something is ticked or unticked, here or in another tab; returns a function that stops it. */
 export function volgAfgevinkt(fn) { volgers.add(fn); return () => volgers.delete(fn); }
 // -- gekregen: the insignes you have received, by insigne and niveau ('knopen:1'); their followers are those of afgevinkt
-let gekregen = new Set(lees(SLEUTEL.gekregen, []));
+const leesGekregen = () => { const keys = lees(SLEUTEL.gekregen, []); return new Set(Array.isArray(keys) ? keys : []); };
+let gekregen = leesGekregen();
 export const isGekregen = (insigne, niveau) => gekregen.has(`${insigne}:${niveau}`);
 export function zetGekregen(insigne, niveau, aan) {
+  if (isBewaard(SLEUTEL.gekregen)) gekregen = leesGekregen();
   if (aan) gekregen.add(`${insigne}:${niveau}`); else gekregen.delete(`${insigne}:${niveau}`);
   schrijf(SLEUTEL.gekregen, [...gekregen]);
   for (const fn of volgers) fn();
 }
 export const aantalGekregen = () => gekregen.size;
 addEventListener('storage', (e) => {
-  if (e.key === SLEUTEL.gekregen) { gekregen = new Set(lees(SLEUTEL.gekregen, [])); for (const fn of volgers) fn(); return; }
+  if (e.key === SLEUTEL.gekregen) { gekregen = leesGekregen(); for (const fn of volgers) fn(); return; }
   if (e.key !== SLEUTEL.afgevinkt) return;
   afgevinkt = leesAfgevinkt(false);
   for (const fn of volgers) fn();
