@@ -88,6 +88,7 @@ export function maakSim({ touwen, paal = null, buig = 0.8, glad = 0.25 }) {
   /** One step: `beweeg(X)` moves what is held; then smooth and put right. */
   function stap(beweeg, { rondes = 30, plat = 0, krimp = 0, pennen = [] } = {}) {
     if (krimp) for (const d of deel) {
+      if (d.strak) continue;
       d.h *= 1 - krimp; const rho = buig * 2 * d.r;
       d.min2 = 2 * d.h * Math.cos(Math.min(d.h / (2 * rho), 0.7)); d.ver = Math.ceil((Math.PI * rho * 0.95) / d.h);
     }

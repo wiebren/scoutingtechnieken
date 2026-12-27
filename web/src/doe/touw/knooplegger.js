@@ -31,19 +31,22 @@ function volg({ p, anker }) {
  *   the shapes, the index of the shape at the end of each step, per rope the node that is place 0, and per step how
  *   far the rope ended from where the hands meant it (diameters); `handen`: per shape the points where a hand holds the rope
  */
+const klemf = (x) => Math.min(1, Math.max(0, x));
+
 export function* leg(knoop) {
-  const { stappen, paal = null, r = [0.5] } = knoop;
+  const { stappen, r = [0.5] } = knoop; const paal = knoop.paal ? { ...knoop.paal } : null;
   const touwen = r.length;
   const eerst = stappen[0].vorm(0); const lijnen = (Array.isArray(eerst) ? eerst : [eerst]).map(volg);
   const voor = knoop.voor ?? 75; const na = knoop.na ?? 75;
   const nul = []; const start = [];
   for (let t = 0; t < touwen; t++) {
-    const [v, w] = [Math.round((knoop.eind?.[t] === 'begin' ? 0 : voor) / H), Math.round((knoop.eind?.[t] === 'eind' ? 0 : na) / H)];
+    // a rope with a tip ends where its first shape ends
+    const [v, w] = [Math.round((knoop.eind?.[t] === 'dicht' ? lijnen[t].voor : voor) / H), Math.round((knoop.eind?.[t] ? lijnen[t].na : na) / H)];
     nul.push(v); start.push({ r: r[t], x: Array.from({ length: v + w + 1 }, (_, i) => lijnen[t].f((i - v) * H)) });
   }
   const sim = maakSim({ touwen: start, paal, buig: knoop.buig ?? 0.75, glad: 0.12 });
   const { X, deel } = sim;
-  const beeld = () => ({ x: deel.map((d) => Float32Array.from(X.subarray(3 * d.a, 3 * d.b))), h: deel.map((d) => d.h) });
+  const beeld = () => ({ x: deel.map((d) => Float32Array.from(X.subarray(3 * d.a, 3 * d.b))), h: deel.map((d) => d.h), top: paal?.top });
   const beelden = [beeld()]; const fout = [];
   const grens = []; stappen.forEach((st, i) => grens.push((grens[i - 1] ?? 0) + st.beelden));
   const uit = { beelden, grens, nul, fout, handen: [[]] }; yield uit;
@@ -54,6 +57,7 @@ export function* leg(knoop) {
     // which place on each rope is held: the node nearest to the held point as the step begins
     const v0 = [st.vorm(0)].flat(); const vast = v0.map((v, t) => {
       if (st.houd === 'tip') return deel[t].b - 1;
+      if (st.houd === 'midden') return deel[t].a + nul[t];
       const a = v.p[v.anker]; let best = 0; let d = 1e9;
       for (let i = deel[t].a; i < deel[t].b; i++) { const e = Math.hypot(X[3 * i] - a[0], X[3 * i + 1] - a[1], X[3 * i + 2] - a[2]); if (e < d) { d = e; best = i; } }
       return best;
@@ -62,6 +66,7 @@ export function* leg(knoop) {
     for (let b = 1; b <= n; b++) {
       for (let k = 1; k <= 5; k++) {
         const f = (b - 1 + k / 5) / n;
+        if (st.stok) paal.top = st.stok[0] + klemf((f - 0.35) / 0.65) * (st.stok[1] - st.stok[0]);      // the stick comes in from the left
         const doel = [st.vorm(st.recht ? f : glad(f))].flat().map(volg);
         sim.stap(() => {
           deel.forEach((d, t) => { for (let i = d.a; i < d.b; i++) { const q = doel[t].f((i - vast[t]) * d.h); for (let c = 0; c < 3; c++) X[3 * i + c] += 0.4 * (q[c] - X[3 * i + c]); } });
@@ -102,13 +107,23 @@ export function* leg(knoop) {
       dicht = true;
       for (const d of deel) for (let i = d.a; i < d.b; i++) {
         const rand = sim.vast[i] || Math.abs(X[3 * i + 1]) > knoop.paal.r + 1.2;
-        if (!rand) X[3 * i] *= 0.997; else if (Math.abs(X[3 * i]) > schuif) { X[3 * i] *= 0.997; dicht = false; }
+        if (!rand) X[3 * i] *= 0.997; else if (sim.vast[i] && Math.abs(X[3 * i]) > 6) continue; else if (Math.abs(X[3 * i]) > schuif) { X[3 * i] *= 0.997; dicht = false; }
       }
     } : null;
+    // `eind`: the hand with the working end goes along this way while the rope tightens (one way, or one per rope)
+    const mee = st.trek.eind && (Array.isArray(st.trek.eind[0]) ? st.trek.eind : [st.trek.eind]); const sleep = st.trek.sleep ?? 0;      // so much of the rope before it is pushed along: a hitch that slides
+    let nog = mee ? Math.max(...mee.map((m) => Math.hypot(...m))) : 0; const heleWeg = nog;
+    // `samen`: the ends at the left and the right come this much closer to the middle line while it tightens
+    const { samen } = st.trek; const TEL = 500;
+    const gespannen = (d) => { let L = 0; for (let i = d.a + 1; i < d.b; i++) L += Math.hypot(X[3 * i] - X[3 * i - 3], X[3 * i + 1] - X[3 * i - 2], X[3 * i + 2] - X[3 * i - 1]); return L / (d.h * (d.b - d.a - 1)) - 1 > (st.trek.rek ?? 0.02); };
     for (let i = 0; i < 4000; i++) {
-      sim.stap(duw, { rondes: 25, krimp: 0.0008, plat: st.trek.plat ?? 0, pennen: st.trek.pen ?? [] });
+      if (nog > 0) { const v = Math.min(nog, 0.012); nog -= v; mee.forEach((w, t) => { const d = deel.at(t - mee.length); for (const j of [d.b - 1, d.b - 2]) w.forEach((m, c) => { X[3 * j + c] += (m / heleWeg) * v; });
+        for (let j = d.b - 3; j > d.b - sleep / d.h && j > d.a + 1; j--) w.forEach((m, c) => { X[3 * j + c] += (m / heleWeg) * v; }); if (st.trek.geef) d.h += (st.trek.geef * v) / heleWeg / (d.b - d.a - 1); }); }
+      if (samen && i < TEL) for (const j of houd) if (Math.abs(X[3 * j]) > 5) X[3 * j + 1] *= samen ** (1 / TEL);
+      for (const d of deel) d.strak = gespannen(d);      // each rope is taken in until it is tight itself
+      sim.stap(duw, { rondes: 25, krimp: 0.0008, plat: st.trek.plat ?? 0, pennen: (st.trek.pen ?? []).map(([x, y, pr, dx = 0, dy = 0]) => { const g = heleWeg ? 1 - nog / heleWeg : 1; return [x + g * dx, y + g * dy, pr]; }) });
       if (i % 3 === 2) deel.forEach((d) => sim.verdeel(d));       // the rope slides freely through the knot
-      if (i % 4 === 0) { alle.push(opname()); const m = sim.maat(); if (dicht && m.gem > (st.trek.rek ?? 0.02)) break; yield uit; }
+      if (i % 4 === 0) { alle.push(opname()); if (dicht && nog <= 0 && (!samen || i >= TEL) && deel.every(gespannen)) break; yield uit; }
     }
     // shapes evenly over the way the rope goes
     const weg = [0]; for (let i = 1; i < alle.length; i++) { let m = 0; alle[i].x.forEach((a, t) => { for (let j = 0; j < a.length; j += 3) m = Math.max(m, Math.hypot(a[j] - alle[i - 1].x[t][j], a[j + 1] - alle[i - 1].x[t][j + 1], a[j + 2] - alle[i - 1].x[t][j + 2])); }); weg.push(weg[i - 1] + m); }

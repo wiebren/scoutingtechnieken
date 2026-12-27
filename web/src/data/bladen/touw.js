@@ -20,7 +20,7 @@ export default [
     ],
     naar: [{ blad: 'dubbele-achtknoop' }, { blad: 'halve-steek' }] },
   { id: 'dubbele-achtknoop', naam: 'Dubbele achtknoop', ook: ['teruggestoken achtknoop', 'achtknoop op de bocht'], en: 'figure-eight loop', groep: 'eindknopen', bron: 'TU',
-    plaatje: 'touw-dubbele-achtknoop',
+    plaatje: 'touw-dubbele-achtknoop', doe: 'leg-dubbele-achtknoop',
     waarvoor: 'Een vaste lus die niet loslaat. Teruggestoken leg je hem om een paal of door een oog.',
     uitleg: [
       'Het is een achtknoop met het touw dubbel. Er zijn twee manieren:',
@@ -68,7 +68,7 @@ export default [
     letOp: 'Laat een flink eind over. Een paalsteek waar niets aan trekt en die heen en weer schudt, kan losraken.',
     naar: [{ blad: 'schootsteek' }, { blad: 'dubbele-paalsteek' }, { blad: 'vlinderknoop' }, { blad: 'zitsteek' }, { blad: 'gareelsteek' }] },
   { id: 'dubbele-paalsteek', naam: 'Dubbele paalsteek', ook: ['paalsteek in de bocht'], en: 'bowline on a bight', abok: '1080', groep: 'lussen', bron: 'TKN §1.1',
-    plaatje: 'touw-dubbele-paalsteek',
+    plaatje: 'touw-dubbele-paalsteek', doe: 'leg-dubbele-paalsteek',
     waarvoor: 'Twee vaste lussen, midden in een touw.',
     uitleg: [
       'Neem het touw dubbel en leg daarmee het lusje van de paalsteek. Steek de bocht van onder door het lusje, maar ga er niet mee om het staande part heen: sla de bocht open, haal hem over de twee grote lussen heen naar boven, en trek hem aan tot hij om de staande parten ligt.',
@@ -95,7 +95,7 @@ export default [
     letOp: 'Dit is een knoop uit het klimmen. Gebruik hem om iets of iemand te zekeren alleen onder begeleiding.',
     naar: [{ blad: 'dubbele-achtknoop' }] },
   { id: 'gareelsteek', naam: 'Gareelsteek', en: 'artillery loop, harness loop', abok: '1050', groep: 'lussen', bron: 'VIA08 §2.3.17',
-    plaatje: 'touw-gareelsteek',
+    plaatje: 'touw-gareelsteek', doe: 'leg-gareelsteek',
     waarvoor: 'Een vaste lus midden in een touw, bijvoorbeeld voor de sporten van een touwladder.',
     uitleg: [
       'Het touw maakt een krul om zichzelf, en door die krul steekt een bocht naar opzij: dat is de lus. Kijk goed op het plaatje welk deel over en welk deel onder gaat. Ligt er één verkeerd, dan houdt hij niet.',
@@ -118,6 +118,7 @@ export default [
   // Steken
   { id: 'halve-steek', naam: 'Halve steek', en: 'half hitch', abok: '50', groep: 'steken', bron: 'TKN §1.1',
     plaatje: 'touw-halve-steek',
+    doe: 'leg-halve-steek',
     waarvoor: 'Een touw even vastleggen. Veel andere knopen beginnen of eindigen met een halve steek.',
     uitleg: [
       'Het eind is het stuk waarmee je de knoop legt. De rest van het touw heet het staande part.',
@@ -140,7 +141,7 @@ export default [
     naar: [{ blad: 'mastworp-voorslag' }, { blad: 'constrictorknoop' }, { blad: 'kruissjorring' }, { blad: 'galeisteek' }, { blad: 'leeuwerikskop' }] },
   { id: 'mastworp-voorslag', naam: 'Mastworp met voor- of naslag', ook: ['magnussteek', 'mastworp met voorslag', 'mastworp met naslag'],
     en: 'rolling hitch, Magnus hitch', abok: '1736', groep: 'steken', bron: 'TKN §1.1',
-    plaatje: 'touw-mastworp-voorslag',
+    plaatje: 'touw-mastworp-voorslag', doe: 'leg-mastworp-voorslag',
     waarvoor: 'Een lijn aan een paal of een ander touw, als je in de lengte van de paal trekt.',
     uitleg: [
       'Een mastworp met één slag extra. Die extra slag leg je aan de kant waar de kracht naartoe trekt: beide schuine slagen gaan over het staande part, de laatste halve steek ligt aan de andere kant.',
@@ -149,7 +150,7 @@ export default [
     ],
     naar: [{ blad: 'mastworp' }, { blad: 'derdehandsteek' }, { blad: 'scheerlijnknoop' }] },
   { id: 'timmersteek', naam: 'Timmersteek', ook: ['timmermanssteek', 'timmersteek met muilslag', 'muilslag'], en: 'timber hitch', abok: '1665', groep: 'steken', bron: 'TKN §1.1, VIA08 §2.3.7',
-    plaatje: 'touw-timmersteek',
+    plaatje: 'touw-timmersteek', doe: 'leg-timmersteek',
     waarvoor: 'Een touw om een balk die je wilt slepen. Ook het begin van de achtsjorring en de diagonaalsjorring.',
     uitleg: [
       'Sla het touw om de balk. Ga met het eind om het staande part heen. Draai het eind dan minstens drie keer om zijn eigen part: het stuk touw waar het net vandaan kwam, niet het staande part. Trek je aan het staande part, dan klemmen die draaien tegen het hout.',
@@ -158,7 +159,7 @@ export default [
     ],
     naar: [{ blad: 'achtsjorring' }, { blad: 'diagonaalsjorring' }] },
   { id: 'rondtorn', naam: 'Rondtorn met twee halve steken', ook: ['tuisteek', 'rondtorn'], en: 'round turn and two half hitches', abok: '1720', groep: 'steken', bron: 'TKN §1.1',
-    plaatje: 'touw-rondtorn',
+    plaatje: 'touw-rondtorn', doe: 'leg-rondtorn',
     waarvoor: 'Een lijn waar kracht op staat aan een paal of ring, die je ook onder spanning weer los kunt maken.',
     uitleg: [
       'Sla het touw twee keer helemaal om de paal of door de ring: dat is de rondtorn. Leg dan met het eind twee halve steken om het staande part, allebei dezelfde kant op.',
@@ -167,7 +168,7 @@ export default [
     ],
     naar: [{ blad: 'halve-steek' }, { blad: 'werpankersteek' }, { blad: 'tuien' }, { blad: 'leeuwerikskop' }, { blad: 'haaksteek' }] },
   { id: 'werpankersteek', naam: 'Werpankersteek', ook: ['ankersteek', 'visserssteek', 'ankerworp'], en: 'anchor bend, fisherman’s bend', groep: 'steken', bron: 'TKN §1.1',
-    plaatje: 'touw-werpankersteek',
+    plaatje: 'touw-werpankersteek', doe: 'leg-werpankersteek',
     waarvoor: 'Een lijn blijvend vastmaken aan een ring of oog: een anker, het hengsel van een emmer, het oog van een katrol.',
     uitleg: [
       'Steek het eind twee keer door de ring of om de paal. Breng het om het staande part heen en steek het onder beide slagen door. Zet het af met een halve steek om het staande part.',
@@ -187,7 +188,7 @@ export default [
     letOp: 'Hijs nooit boven iemand, en blijf zelf uit de buurt van een hangende last.',
     naar: [{ blad: 'paalsteek' }, { blad: 'halve-steek' }] },
   { id: 'constrictorknoop', naam: 'Constrictorknoop', en: 'constrictor knot', abok: '1249', groep: 'steken', bron: 'TKN §1.1',
-    plaatje: 'touw-constrictorknoop',
+    plaatje: 'touw-constrictorknoop', doe: 'leg-constrictorknoop',
     waarvoor: 'Een zak dichtbinden of een touweind tijdelijk vastzetten. Hij klemt zo hard dat hij lastig weer los gaat.',
     uitleg: [
       'Hij lijkt op een mastworp, maar het eind gaat niet alleen onder de schuine slag door, ook onder de eerste slag. Zo ligt er een knoopje onder de schuine slag, en dat klemt alles vast.',
@@ -197,7 +198,7 @@ export default [
     letOp: 'Gebruik hem niet voor iets dat snel weer los moet, en nooit om een lichaamsdeel. Moet hij snel weer los, neem dan een mastworp. Moet er een lus om een lichaamsdeel, neem dan een paalsteek: die lus trekt niet strakker.',
     naar: [{ blad: 'mastworp' }, { blad: 'paalsteek' }] },
   { id: 'marlsteek', naam: 'Marlsteek', ook: ['marlen'], en: 'marling hitch', groep: 'steken', bron: 'TKN §1.1',
-    plaatje: 'touw-marlsteek',
+    plaatje: 'touw-marlsteek', doe: 'leg-marlsteek',
     waarvoor: 'Een zeil of een rol langs een balk binden, met een rij steken achter elkaar.',
     uitleg: [
       'Bij het marlen loopt de lijn in de lengte langs de balk. Bij elke steek gaat hij één keer om de balk en het zeil heen, eerst over de lijn in de lengte en dan eronder door. Zo klemt elke steek vanzelf vast en wordt de lijn mooi strak.',
@@ -206,7 +207,7 @@ export default [
     ],
     naar: [{ blad: 'halve-steek' }] },
   { id: 'galeisteek', naam: 'Galeisteek', ook: ['stellingsteek'], en: 'marlinespike hitch', groep: 'steken', bron: 'VIA08 §2.3.19',
-    plaatje: 'touw-galeisteek',
+    plaatje: 'touw-galeisteek', doe: 'leg-galeisteek',
     waarvoor: 'Even een stok of rondhout aan een touw zetten, om aan te trekken of als sport van een touwladder.',
     uitleg: [
       'Leg een lus in het touw, alsof je een enkele knoop gaat leggen, maar steek het eind er niet door. Leg de lus over het touw dat naar de last gaat. Steek de stok erdoor: over de twee zijkanten van de lus, en onder het touw naar de last door.',
@@ -217,10 +218,12 @@ export default [
     naar: [{ blad: 'mastworp' }, { blad: 'marlpriem' }] },
   { id: 'leeuwerikskop', naam: 'Leeuwerikskop', en: "cow hitch, lark's head", groep: 'steken', bron: 'VIA08 §2.9.4',
     plaatje: 'touw-leeuwerikskop',
+    doe: 'leg-leeuwerikskop',
     waarvoor: 'Een lus of een touw aan een ring, oog of stok hangen. Zo hangt je fluit aan je fluitkoord.',
     uitleg: [
       'Met een lus: steek de lus door het oog en haal het ding dat eraan moet (de fluit) door de lus heen. Trek aan: de lus klemt om het oog.',
-      'Met een touw: leg een bocht over de stok of door de ring, en haal de twee einden door die bocht. Trek beide einden aan.',
+      'Met een touw waarvan één eind vastzit: haal het andere eind voor de stok omhoog, eroverheen en achterlangs omlaag. Leg het van voren dwars over het staande part. Ga dan andersom om de stok: achterlangs omhoog en eroverheen naar je toe. Steek het eind onder het dwarse stuk door.',
+      'Zijn beide einden vrij? Leg dan een bocht over de stok of door de ring, en haal de twee einden door die bocht. Trek beide einden aan.',
       'Goed gelegd ligt aan de ene kant de bocht dwars over de stok, en zie je aan de andere kant twee strengen naast elkaar.',
       'Hij houdt het best als je aan beide einden even hard trekt. Trek je aan één eind, dan kan hij gaan schuiven. Moet er kracht op één eind, neem dan een rondtorn met twee halve steken.',
     ],
@@ -244,6 +247,7 @@ export default [
   // Verbindingen
   { id: 'platte-knoop', naam: 'Platte knoop', ook: ['reefsteek'], en: 'reef knot, square knot', abok: '1204', groep: 'verbindingen', bron: 'TKN §1.1',
     plaatje: 'touw-platte-knoop',
+    doe: 'leg-platte-knoop',
     waarvoor: 'Twee even dikke touwen verbinden, als er geen zware last aan komt. Ook voor een verband of je das.',
     uitleg: [
       'Rechts over links en onder door, dan links over rechts en onder door. Elk touw maakt een bocht (een U) om de bocht van het andere.',
@@ -252,7 +256,7 @@ export default [
     letOp: 'Leg je de tweede helft verkeerd om, dan krijg je een oudewijvenknoop. Die slipt. Gebruik de platte knoop niet voor touwen van verschillende dikte, en niet voor zware lasten. Hij kan dan omslaan en losschieten. Voor touwen van verschillende dikte neem je een schootsteek, of een dubbele schootsteek als het verschil groot is. Voor een zware last neem je een karaaksteek.',
     naar: [{ blad: 'oudewijvenknoop' }, { blad: 'chirurgenknoop' }, { blad: 'schootsteek' }, { blad: 'dubbele-schootsteek' }, { blad: 'karaaksteek' }] },
   { id: 'oudewijvenknoop', naam: 'Oudewijvenknoop', ook: ['oud wijf'], en: 'granny knot', abok: '1206', groep: 'verbindingen', bron: 'TKN §1.1', ken: true,
-    plaatje: 'touw-oudewijvenknoop',
+    plaatje: 'touw-oudewijvenknoop', doe: 'leg-oudewijvenknoop',
     uitleg: [
       'Een fout gelegde platte knoop: de tweede helft is dezelfde kant op gelegd als de eerste. Hij slipt, of hij trekt zo vast dat je hem niet meer los krijgt. Leer hem herkennen, niet gebruiken.',
       'Zo zie je het verschil: bij de oudewijvenknoop liggen de twee eindjes van een touw aan verschillende kanten van de bocht van het andere touw, en de knoop gaat scheef staan als je trekt.',
@@ -260,6 +264,7 @@ export default [
     naar: [{ blad: 'platte-knoop' }] },
   { id: 'schootsteek', naam: 'Schootsteek', ook: ['weversknoop', 'vlaggensteek'], en: 'sheet bend', abok: '1431', groep: 'verbindingen', bron: 'TKN §1.1',
     plaatje: 'touw-schootsteek',
+    doe: 'leg-schootsteek',
     waarvoor: 'Twee touwen van verschillende dikte verbinden, of een lijn aan een lus.',
     uitleg: [
       'Maak met het dikke touw een bocht, een U. Steek het dunne touw van onder door de bocht. Sla het om beide benen van de bocht heen, en steek het onder zichzelf door.',
@@ -269,7 +274,7 @@ export default [
     naar: [{ blad: 'dubbele-schootsteek' }, { blad: 'paalsteek' }, { blad: 'platte-knoop' }] },
   { id: 'dubbele-schootsteek', naam: 'Dubbele schootsteek', ook: ['dubbele slippende schootsteek', 'met knevel'], en: 'double sheet bend', abok: '1434',
     groep: 'verbindingen', bron: 'TKN §1.1',
-    plaatje: 'touw-dubbele-schootsteek',
+    plaatje: 'touw-dubbele-schootsteek', doe: 'leg-dubbele-schootsteek',
     waarvoor: 'Als de touwen veel in dikte verschillen. Slippend gelegd, met een knevel erdoor, trek je hem in één keer los.',
     uitleg: [
       'Leg een schootsteek, maar sla het dunne touw twee keer om de bocht heen en steek het beide keren onder zichzelf door. Hij houdt ook beter bij glad of nat touw.',
@@ -277,7 +282,7 @@ export default [
     ],
     naar: [{ blad: 'schootsteek' }, { blad: 'slipsteek' }, { blad: 'treksteek' }] },
   { id: 'vissersknoop', naam: 'Vissersknoop', ook: ['twee zoete liefjes'], en: "fisherman's knot", abok: '1414', groep: 'verbindingen', bron: 'TKN §1.1',
-    plaatje: 'touw-vissersknoop',
+    plaatje: 'touw-vissersknoop', doe: 'leg-vissersknoop',
     waarvoor: 'Twee gladde of natte touwen van dezelfde dikte verbinden.',
     uitleg: [
       'Leg de twee einden naast elkaar, in tegengestelde richting. Knoop met elk eind een gewone knoop om het andere touw. Trek aan de lange einden: de twee knoopjes schuiven naar elkaar toe en sluiten op elkaar aan.',
@@ -286,7 +291,7 @@ export default [
     ],
     naar: [{ blad: 'platte-knoop' }, { blad: 'schootsteek' }] },
   { id: 'chirurgenknoop', naam: 'Chirurgenknoop', en: "surgeon's knot", groep: 'verbindingen', bron: 'TKN §1.1',
-    plaatje: 'touw-chirurgenknoop',
+    plaatje: 'touw-chirurgenknoop', doe: 'leg-chirurgenknoop',
     waarvoor: 'Een platte knoop met een extra slag in de eerste helft, zodat die niet terugschiet terwijl je de tweede legt.',
     uitleg: [
       'Leg de eerste helft van een platte knoop, maar sla de einden twee keer om elkaar in plaats van één keer. Leg de tweede helft zoals bij de platte knoop.',
@@ -294,7 +299,7 @@ export default [
     ],
     naar: [{ blad: 'platte-knoop' }] },
   { id: 'karaaksteek', naam: 'Karaaksteek', ook: ['dubbele hielingssteek', 'hielingssteek', 'hielingsteek', 'carricksteek'], en: 'carrick bend', abok: '1439', groep: 'verbindingen', bron: 'TKN §1.1',
-    plaatje: 'touw-karaaksteek',
+    plaatje: 'touw-karaaksteek', doe: 'leg-karaaksteek',
     waarvoor: 'Twee dikke touwen verbinden waar veel kracht op komt, ook als ze nat worden; ook als sierknoop.',
     uitleg: [
       'Leg in het eind van het ene touw een lus, met het eind over het staande part. Leg het eind van het andere touw over die lus, ga achter het staande part van het eerste touw langs en over het eind heen, en weef dan om en om onder en over door de lus.',
@@ -306,6 +311,7 @@ export default [
   // Klem- en spanknopen
   { id: 'slipsteek', naam: 'Slipsteek', ook: ['op slip leggen'], en: 'slipped half hitch', groep: 'klem', bron: 'TKN §1.1',
     plaatje: 'touw-slipsteek',
+    doe: 'leg-slipsteek',
     waarvoor: 'Een steek die je met één ruk aan het eind weer los trekt.',
     uitleg: [
       'Een halve steek, maar je steekt het eind niet helemaal door. Je steekt het dubbel door, als een bocht. Trek je aan het staande part, dan klemt de bocht. Trek je aan het korte eind, dan schiet hij los.',
@@ -314,7 +320,7 @@ export default [
     ],
     naar: [{ blad: 'halve-steek' }, { blad: 'rondtorn' }, { blad: 'dubbele-schootsteek' }, { blad: 'treksteek' }] },
   { id: 'treksteek', naam: 'Treksteek', en: "highwayman's hitch", groep: 'klem', bron: 'VIA08 §2.3.13',
-    plaatje: 'touw-treksteek',
+    plaatje: 'touw-treksteek', doe: 'leg-treksteek',
     waarvoor: 'Een touw aan een tak of paal, dat houdt als je aan het ene eind trekt en loslaat met een ruk aan het andere eind.',
     uitleg: [
       'Hij bestaat uit drie bochten, elk door de vorige (1, 2 en 3 op het plaatje):',
@@ -327,7 +333,7 @@ export default [
     letOp: 'Klim, hang of zak nooit aan een treksteek. Een ruk aan het verkeerde eind en hij is los, en om een dikke tak kan hij ook vanzelf omslaan. Moet iemand aan een touw vast, dan doe je dat met een dubbele achtknoop in een klimgordel, onder begeleiding.',
     naar: [{ blad: 'slipsteek' }, { blad: 'dubbele-schootsteek' }, { blad: 'dubbele-achtknoop' }, { blad: 'zekeren-touwbanen' }] },
   { id: 'derdehandsteek', naam: 'Derdehandsteek', ook: ['draaireepsteek'], en: 'rolling hitch', groep: 'klem', bron: 'TU',
-    plaatje: 'touw-derdehandsteek',
+    plaatje: 'touw-derdehandsteek', doe: 'leg-derdehandsteek',
     waarvoor: 'Een takel of lijn vastmaken aan een touw waar al kracht op staat, zodat hij niet langs dat touw schuift.',
     uitleg: [
       'Het is dezelfde knoop als de mastworp met voorslag: een mastworp waarbij je één slag extra legt aan de kant waar de kracht naartoe gaat. De naam komt uit de zeilvaart. Daar maak je er een derdehand mee vast, een kleine takel, aan een tros die met kracht aangehaald moet worden. De extra slag zorgt dat hij niet langs de tros wegschuift.',
@@ -335,7 +341,7 @@ export default [
     ],
     naar: [{ blad: 'mastworp-voorslag' }, { blad: 'derdehandtakel' }] },
   { id: 'scheerlijnknoop', naam: 'Scheerlijnknoop', ook: ['adelborstknoop'], en: 'taut-line hitch', groep: 'klem', bron: 'TKN §1.1',
-    plaatje: 'touw-scheerlijnknoop',
+    plaatje: 'touw-scheerlijnknoop', doe: 'leg-scheerlijnknoop',
     waarvoor: 'Een lus die je kunt verschuiven en die dan blijft zitten: om een scheerlijn van een tent strak te zetten.',
     uitleg: [
       'Sla de lijn om de haring. Leg met het eind twee slagen om het staande part, binnen de lus (naar de haring toe). Leg dan nog één slag om het staande part, buiten de lus, en steek het eind daar onder zichzelf door.',
@@ -344,7 +350,7 @@ export default [
     ],
     naar: [{ blad: 'scheerlijnen' }, { blad: 'haringen' }, { blad: 'mastworp-voorslag' }, { blad: 'topreepsteek' }] },
   { id: 'topreepsteek', naam: 'Topreepsteek', groep: 'klem', bron: 'VIA08 §2.3.15',
-    plaatje: 'touw-topreepsteek',
+    plaatje: 'touw-topreepsteek', doe: 'leg-topreepsteek',
     waarvoor: 'Snel een tijdelijke scheerlijn maken, met niet meer dan twee enkele knopen.',
     uitleg: [
       'Leg een flink eind van het uiteinde twee enkele knopen in het touw, een klein stukje uit elkaar. Trek ze nog niet strak.',
@@ -354,6 +360,7 @@ export default [
     naar: [{ blad: 'scheerlijnknoop' }, { blad: 'scheerlijnen' }] },
   { id: 'vrachtrijdersteek', naam: 'Vrachtrijdersteek', en: "trucker's hitch", abok: '2124', groep: 'klem', bron: 'TKN §1.1',
     plaatje: 'touw-vrachtrijdersteek',
+    doe: 'leg-vrachtrijdersteek',
     waarvoor: 'Een touw extra strak spannen, met een lus die als een katrol werkt. Voor een lading of een zeil.',
     uitleg: [
       'Maak halverwege het touw een vaste lus, bijvoorbeeld met een vlinderknoop of een slippende knoop. Haal het eind om het onderste vaste punt, terug omhoog door de lus, en trek het omlaag. Zet het vast met twee halve steken.',
@@ -362,10 +369,10 @@ export default [
     letOp: 'Waar het touw door de lus loopt, schuurt touw op touw. Dat maakt het warm en het slijt. Trek niet harder dan nodig, en span er geen touwbaan mee waar mensen aan hangen.',
     naar: [{ blad: 'vlinderknoop' }, { blad: 'halve-steek' }, { blad: 'katrol-inscheren' }] },
   { id: 'prusikknoop', naam: 'Prusikknoop', ook: ['prussik', 'prusik'], en: 'Prusik knot', abok: '1763', groep: 'klem', bron: 'TKN §1.1',
-    plaatje: 'touw-prusikknoop',
+    plaatje: 'touw-prusikknoop', doe: 'leg-prusikknoop',
     waarvoor: 'Een klemknoop van dun touw om dik touw: los schuift hij, als je trekt klemt hij.',
     uitleg: [
-      'Je gebruikt een rondgeknoopt stuk dun touw, een prusiklus. Leg de lus achter het dikke touw, haal hem drie keer om het dikke touw heen en telkens door zichzelf. Trek de windingen netjes naast elkaar strak; de twee benen van de lus komen in het midden uit.',
+      'Je gebruikt een rondgeknoopt stuk dun touw, een prusiklus. Haal het ene eind van de lus drie keer om het dikke touw heen, telkens door de lus zelf. Elke winding komt binnen de vorige te liggen. Trek de windingen netjes naast elkaar strak; de twee benen van de lus komen in het midden uit.',
       'Hoe kleiner het verschil in dikte, hoe meer windingen je nodig hebt om genoeg te klemmen.',
       'Klimmers gebruiken hem om langs een touw omhoog te gaan, of als zekering die meeschuift.',
     ],
@@ -411,7 +418,7 @@ export default [
 
   // Sierknopen
   { id: 'vriendschapsknoop', naam: 'Vriendschapsknoop', en: 'friendship knot', groep: 'sier', bron: 'TKN §1.1',
-    plaatje: 'touw-vriendschapsknoop',
+    plaatje: 'touw-vriendschapsknoop', doe: 'leg-vriendschapsknoop',
     waarvoor: 'Een sierknoop om je das of een koord mee te sluiten.',
     uitleg: [
       'Met deze knoop knoop je de twee punten van je das aan elkaar, in plaats van een dasring. Aan de ene kant zie je een vierkantje, aan de andere kant een kruis. Hij is familie van de kruisknoop, het begin van een scoubidou.',
@@ -419,7 +426,7 @@ export default [
     ],
     naar: [{ blad: 'turkse-knoop' }, { blad: 'fluitkoord' }] },
   { id: 'turkse-knoop', naam: 'Turkse knoop', ook: ['dasring'], en: "Turk's head", groep: 'sier', bron: 'SN Knopen',
-    plaatje: 'touw-turkse-knoop',
+    plaatje: 'touw-turkse-knoop', doe: 'leg-turkse-knoop',
     waarvoor: 'Een gevlochten ring om een stok, een paal of een das.',
     uitleg: [
       'Een ring van een touw dat om en om over en onder zichzelf gaat, als een vlecht die rond loopt. Je legt eerst het basispatroon om een paar vingers of een buisje. Daarna volg je het patroon met het eind nog een of twee keer, zodat de ring dikker en steviger wordt.',
