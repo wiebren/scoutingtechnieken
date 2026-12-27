@@ -20,6 +20,29 @@ const tot = (p, u) => {
   return { p: uit, anker: uit.length - 1 };
 };
 
+/** Kinks taken out of a shape on its way to the next one: `sterk` times every bit of the rope goes halfway to the middle
+ *  of its neighbours (0: the shape as it is). `niet` [van, tot]: control points that stay as they are, such as a knot
+ *  that is tight already. The held points keep their place along the rope. */
+const STUK = 0.7;
+const rondAf = (vorm, sterk, niet) => {
+  if (sterk < 0.02) return vorm;
+  const q = kromme(vorm.p); const s = [0]; for (let i = 1; i < q.length; i++) s.push(s[i - 1] + Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1], q[i][2] - q[i - 1][2]));
+  const dicht = (v) => Math.abs(v[0]) < 22 && Math.abs(v[1]) < 22; let [a, b] = [q.findIndex(dicht), q.findLastIndex(dicht)];
+  a = Math.max(0, a); if (b < 0) b = q.length - 1;
+  const n = Math.ceil((s[b] - s[a]) / STUK); let i = a; const vast = [];
+  let p = Array.from({ length: n + 1 }, (_, k) => {
+    const d = s[a] + ((s[b] - s[a]) * k) / n; while (i < b - 1 && s[i + 1] < d) i++;
+    vast.push(k === 0 || k === n || (niet && i >= niet[0] * 24 && i < niet[1] * 24)); const g = klem((d - s[i]) / (s[i + 1] - s[i] || 1)); return q[i].map((v, c) => meng(v, q[i + 1][c], g));
+  });
+  for (let rest = sterk; rest > 0; rest--) { const w = 0.5 * Math.min(1, rest); p = p.map((v, k) => (vast[k] ? v : v.map((x, c) => x + w * ((p[k - 1][c] + p[k + 1][c]) / 2 - x)))); }
+  const voor = a > 0 ? [q[0]] : []; const na = b < q.length - 1 ? [q.at(-1)] : [];
+  const uit = { p: [...voor, ...p, ...na] };
+  for (const [naam, plek] of Object.entries(vorm)) if (naam !== 'p') uit[naam] = Math.min(uit.p.length - 1, Math.max(0, voor.length + Math.round(((s[Math.min(s.length - 1, plek * 24)] - s[a]) / (s[b] - s[a])) * n)));
+  return uit;
+};
+/** 0 at the start and the end of a step, 1 from `in1` to `uit1`. */
+const tussenin = (f, in1 = 0.2, uit1 = 0.8) => Math.min(glad(klem(f / in1)), glad(klem((1 - f) / (1 - uit1))));
+
 // ---- trompetsteek: all of it in the middle of the rope ----
 const L = 8;                                     // half the length of the three parts
 const LUS_VER = 5.6; const LUS_OP = 4.6;         // the lusje: this far outside the bight, and then over it
@@ -298,14 +321,19 @@ const bochtOp = (vorm, hand) => ({ recht: true, vorm, ...(hand && { hand }) });
 // ---- gareelsteek: a loop with the rope behind it, and the left side of the loop pulled out to the right ----
 const gareel = (weg, lus) => {
   const P = ([x, y, z]) => [(x - 160) / 10, (120 - y) / 10, 0.7 * z];
-  const w = glad(klem(weg)); const e = klem(lus); const v = meng(101, 256, e); const zx = (x) => (x < 122 ? 0 : x < 156 ? -1.1 : x < 200 ? 1.1 : 0.4) * klem(e * 4);
-  const tussen = (y, x1) => [0.25, 0.5, 0.75].map((g) => { const x = meng(x1, v, g); return [x, y, zx(x)]; });
+  const w = glad(klem(weg)); const e = klem(lus); const zx = (x) => (x < 122 ? 0 : x < 156 ? -1.1 : x < 200 ? 1.1 : 0.4) * klem(e * 4);
   const boven = (x, y, z) => [meng(238, x, w), y, z];
-  const bocht1 = e < 0.08 ? [[98, 80, 0], [94, 102, 0], [91, 124, 0]]
-    : [...tussen(meng(68, 77, e), 108), [v - 8, meng(84, 84, e), zx(v)], [v, 102, zx(v)], [v - 8, meng(120, 120, e), zx(v)], ...tussen(meng(136, 128, e), 104).reverse()];
+  // the left side of the loop, and where each bit of it is when the bight is out: the middle goes
+  // first and the sides follow, so it starts as a low bend and grows into the bight
+  const uit = [[145, 77], [182, 77], [219, 77], [248, 84], [256, 102], [248, 120], [218, 128], [180, 128], [142, 128]];
+  let bocht1 = uit.map(([x, y], n) => { const u = n / 8; const mee = e ** (1 + 0.05 * (n - 4) ** 2); return [meng(meng(100, 90, u), x, mee), meng(meng(72, 127, u), y, e)]; });
+  // rounded off together with the rope next to it, less and less as the bight gets longer
+  const rond = [[108, 42], ...bocht1, [meng(89, 100, e), 140], [meng(87, 90, e), 154], [88, 172]];
+  for (let keer = 0; keer < 6; keer++) { const oud = rond.map((q) => [...q]); for (let n = 1; n < rond.length - 1; n++) for (const c of [0, 1]) rond[n][c] += (1 - e) * 0.5 * ((oud[n - 1][c] + oud[n + 1][c]) / 2 - oud[n][c]); }
+  bocht1 = rond.slice(1, -1).map(([x, y]) => [x, y, zx(x)]);
   return { p: [[110, 700, 0], [110, 242, 0], [112, 210, -1], [116, 192, -1], [124, 176, 0], [140, 165, 1], [158, 154, 0.5], [170, 142, 0], [172, 128, -0.3], [172, 100, -0.4], [172, 75, -0.3], [170, 54, 0], [162, 40, 0.5], [150, 33, 1], [140, 32, 1],
-    [124, 33, 0.5], [108, 42, 0], ...bocht1, [meng(89, 100, klem(e * 6)), 140, 0], [meng(87, 90, klem(e * 6)), 154, 0], [88, 172, 0.5], [98, 188, 1], [114, 194, 1], [meng(150, 128, w), 191, 0.5], boven(138, 181, meng(0.3, 0, w)), boven(140, 168, -1), boven(140, 150, -0.6), boven(140, 128, meng(-1, 0.7, klem(e * 4))), boven(140, 100, meng(-1, 0.5, klem(e * 4))),
-    boven(140, 76, meng(-1, 0.7, klem(e * 4))), boven(140, 54, -0.6), boven(140, 32, -1), boven(140, 14, 0), boven(140, -40, 0), boven(140, -500, 0)].map(P), anker: 17 + (bocht1.length >> 1) };
+    [124, 33, 0.5], [108, 42, 0], ...bocht1, [88, 172, 0.5], [98, 188, 1], [114, 194, 1], [meng(150, 128, w), 191, 0.5], boven(138, 181, meng(0.3, 0, w)), boven(140, 168, -1), boven(140, 150, -0.6), boven(140, 128, meng(-1, 0.7, klem(e * 4))), boven(140, 100, meng(-1, 0.5, klem(e * 4))),
+    boven(140, 76, meng(-1, 0.7, klem(e * 4))), boven(140, 54, -0.6), boven(140, 32, -1), boven(140, 14, 0), boven(140, -40, 0), boven(140, -500, 0)].map(P), anker: 21 };
 };
 
 // ---- vriendschapsknoop: the two ends hang down from the neck, so here they are two ropes ----
@@ -368,7 +396,7 @@ export const KNOPEN = {
     label: 'Paalsteek leggen', eind: ['eind'], voor: 130, kader: [0, 0, 27, 25], strak: [0, -1, 23, 21.3],
     begin: 'Houd het eind in je ene hand. Met je andere hand maak je zo een lusje in het staande part.',
     stappen: [
-      { naam: 'Lusje', tekst: 'Maak een klein lusje in het staande part. Het deel naar het eind toe ligt bovenop.', houd: 'tip', vorm: paalLus, hand: [11], beelden: 60 },
+      { naam: 'Lusje', tekst: 'Maak een klein lusje in het staande part. Het deel naar het eind toe ligt bovenop.', houd: 'tip', vorm: (f) => { const v = paalLus(f); return rondAf({ ...v, lus: 11 }, 30 * tussenin(f, 0.15, 0.7)); }, hand: ['lus'], beelden: 60 },
       { naam: 'Erdoor', tekst: 'Het konijn komt uit zijn hol: steek het eind van onder door het lusje.', ...langs(PAAL, 0.49, 0.79), beelden: 55 },
       { naam: 'Om de boom', tekst: 'Het loopt om de boom heen: haal het eind achter het staande part langs.', ...langs(PAAL, 0.79, 0.89), beelden: 25 },
       { naam: 'Terug', tekst: 'Het gaat weer terug zijn hol in: steek het eind door het lusje omlaag.', ...langs(PAAL, 0.89, 1), beelden: 25 },
@@ -390,8 +418,8 @@ export const KNOPEN = {
     paal: { y: 0, z: 0, r: 1.5, top: 4.5 }, kader: [3.5, 4, 25, 20], strak: [0, 0.8, 16, 12.8],
     begin: 'Dit kan als je bij de bovenkant van de paal kunt. Je hebt het eind van het touw niet nodig.',
     stappen: [
-      { naam: 'Eerste lus', tekst: 'Maak een lus in het touw. Het deel dat verder loopt, ligt bovenop.', vorm: (f) => lussen({ h1: HOOG, f1: f, f2: null }), hand: ['anker'], beelden: 50 },
-      { naam: 'Tweede lus', tekst: 'Maak ernaast nog een lus, precies dezelfde kant op.', vorm: (f) => lussen({ h1: HOOG, h2: HOOG, x2: 9, f2: f }), hand: ['tweede'], beelden: 50 },
+      { naam: 'Eerste lus', tekst: 'Maak een lus in het touw. Het deel dat verder loopt, ligt bovenop.', vorm: (f) => rondAf(lussen({ h1: HOOG, f1: f, f2: null }), 8 * tussenin(f, 0.2, 0.6)), hand: ['anker'], beelden: 50 },
+      { naam: 'Tweede lus', tekst: 'Maak ernaast nog een lus, precies dezelfde kant op.', vorm: (f) => rondAf(lussen({ h1: HOOG, h2: HOOG, x2: 9, f2: f }), 8 * tussenin(f, 0.2, 0.6)), hand: ['tweede'], beelden: 50 },
       { naam: 'Onder elkaar', tekst: 'Schuif de tweede lus onder de eerste. Leg hem er niet bovenop, want dan houdt de steek niet.', vorm: (f) => lussen({ h1: HOOG + 0.5 * klem(f * 2), h2: HOOG - 1.9 * klem(f * 2), x2: 9 * (1 - klem(f * 1.6 - 0.6)) }), hand: ['tweede'], beelden: 55 },
       { naam: 'Over de paal', tekst: 'Schuif de twee lussen samen over de bovenkant van de paal.', vorm: (f) => lussen({ h1: HOOG * (1 - f) + 0.5 + 0.7 * f, h2: HOOG * (1 - f) - 1.9 + 0.7 * f, x2: 0 }), hand: ['anker', 'tweede'], beelden: 50 },
       { naam: 'Trek aan', tekst: 'Trek aan beide einden. Het schuine stuk ligt over de twee einden heen.', trek: { schuif: 0.5 }, beelden: 50 },
@@ -584,9 +612,9 @@ export const KNOPEN = {
     stappen: [
       { naam: 'Bocht 1', tekst: 'Leg een bocht achter de tak langs, zodat hij aan de voorkant over de tak hangt.', ...bochtOp((f) => trek3(f, 0, 0), ['anker']), beelden: 60 },
       { naam: 'Bocht 2', tekst: 'Maak een bocht in het eind waar de last aan komt, hier rechts. Steek hem voor de tak langs door bocht 1.', ...bochtOp((f) => trek3(1, Math.max(f, 0.001), 0), ['twee']), beelden: 80 },
-      { naam: 'Bocht 3', tekst: 'Maak een bocht in het andere eind en steek die voor de tak langs door bocht 2.', ...bochtOp((f) => trek3(1, 1, Math.max(f, 0.001)), ['drie']), beelden: 80 },
+      { naam: 'Bocht 3', tekst: 'Maak een bocht in het andere eind en steek die voor de tak langs door bocht 2.', ...bochtOp((f) => rondAf(trek3(1, 1, Math.max(f, 0.001)), 2 * tussenin(f)), ['drie']), beelden: 80 },
       { naam: 'Trek aan', tekst: 'Trek het eind met de last aan. De bochten klemmen elkaar tegen de tak.', vorm: (f) => trek3(1, 1, 1, f), beelden: 45 },
-      { naam: 'Ruk: los', tekst: 'Een ruk aan het andere eind trekt bocht 3 eruit. Dan schiet bocht 2 los, en het hele touw valt van de tak.', recht: true, vorm: (f) => (f < 0.4 ? trek3(1, 1, Math.max(1 - f / 0.4, 0), 1 - f / 0.4) : f < 0.7 ? trek3(1, Math.max(1 - (f - 0.4) / 0.3, 0), 0) : trek3(1 - (f - 0.7) / 0.3, 0, 0)), beelden: 110 },
+      { naam: 'Ruk: los', tekst: 'Een ruk aan het andere eind trekt bocht 3 eruit. Dan schiet bocht 2 los, en het hele touw valt van de tak.', recht: true, vorm: (f) => (f < 0.12 ? trek3(1, 1, 1, 1 - f / 0.12) : f < 0.4 ? rondAf(trek3(1, 1, Math.max(1 - (f - 0.12) / 0.28, 0)), 2 * tussenin((f - 0.12) / 0.28)) : f < 0.7 ? trek3(1, Math.max(1 - (f - 0.4) / 0.3, 0), 0) : trek3(1 - (f - 0.7) / 0.3, 0, 0)), beelden: 110 },
     ],
   },
   gareelsteek: {
@@ -616,7 +644,7 @@ export const KNOPEN = {
       { naam: 'Om het punt', tekst: 'Haal het eind om het vaste punt.', ...spanlijnStap(1.05, 5), beelden: 50 },
       { naam: 'Door de lus', tekst: 'Ga terug omhoog en steek het eind van achter door de lus.', ...spanlijnStap(5, 10), beelden: 50 },
       { naam: 'Omlaag', tekst: 'Trek het eind omlaag. De lus werkt nu als een katrol.', ...spanlijnStap(10, 13), beelden: 35 },
-      { naam: 'Span', tekst: 'Trek het touw strak: elk stuk komt recht te staan. Zet het daarna vast met twee halve steken.', vorm: (f) => vrachtMet(1, SLAP * (1 - f), f), beelden: 60 },
+      { naam: 'Span', tekst: 'Trek het touw strak: elk stuk komt recht te staan. Zet het daarna vast met twee halve steken.', vorm: (f) => rondAf(vrachtMet(1, SLAP * (1 - f), f), 10 * tussenin(f, 0.2, 0.7), [4, 2 + PADEN.vlinderVast.length]), beelden: 60 },
     ],
   },
   rondtorn: {
@@ -665,7 +693,7 @@ export const KNOPEN = {
     stappen: [
       { naam: 'Lusje', tekst: 'Leg met het dubbele touw een lusje, met het deel van de bocht bovenop.', ...bochtStap(DP, 56, DP.bij(19)), beelden: 70 },
       { naam: 'Erdoor', tekst: 'Laat een grote lus hangen en steek de bocht van onder door het lusje.', ...bochtStap(DP, DP.bij(19), DPV), beelden: 75 },
-      { naam: 'Erover\u00adheen', tekst: 'Trek de bocht wijd open. Haal hem naar je toe omlaag, onder de twee grote lussen door, en achter alles weer omhoog.', recht: true, vorm: over, hand: ['anker'], beelden: 130 },
+      { naam: 'Erover\u00adheen', tekst: 'Trek de bocht wijd open. Haal hem naar je toe omlaag, onder de twee grote lussen door, en achter alles weer omhoog.', recht: true, vorm: (f) => rondAf(over(f), 6 * tussenin(f, 0.2, 0.95)), hand: ['anker'], beelden: 130 },
       { naam: 'Trek aan', tekst: 'De bocht ligt nu om de twee staande parten. Trek aan.', trek: { pen: [[1, -8, 2.2]], rek: 0.03 }, beelden: 50 },
     ],
   },
@@ -683,7 +711,7 @@ export const KNOPEN = {
     label: 'Trompetsteek leggen', kader: [0, 0, 38, 21], strak: [0, 0, 32, 17.7],
     begin: 'Je hebt geen eind nodig: je maakt deze steek midden in het touw. Pak het touw op twee plekken vast.',
     stappen: [
-      { naam: 'Drie parten', tekst: 'Leg het touw in een S: drie parten naast elkaar.', vorm: (f) => ({ p: ess(PI * f), anker: 8 }), hand: [4, 12], beelden: 60 },
+      { naam: 'Drie parten', tekst: 'Leg het touw in een S: drie parten naast elkaar.', vorm: (f) => rondAf({ p: ess(PI * f), anker: 8, links: 4, rechts: 12 }, 8 * sin(PI * f)), hand: ['links', 'rechts'], beelden: 60 },
       { naam: 'Lusje', tekst: 'Maak in het staande part een lusje, vlak naast de bocht. Draai het goed door.', vorm: (f) => trompet(opbouw(f), {}), hand: [6], beelden: 45 },
       { naam: 'Over de bocht', tekst: 'Schuif het lusje over de bocht: de ene kant ervoor, de andere erachter. Zo haakt het touw achter zichzelf.', vorm: (f) => trompet({ ...AF, over: f }, {}), hand: [6], beelden: 45 },
       { naam: 'Andere kant', tekst: 'Doe aan de andere kant hetzelfde: een lusje maken en over de bocht schuiven.', vorm: (f) => (f < 0.5 ? trompet(AF, opbouw(f * 2)) : trompet(AF, { ...AF, over: f * 2 - 1 })), hand: [-7], beelden: 80 },
@@ -696,7 +724,7 @@ export const KNOPEN = {
     stappen: [
       { naam: 'Wikkelen', tekst: 'Wikkel het touw twee keer om je hand. De middelste slag ligt aan de kant van je vingertoppen.', vorm: (f) => gewikkeld(meng(0.2, 1, f)), recht: true, beelden: 90 },
       { naam: 'Erover', tekst: 'Pak die middelste slag en leg hem over de andere twee heen naar je pols.', vorm: (f) => vlinder(f, 0), hand: ['anker'], beelden: 45 },
-      { naam: 'Onder\u00addoor', tekst: 'Steek hem onder de twee slagen door, terug naar je vingertoppen.', vorm: (f) => vlinder(1, f), hand: ['anker'], beelden: 60 },
+      { naam: 'Onder\u00addoor', tekst: 'Steek hem onder de twee slagen door, terug naar je vingertoppen.', vorm: (f) => rondAf(vlinder(1, f), 5 * tussenin(f, 0.1, 0.7)), hand: ['anker'], beelden: 60 },
       { naam: 'Trek aan', tekst: 'Schuif alles van je hand. Trek aan de lus en aan de twee einden.', trek: { pen: [[0, 10.5, 1.2]] }, beelden: 50 },
     ],
   },
