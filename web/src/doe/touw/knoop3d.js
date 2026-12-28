@@ -3,8 +3,8 @@
 // drawings (--tw-* in ../../plaatjes/touw.css). It is a real 3D tube, so what lies on top is on top, from any side.
 // Lengths are in rope diameters, z towards you; a place on a rope is its distance from the working end.
 import {
-  BufferAttribute, BufferGeometry, Color, CylinderGeometry, DynamicDrawUsage, CircleGeometry, Group, Mesh, MeshBasicMaterial, OrthographicCamera, Path, Scene,
-  ShaderMaterial, Shape, ShapeGeometry, WebGLRenderer,
+  BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, DynamicDrawUsage, CircleGeometry, Group, Mesh, MeshBasicMaterial, OrthographicCamera, Path, Scene,
+  ShaderMaterial, SphereGeometry, Shape, ShapeGeometry, Vector3, WebGLRenderer,
 } from 'three';
 
 const RING = 0.22;                  // distance between rings, in diameters
@@ -12,12 +12,12 @@ const ZIJ = 14;                     // sides of the tube
 const SLAG = 2.1;                   // the lay: a strand goes round once in this many diameters
 
 const VERTEX = `
-attribute float langs; attribute float hoek;
-varying vec3 vN; varying float vS; varying float vH;
-void main() { vN = normalize(normalMatrix * normal); vS = langs; vH = hoek; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+attribute float langs; attribute float hoek; attribute float slag;
+varying vec3 vN; varying float vS; varying float vH; varying float vL;
+void main() { vN = normalize(normalMatrix * normal); vS = langs; vH = hoek; vL = langs + slag; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FRAGMENT = `
-uniform vec3 lijf; uniform vec3 rand; uniform vec3 kern; uniform float van; uniform float tot; uniform float touw; uniform float lijn; uniform float straal;
-varying vec3 vN; varying float vS; varying float vH;
+uniform vec3 lijf; uniform vec3 rand; uniform vec3 kern; uniform float van; uniform float tot; uniform float touw; uniform float lijn; uniform float straal; uniform float draai;
+varying vec3 vN; varying float vS; varying float vH; varying float vL;
 void main() {
   vec3 n = normalize(vN);
   float buiten = length(n.xy);                                   // 0 in the middle of the rope, 1 at its edge
@@ -25,8 +25,8 @@ void main() {
   float glans = distance(n.xy, vec2(-0.16, 0.24));               // the light comes from the top left
   vec3 k = mix(lijf, kern, 1.0 - smoothstep(0.17, 0.17 + max(aa, 0.03), glans));
   if (touw > 0.5) {
-    float streng = fract(3.0 * (vH - vS / ${SLAG.toFixed(1)}));
-    float w = fwidth(3.0 * (vH - vS / ${SLAG.toFixed(1)}) );
+    float streng = fract(3.0 * (vH - vL / draai));
+    float w = fwidth(3.0 * (vH - vL / draai) );
     float naad = 1.0 - smoothstep(0.045, 0.045 + min(w, 0.2), min(streng, 1.0 - streng));
     k = mix(k, rand, 0.34 * naad * (1.0 - smoothstep(0.1, 0.5, w)));
     float t = min(vS - van, tot - vS);
@@ -46,7 +46,7 @@ const COS = Array.from({ length: ZIJ }, (_, j) => Math.cos((j / (ZIJ - 1)) * 2 *
  *  rounded off; an end that is no tip lies out of view. */
 function buis(r, materiaal, van, tot, tip) {
   const ringen = Math.ceil((tot - van) / RING) + 5; const n = ringen * ZIJ;
-  const pos = new Float32Array(n * 3); const nor = new Float32Array(n * 3); const langs = new Float32Array(n); const hoek = new Float32Array(n);
+  const pos = new Float32Array(n * 3); const nor = new Float32Array(n * 3); const langs = new Float32Array(n); const hoek = new Float32Array(n); const slag = new Float32Array(n);
   // per ring: its place, how wide it is, and how far it sticks out past the end
   const ring = Array.from({ length: ringen }, (_, i) => {
     const e = Math.min(i, ringen - 1 - i); const s = Math.min(tot, Math.max(van, van + ((i - 2) * (tot - van)) / (ringen - 5)));
@@ -59,8 +59,13 @@ function buis(r, materiaal, van, tot, tip) {
   }
   for (let i = 0; i < ringen; i++) for (let j = 0; j < ZIJ; j++) { langs[i * ZIJ + j] = ring[i].s; hoek[i * ZIJ + j] = j / (ZIJ - 1); }
   const g = new BufferGeometry(); g.setIndex(index);
-  for (const [naam, a, m] of [['position', pos, 3], ['normal', nor, 3], ['langs', langs, 1], ['hoek', hoek, 1]]) g.setAttribute(naam, new BufferAttribute(a, m).setUsage(DynamicDrawUsage));
+  for (const [naam, a, m] of [['position', pos, 3], ['normal', nor, 3], ['langs', langs, 1], ['hoek', hoek, 1], ['slag', slag, 1]]) g.setAttribute(naam, new BufferAttribute(a, m).setUsage(DynamicDrawUsage));
   const mesh = new Mesh(g, materiaal); mesh.frustumCulled = false;
+  /** Put the lines of the strands back by `terug(place)`. */
+  function draaiTerug(terug) {
+    for (let i = 0; i < ringen; i++) slag.fill(terug(ring[i].s), i * ZIJ, (i + 1) * ZIJ);
+    g.attributes.slag.needsUpdate = true;
+  }
   function zet(p) {
     const q = ring.map((x) => p(x.s));
     let u = null;                       // a direction across the rope, carried along it so the strands do not jump
@@ -82,16 +87,32 @@ function buis(r, materiaal, van, tot, tip) {
     }
     g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true;
   }
-  return { mesh, zet };
+  return { mesh, zet, draaiTerug };
+}
+
+/** How far the lines of the strands are put back at each place of a rope (groeier() in ./knooplegger.js), between two shapes.
+ *  Where the rope grows the lines on both sides are joined over a short bit; one strand further looks the same. */
+const NAAD = SLAG / 3;
+function terugVan(A = [], B = [], f = 0) {
+  const stappen = B.map((b, i) => { const a = A[i]; const m = (x, y) => x + f * (y - x); return { naden: b.naden.map((c, k) => m(a?.naden[k] ?? c, c)), terug: b.terug.map((v, k) => m(a?.terug[k] ?? 0, v)) }; });
+  return (c) => {
+    let som = 0;
+    for (const { naden, terug } of stappen) {
+      som += terug[0];
+      naden.forEach((n, k) => { const d = terug[k + 1] - terug[k]; som += (d - NAAD * Math.round(d / NAAD)) * Math.min(1, Math.max(0, (c - n) / 3 + 0.5)); });
+    }
+    return som;
+  };
 }
 
 /**
  * @param knoop from ./knoopvormen.js
  * @param gelegd what ./knooplegger.js made of it
- * @param kleuren per rope 'a', 'b' or 'c'
+ * @param kleuren per rope 'a', 'b' or 'c' (or 'garen', 'ring'); `knoop.tip`: per rope which ends are tips, `knoop.kaal`: a tip
+ *   without a whipping, `knoop.strengen`: the ropes are strands of a rope (./splitsvormen.js)
  * @returns {{ el, teken(b: number), draai(x, y), start(), weg() }} `teken(b)`: the shape at b, also between two shapes
  */
-export function knoopBeeld({ knoop, gelegd, kleuren = ['a', 'b'] }) {
+export function knoopBeeld({ knoop, gelegd, kleuren = knoop.kleuren ?? ['a', 'b'] }) {
   const { beelden, grens, nul } = gelegd; const verhouding = knoop.kader[2] / knoop.kader[3];
   const renderer = new WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(3, Math.max(2, window.devicePixelRatio || 1)));
@@ -104,17 +125,19 @@ export function knoopBeeld({ knoop, gelegd, kleuren = ['a', 'b'] }) {
   const stijl = getComputedStyle(document.documentElement);
   const mat = (naam, { touw = 1, lijn = 0.19, kernNaam = `${naam}-kern` } = {}) => new ShaderMaterial({
     vertexShader: VERTEX, fragmentShader: FRAGMENT,
-    uniforms: { lijf: { value: new Color() }, rand: { value: new Color() }, kern: { value: new Color() }, touw: { value: touw }, lijn: { value: lijn }, straal: { value: 8 }, van: { value: -1e4 }, tot: { value: 1e4 } },
+    uniforms: { lijf: { value: new Color() }, rand: { value: new Color() }, kern: { value: new Color() }, touw: { value: touw }, lijn: { value: lijn }, straal: { value: 8 }, draai: { value: SLAG }, van: { value: -1e4 }, tot: { value: 1e4 } },
     userData: { naam, kernNaam },
   });
   const materialen = [];
   const verf = () => { for (const m of materialen) if (m.userData.vlak) m.color.set(stijl.getPropertyValue(`--tw-${m.userData.vlak}`).trim() || '#888'); else for (const [u, n] of [['lijf', m.userData.naam], ['rand', `${m.userData.naam}-rand`], ['kern', m.userData.kernNaam]]) m.uniforms[u].value.set(stijl.getPropertyValue(`--tw-${n}`).trim() || '#888'); };
 
   const buizen = nul.map((v, t) => {
-    const n = beelden[0].x[t].length / 3; const h = beelden[0].h[t]; const tip = [false, knoop.eind?.[t] === 'eind']; const dicht = knoop.eind?.[t] === 'dicht';
+    const n = beelden[0].x[t].length / 3; const h = beelden[0].h[t]; const tip = knoop.tip?.[t] ?? [knoop.eind?.[t] === 'beide', ['eind', 'beide'].includes(knoop.eind?.[t])]; const dicht = knoop.eind?.[t] === 'dicht';
     // an end that is no tip goes on far enough to stay out of view when the knot takes rope in
-    const [van, tot] = [-v * h - (tip[0] ? 0 : dicht ? 0.5 : 30), (n - 1 - v) * h + (tip[1] ? 0 : dicht ? 0.5 : 30)];
-    const m = mat(kleuren[t]); m.userData.straal = (knoop.r ?? [0.5])[t]; materialen.push(m); if (tip[0]) m.uniforms.van.value = van; if (tip[1]) m.uniforms.tot.value = tot;
+    const [van, tot] = [-v * h - (tip[0] || knoop.tip ? 0 : dicht ? 0.5 : 30), (n - 1 - v) * h + (tip[1] || knoop.tip ? 0 : dicht ? 0.5 : 30)];
+    // twine and a needle have no strands to see; the strands of a rope are twisted the other way than the rope itself
+    const glad = knoop.strengen && ['garen', 'ring'].includes(kleuren[t]); const m = mat(kleuren[t], glad ? { touw: 0, lijn: 0.24, kernNaam: kleuren[t] === 'garen' ? 'garen' : 'ring-kern' } : {});
+    if (knoop.strengen) m.uniforms.draai.value = -3.2; m.userData.straal = (knoop.r ?? [0.5])[t]; materialen.push(m); if (tip[0] && !knoop.kaal?.[t]) m.uniforms.van.value = van; if (tip[1] && !knoop.kaal?.[t]) m.uniforms.tot.value = tot;
     const b = buis((knoop.r ?? [0.5])[t], m, van, tot, tip); wereld.add(b.mesh);
     return { ...b, van, tot, n, vastTip: tip[1] ? 1 : 0 };
   });
@@ -128,6 +151,48 @@ export function knoopBeeld({ knoop, gelegd, kleuren = ['a', 'b'] }) {
     const leeg = new Float32Array(g.attributes.position.count); g.setAttribute('langs', new BufferAttribute(leeg, 1)); g.setAttribute('hoek', new BufferAttribute(leeg, 1));
     const m = mat('paal', { touw: 0, lijn: 0.07, kernNaam: 'paal' }); m.userData.straal = knoop.paal.r; materialen.push(m);
     const p = new Mesh(g, m); p.rotation.z = Math.PI / 2; p.position.set(knoop.paal.top === undefined ? 0 : knoop.paal.top - 60, knoop.paal.y, knoop.paal.z); wereld.add(p); if (knoop.paal.top !== undefined) kop.push([p, -60]);
+  }
+
+  // a cleat seen from above: the two horns along x, and its foot below them
+  if (knoop.kikker) {
+    const leeg = (g) => { for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1)); return g; };
+    const m = mat('ring', { touw: 0, lijn: 0.12 }); m.userData.straal = 1; materialen.push(m);
+    const voet = new Mesh(leeg(new SphereGeometry(1, 40, 24)), m); voet.scale.set(3.6, 1.35, 1.2); voet.position.z = -1.5;
+    const hoorn = new Mesh(leeg(new CylinderGeometry(1, 1, 16.4, 40, 1, true)), m); hoorn.rotation.z = Math.PI / 2; wereld.add(voet, hoorn);
+    for (const x of [-8.2, 8.2]) { const b = new Mesh(leeg(new SphereGeometry(1, 32, 16)), m); b.position.x = x; wereld.add(b); }
+  }
+  const leegte = (g) => { for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1)); return g; };
+  const lichaam = (g, naam) => { const m = new MeshBasicMaterial(); m.userData.vlak = naam; materialen.push(m); const v = new Mesh(g, m); wereld.add(v); return v; };
+  const ribben = (punten, r = 0.09) => { for (const [a, b] of punten) { const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const v = lichaam(new CylinderGeometry(r, r, l + r, 8), 'paal-rand'); v.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); v.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).divideScalar(l)); } };
+  // a barrel that stands up: its side, two hoops and the lid
+  if (knoop.ton) {
+    const { r, y0, y1 } = knoop.ton; const m = mat('paal', { touw: 0, lijn: 0.03, kernNaam: 'paal' }); m.userData.straal = r; materialen.push(m);
+    const w = new Mesh(leegte(new CylinderGeometry(r, r, y1 - y0, 64, 1, true)), m); w.position.y = (y0 + y1) / 2; wereld.add(w);
+    const rond = (naam, r0, y) => { const v = lichaam(new CircleGeometry(r0, 64), naam); v.rotation.x = -Math.PI / 2; v.position.y = y; };
+    rond('paal-rand', r, y1); rond('paal-kop', r - 0.13, y1 + 0.03); rond('paal-rand', r - 0.45, y1 + 0.05); rond('paal-kop', r - 0.54, y1 + 0.07);
+    for (const y of [y0 + 0.02, y0 + (y1 - y0) * 0.2]) { const v = lichaam(new CylinderGeometry(r + 0.03, r + 0.03, 0.13, 64, 1, true), 'paal-rand'); v.position.y = y; }
+  }
+  // a plank along x
+  if (knoop.plank) {
+    const { x0, x1, y, z } = knoop.plank;
+    const b = lichaam(new BoxGeometry(x1 - x0, 2 * y, 2 * z), 'paal'); b.position.x = (x0 + x1) / 2;
+    const v = lichaam(new BoxGeometry(x1 - x0 - 0.02, 0.02, 2 * z - 0.02), 'paal-kop'); v.position.set((x0 + x1) / 2, y + 0.01, 0);
+    ribben([1, -1].flatMap((s) => [1, -1].map((q) => [[x0, s * y, q * z], [x1, s * y, q * z]])).concat([1, -1].flatMap((s) => [[[x1, s * y, -z], [x1, s * y, z]], [[x1, -y, s * z], [x1, y, s * z]]])));
+  }
+  // two fingers the rope goes round, that turn over with the hand: next to each other, the tips to the right
+  const vingers = new Group();
+  if (knoop.vingers) {
+    const { r, tip } = knoop.vingers; const leeg = (g) => { for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1)); return g; };
+    const huid = mat('hand', { touw: 0, lijn: 0.05, kernNaam: 'hand' }); huid.userData.straal = r; materialen.push(huid);
+    const nagel = mat('nagel', { touw: 0, lijn: 0.09, kernNaam: 'nagel' }); nagel.userData.straal = r * 0.6; materialen.push(nagel);
+    for (const [k, x] of tip.entries()) {
+      const y = k ? -r : r; const L = 60;
+      const v = new Mesh(leeg(new CylinderGeometry(r, r, L, 40, 1, true)), huid); v.rotation.z = Math.PI / 2; v.position.set(x - L / 2, y, 0);
+      const t = new Mesh(leeg(new SphereGeometry(r, 40, 24)), huid); t.position.set(x, y, 0);
+      const n = new Mesh(leeg(new SphereGeometry(1, 32, 16)), nagel); n.scale.set(r * 0.62, r * 0.5, 0.35); n.position.set(x + r * 0.05, y, -r * 0.98);
+      vingers.add(v, t, n);
+    }
+    vingers.traverse((o) => { o.frustumCulled = false; }); wereld.add(vingers);
   }
 
   // the hand the rope goes round, flat, between the turns in front of it and behind it: an edge with the skin on top
@@ -152,7 +217,7 @@ export function knoopBeeld({ knoop, gelegd, kleuren = ['a', 'b'] }) {
   const grepen = [0, 1].map(() => {
     const kring = (r, gat) => { const v = new Shape(); v.absarc(0, 0, r, 0, 2 * Math.PI); if (gat) { const g = new Path(); g.absarc(0, 0, gat, 0, 2 * Math.PI, true); v.holes.push(g); } return v; };
     const g = new Group(); g.add(vlak('greep', kring(1.5), 60), vlak('greep', kring(1.62, 1.36), 61));
-    g.children.forEach((c, i) => { c.material.userData.dekking = i ? 1 : 0.28; c.material.depthTest = false; c.renderOrder = 5 + i; }); scene.add(g); return g;
+    g.children.forEach((c, i) => { c.material.userData.dekking = i ? 1 : 0.28; c.material.depthTest = false; c.renderOrder = 5 + i; }); g.scale.setScalar(knoop.greepMaat ?? 1); scene.add(g); return g;
   });
   verf();
 
@@ -176,9 +241,20 @@ export function knoopBeeld({ knoop, gelegd, kleuren = ['a', 'b'] }) {
   function teken(w) {
     w = Math.min(w, beelden.length - 1); laatste = w; const i = Math.min(beelden.length - 2, Math.max(0, Math.floor(w))); const f = w - i; if (beelden.length < 2) return;
     if (kop.length) for (const [v, bij] of kop) v.position.x = beelden[i].top + f * (beelden[i + 1].top - beelden[i].top) + bij;
-    buizen.forEach((b, t) => b.zet((c) => op(beelden[i], beelden[i + 1], f, t, c)));
+    const [gA, gB] = [i, i + 1].map((j) => gelegd.groei?.[Math.min(j, gelegd.groei.length - 1)]);
+    buizen.forEach((b, t) => {
+      b.mesh.visible = !beelden[i].weg?.[t]; if (!b.mesh.visible) return;
+      b.zet((c) => op(beelden[i], beelden[i + 1], f, t, c)); if (gB) b.draaiTerug(terugVan(gA[t], gB[t], f));
+    });
+    if (knoop.vingers) {
+      const [a, b] = [beelden[i].vingers, beelden[i + 1].vingers]; const m = (k) => a[k] + f * (b[k] - a[k]); const uit = m('uit');
+      vingers.rotation.set(m('draai'), m('kantel'), 0, 'YXZ'); vingers.position.set(-uit * Math.cos(m('kantel')), 0, uit * Math.sin(m('kantel'))); vingers.visible = uit < 39;
+    }
     const z = Math.min(1, Math.max(0, (w - strakVan) / (eind - strakVan))); const g = z * z * (3 - 2 * z);
-    const [x, y, , hoog] = knoop.kader.map((v, k) => v + g * (knoop.strak[k] - v)); const h = hoog / 2;
+    // `kaders`: what is in view at the start and after every step; without it only the last step comes closer
+    const nr = Math.min(grens.length - 1, grens.findIndex((v) => w <= v)); const bij = Math.max(0, nr); const deel = bij ? (w - grens[bij - 1]) / (grens[bij] - grens[bij - 1]) : w / grens[0];
+    const [k0, k1, m] = knoop.kaders ? [knoop.kaders[bij], knoop.kaders[bij + 1], deel * deel * (3 - 2 * deel)] : [knoop.kader, knoop.strak, g];
+    const [x, y, , hoog] = k0.map((v, k) => v + m * (k1[k] - v)); const h = hoog / 2;
     // the knot is taken off the hand before it is pulled tight
     const weg = Math.min(1, z * 2.2); hand.visible = weg < 1; hand.position.y = -14 * weg * weg;
     for (const c of hand.children) c.material.opacity = 1 - weg;
@@ -187,12 +263,12 @@ export function knoopBeeld({ knoop, gelegd, kleuren = ['a', 'b'] }) {
     const st = grens.findIndex((g) => w < g); const [v0, v1] = [st > 0 ? grens[st - 1] : 0, grens[st] ?? eind]; const zicht = st < 0 ? 0 : Math.min(1, (w - v0) / 4, (v1 - w) / 4);
     grepen.forEach((g, k) => {
       g.visible = Boolean(B[k]) && zicht > 0; if (!g.visible) return;
-      const a = A[k] ?? B[k]; const [px, py, pz] = a.map((v, c) => v + f * (B[k][c] - v)); g.position.set(knoop.staand ? -py : px, knoop.staand ? px : py, knoop.staand ? pz : 0); g.quaternion.copy(camera.quaternion);
+      const a = A[k] ?? B[k]; const [px, py, pz] = a.map((v, c) => v + f * (B[k][c] - v)); g.position.set(knoop.staand ? -py : px, knoop.staand ? px : py, knoop.staand || knoop.strengen ? pz : 0); g.quaternion.copy(camera.quaternion);
       for (const c of g.children) c.material.opacity = zicht * c.material.userData.dekking;
     });
     const px = el.height / hoog; for (const m of materialen) if (m.uniforms) m.uniforms.straal.value = px * m.userData.straal;
     camera.top = h; camera.bottom = -h; camera.right = h * verhouding; camera.left = -h * verhouding;
-    const [a, b] = [kijk[0], kijk[1] + (knoop.boven ?? 0)]; 
+    const [a, b] = [kijk[0] + (knoop.opzij ?? 0), kijk[1] + (knoop.boven ?? 0)];
     camera.position.set(x + Math.sin(a) * Math.cos(b), y + Math.sin(b), Math.cos(a) * Math.cos(b)); camera.lookAt(x, y, 0);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);

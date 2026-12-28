@@ -31,7 +31,7 @@ export default [
     letOp: 'Bij klimmen bind je je met deze knoop aan het touw. Doe dat alleen onder begeleiding, met materiaal dat ervoor bedoeld is.',
     naar: [{ blad: 'achtknoop' }, { blad: 'bunny-ears' }, { blad: 'paalsteek' }] },
   { id: 'apenvuist', naam: 'Apenvuist', ook: ['apenvuistje'], en: "monkey's fist", abok: '2202', groep: 'eindknopen', bron: 'TKN §1.1',
-    plaatje: 'touw-apenvuist',
+    plaatje: 'touw-apenvuist', doe: 'leg-apenvuist',
     waarvoor: 'Een zware bol aan het eind van een werplijn, zodat je de lijn ver kunt gooien.',
     uitleg: [
       'Zo maak je hem:',
@@ -44,7 +44,7 @@ export default [
     letOp: 'Gooi een werplijn nooit naar iemand toe, maar er net naast of overheen. Zeker met iets zwaars in de bol kan hij flink pijn doen.',
     naar: [{ blad: 'werplijnknoop' }] },
   { id: 'werplijnknoop', naam: 'Werplijnknoop', en: 'heaving line knot', groep: 'eindknopen', bron: 'TU',
-    plaatje: 'touw-werplijnknoop',
+    plaatje: 'touw-werplijnknoop', doe: 'leg-werplijnknoop',
     waarvoor: 'Een snelle verdikking aan het eind van een werplijn, zodat de lijn gewicht heeft om te gooien.',
     uitleg: [
       'Maak aan het eind een lange bocht. Wikkel het eind een stuk of tien keer strak en netjes naast elkaar om beide delen van de bocht, naar de punt van de bocht toe. Steek het eind door het oog dat overblijft en trek aan het lange part: de wikkelingen schuiven tegen het oog.',
@@ -87,6 +87,7 @@ export default [
     naar: [{ blad: 'paalsteek' }, { blad: 'vrachtrijdersteek' }, { blad: 'gareelsteek' }] },
   { id: 'bunny-ears', naam: 'Bunny-ears', en: 'double figure-eight loop, bunny ears', groep: 'lussen', bron: 'TU',
     plaatje: 'touw-bunny-ears',
+    doe: 'leg-bunny-ears',
     waarvoor: 'Twee vaste lussen in één knoop, om een last over twee ankerpunten te verdelen.',
     uitleg: [
       'Hij begint als een achtknoop op de bocht. Trek de bocht aan het eind niet helemaal door: vouw hem dubbel, trek die nieuwe bocht half door de knoop, zodat er twee lussen (de oren) ontstaan, en sla het stukje bocht dat overblijft over de hele knoop heen.',
@@ -105,7 +106,7 @@ export default [
     letOp: 'Belast hem altijd via de lus. Moet de knoop ook houden als je alleen aan de einden trekt, neem dan een vlinderknoop.',
     naar: [{ blad: 'vlinderknoop' }, { blad: 'paalsteek' }] },
   { id: 'zitsteek', naam: 'Zitsteek', ook: ['stoelsteek', 'dubbele brandweerlus'], en: "fireman's chair knot", groep: 'lussen', bron: 'VIA08 §2.3.14',
-    plaatje: 'touw-zitsteek',
+    plaatje: 'touw-zitsteek', doe: 'leg-zitsteek',
     waarvoor: 'Twee lussen naast elkaar midden in een touw, die je eerst op maat schuift en dan vastzet.',
     uitleg: [
       'Leg twee lussen in het touw naast elkaar, half over elkaar heen. Haal het linkerdeel van de rechterlus van voren naar achteren door de linkerlus. Haal tegelijk het rechterdeel van de linkerlus van achteren naar voren door de rechterlus. Trek die twee delen uit elkaar: in het midden zit nu een knoop, met links en rechts een lus.',
@@ -178,6 +179,7 @@ export default [
     naar: [{ blad: 'rondtorn' }, { blad: 'vissersknoop' }, { blad: 'haaksteek' }] },
   { id: 'tonsteek', naam: 'Tonsteek', en: 'barrel hitch', groep: 'steken', bron: 'TU; AK-BH',
     plaatje: 'touw-tonsteek',
+    doe: 'leg-tonsteek',
     waarvoor: 'Een ton, vat of emmer rechtop ophijsen.',
     uitleg: [
       'Leg het touw op de grond en zet de ton er rechtop op. Het korte eind steekt aan één kant uit, zo’n twee en een half keer zo lang als de ton hoog is.',
@@ -230,6 +232,7 @@ export default [
     naar: [{ blad: 'fluitkoord' }, { blad: 'rondtorn' }] },
   { id: 'bootsmanstoeltje', naam: 'Bootsmanstoeltje', ook: ['bootsmansstoeltje', 'bootsmansstoel', 'steigersteek'], en: 'scaffold hitch', groep: 'steken', bron: 'VIA08 §2.3.18',
     plaatje: 'touw-bootsmanstoeltje',
+    doe: 'leg-bootsmanstoeltje',
     waarvoor: 'Een plank aan touwen hangen, zodat hij vlak hangt: als zitje, schommel of kleine steiger.',
     uitleg: [
       'Zo leg je hem:',
@@ -395,7 +398,7 @@ export default [
 
   // Beleggen
   { id: 'kikker-beleggen', naam: 'Kikker beleggen', ook: ['kikkersteek', 'klampsteek'], en: 'cleat hitch', abok: '1615', groep: 'beleggen', bron: 'TKN §1.1',
-    plaatje: 'touw-kikker-beleggen',
+    plaatje: 'touw-kikker-beleggen', doe: 'leg-kikker-beleggen',
     waarvoor: 'Een lijn vastzetten op een kikker, aan boord of op de steiger.',
     uitleg: [
       'Een kikker is het klampje met twee hoorns waar je een lijn op vastzet.',
@@ -406,7 +409,7 @@ export default [
     letOpPlaatje: 'touw-kikker-fout',
     naar: [{ blad: 'opschieten' }] },
   { id: 'opschieten', naam: 'Touw opschieten', ook: ['opschieten', 'oprollen', 'opbossen'], en: 'coiling', groep: 'beleggen', bron: 'TKN §1.2',
-    plaatje: 'touw-opschieten',
+    plaatje: 'touw-opschieten', doe: 'leg-opschieten',
     uitleg: [
       'Een touw netjes oprollen of in een bundel leggen. Zo raakt het niet in de war, en kun je het zo weer gebruiken.',
       '- Houd het begin in één hand. Leg met de andere hand steeds een lus erbij, allemaal even groot. Draai het touw een beetje mee, zodat er geen kinken in komen.',
@@ -429,9 +432,13 @@ export default [
     plaatje: 'touw-turkse-knoop', doe: 'leg-turkse-knoop',
     waarvoor: 'Een gevlochten ring om een stok, een paal of een das.',
     uitleg: [
-      'Een ring van een touw dat om en om over en onder zichzelf gaat, als een vlecht die rond loopt. Je legt eerst het basispatroon om een paar vingers of een buisje. Daarna volg je het patroon met het eind nog een of twee keer, zodat de ring dikker en steviger wordt.',
+      'Een ring van een touw dat om en om over en onder zichzelf gaat, als een vlecht die rond loopt. Je legt eerst het basispatroon om twee of drie vingers:',
+      '- Begin in het midden van het touw. Sla het schuin om je vingers, kruis over de eerste slag en ga daarna over de tweede slag en onder de eerste door.',
+      '- Draai je hand om. Schuif de linkerslag over de rechterslag en vlecht het eind er om en om doorheen.',
+      '- Draai je hand terug. Het eind komt nu uit naast het begin.',
+      'Volg daarna met het ene eind de weg van het andere eind, overal ernaast. Is dat eind op, ga dan met het andere eind verder, de andere kant op. Ga door tot er overal minstens twee touwen naast elkaar liggen.',
       'Trek daarna de slagen een voor een aan, tot de ring gelijkmatig is en zo groot als je wilt. Zorg dat beide einden aan de binnenkant uitkomen, en naai ze daar aan elkaar vast.',
-      'Als dasring heb je ongeveer een meter dun touw nodig. Gebruik je de ring om een stok, dan schuif je hem er pas af als hij helemaal strak zit. Je kunt er ook het eind van een stok of een dik touw mee afwerken. Moet hij om iets dikkers, herhaal dan het overleggen van de slagen tot hij groot genoeg is.',
+      'Als dasring heb je iets meer dan een meter dun touw nodig. De ring is goed als hij van binnen ongeveer 4,5 centimeter wijd is. Gebruik je de ring om een stok, dan schuif je hem er pas af als hij helemaal strak zit. Je kunt er ook het eind van een stok of een dik touw mee afwerken. Moet hij om iets dikkers, herhaal dan het overleggen van de slagen tot hij groot genoeg is.',
     ],
     naar: [{ blad: 'vriendschapsknoop' }, { blad: 'knopenbord' }, { blad: 'plattingen' }] },
   { id: 'fluitkoord', naam: 'Fluitkoord', groep: 'sier', bron: 'SN Knopen', ken: true,
@@ -463,18 +470,20 @@ export default [
     waarvoor: 'Van losse strengen, of van koord om een kern, een mooi en stevig koord vlechten. Voor een draaghand op je stok of een fluitkoord.',
     uitleg: [
       'Een platting is een vlecht. Op het traditionele fluitkoord zie je er een paar achter elkaar.',
-      'Dit zijn de drie families:',
+      'Dit zijn de vier soorten:',
     ],
-    plaatje: ['touw-stappen-boerenplatting', 'touw-stappen-bootsmansplatting', 'touw-stappen-spiraalplatting', 'touw-stappen-kroonplatting'],
+    doe: 'leg-platting',
     soorten: [
       { naam: 'Boerenplatting', plaatje: 'touw-boerenplatting', bij: 'Ook Franse platting: de gewone vlecht van drie strengen, zoals een vlecht in je haar. Leg om en om de rechter en de linker over de middelste. Het kan ook met meer strengen.' },
-      { naam: 'Bootsmansplatting', plaatje: 'touw-bootsmansplatting', bij: 'Platte knopen achter elkaar om een stok of touw. Het ene koord blijft steeds voor, het andere gaat steeds achterlangs. Met gekleurd koord om je stok heb je een mooie draaghand. Leg je steeds dezelfde helft van de knoop, zoals bij een oudewijvenknoop, dan draait hij als een spiraal om de kern: een spiraalplatting.' },
+      { naam: 'Bootsmansplatting', plaatje: 'touw-bootsmansplatting', bij: 'Platte knopen achter elkaar om een stok of touw. Het ene koord blijft steeds voor, het andere gaat steeds achterlangs. Met gekleurd koord om je stok heb je een mooie draaghand.' },
+      { naam: 'Spiraalplatting', plaatje: 'touw-spiraalplatting', bij: 'Net als de bootsmansplatting, maar je begint elke keer aan dezelfde kant, zoals bij een oudewijvenknoop. De platting draait dan vanzelf als een spiraal om de kern.' },
       { naam: 'Kroonplatting', plaatje: 'touw-kroonplatting', bij: 'Ook kruisplatting: kroonknopen op elkaar, zoals de kruisknoop aan het begin van een eindsplits, met drie of meer strengen. Leg je ze steeds dezelfde kant op, dan wordt hij rond. Leg je ze om en om de ene en de andere kant op, dan wordt hij vierkant.' },
     ],
     naar: [{ blad: 'fluitkoord' }, { blad: 'turkse-knoop' }, { blad: 'eindsplits' }, { blad: 'platte-knoop' }] },
 
   // Afwerken en splitsen
   { id: 'takeling', naam: 'Takeling', ook: ['gewone takeling', 'betakeling', 'bezetting met takelgaren', 'bezetting'], en: 'common whipping', groep: 'afwerken', bron: 'TKN §1.2, VIA08 §2.2',
+    plaatje: 'touw-takeling',
     doe: 'takeling-leggen',
     waarvoor: 'Een touweind strak omwikkelen met dun garen, zodat het niet uitrafelt.',
     uitleg: [
@@ -493,6 +502,7 @@ export default [
     naar: [{ blad: 'zeilmakerstakeling' }, { blad: 'afbranden' }, { blad: 'eindsplits' }] },
   { id: 'zeilmakerstakeling', naam: 'Zeilmakerstakeling', ook: ['genaaide takeling', 'benaaide takeling'], en: "sailmaker's whipping", groep: 'afwerken', bron: 'TKN §1.2',
     plaatje: 'touw-zeilmakerstakeling',
+    doe: 'zeilmakerstakeling-leggen',
     waarvoor: 'Een stevigere takeling, met het garen ook in de groeven tussen de strengen.',
     uitleg: [
       'Eerst wikkel je het garen strak om het touw, zoals bij een gewone takeling. Daarna leg je het garen over de wikkeling heen in de lengte, in de groeven tussen de strengen, en zet je het telkens vast door een streng. Zo zit de wikkeling klem en schuift hij niet van het touw af.',
@@ -513,7 +523,7 @@ export default [
     waarvoor: 'Een touweind afwerken door de strengen terug in het touw te vlechten. Het eind wordt iets dikker.',
     uitleg: [
       '- Draai aan het eind de strengen een stukje uit elkaar.',
-      '- Leg ze in een kruisknoop: elke streng onder de volgende door. Trek die strak.',
+      '- Leg ze in een kruisknoop: elke streng over de volgende heen, en de laatste door de bocht van de eerste. Trek die strak.',
       '- Vlecht dan elke streng terug in het touw, tegen de slag (de draai van de strengen) in: over een streng, onder de volgende door.',
       '- Doe dat drie keer of meer. Knip de eindjes af en rol de splits tussen je handen.',
       'Wil je dat hij geleidelijk dunner wordt? Snijd na twee of drie keer van elke streng de helft van de garens weg, en steek wat over is nog één keer. Over de plek waar de eindjes in het touw verdwijnen, kun je nog een takeling leggen.',
@@ -522,6 +532,7 @@ export default [
     naar: [{ blad: 'oogsplits' }, { blad: 'takeling' }, { blad: 'marlpriem' }, { blad: 'korte-splits' }] },
   { id: 'oogsplits', naam: 'Oogsplits', en: 'eye splice', groep: 'afwerken', bron: 'TKN §1.2',
     plaatje: 'touw-oogsplits',
+    doe: 'oogsplits-maken',
     waarvoor: 'Een vaste lus (een oog) in geslagen touw, zoals in een lijn of een meertros, door de strengen terug te vlechten. Sterker dan een knoop.',
     uitleg: [
       '- Draai aan het eind de strengen een stukje uit elkaar. Zet ze vast met een takeling of tape.',
@@ -533,19 +544,20 @@ export default [
     naar: [{ blad: 'eindsplits' }, { blad: 'takeling' }, { blad: 'marlpriem' }, { blad: 'korte-splits' }] },
   { id: 'korte-splits', naam: 'Korte splits', en: 'short splice', groep: 'afwerken', bron: 'VIA08 §2.7.3',
     plaatje: 'touw-korte-splits',
+    doe: 'korte-splits-maken',
     waarvoor: 'Twee even dikke geslagen touwen blijvend aan elkaar zetten, bijvoorbeeld een touw dat gebroken is.',
     uitleg: [
       '- Draai aan beide einden de strengen uit elkaar, over minstens twee keer de omtrek van het touw.',
       '- Schuif de twee einden in elkaar, zo dat de strengen om en om liggen: elke streng tussen twee strengen van het andere touw. Druk ze stevig tegen elkaar.',
       '- Bind een stukje vliegertouw om het ene touw, over de strengen van het andere die daar liggen. Dan kan er niets verschuiven.',
       '- Vlecht de strengen aan de andere kant in het touw, zoals bij de eindsplits: tegen de slag in, over een streng en onder de volgende door. Doe dat minstens drie keer.',
-      '- Haal het vliegertouw weg en vlecht ook de strengen aan die kant minstens drie keer in. Trek het geheel stevig in elkaar.',
+      '- Haal het vliegertouw weg en vlecht ook de strengen aan die kant minstens drie keer in. Trek het geheel stevig in elkaar en knip de eindjes af.',
       'Wil je dat de splits geleidelijk overgaat in het touw, dun de strengen dan uit voor je ze de laatste keer insteekt, net als bij de eindsplits.',
       'De splits wordt dikker dan het touw. Hij past dan misschien niet meer door een blok (een katrol).',
     ],
     naar: [{ blad: 'eindsplits' }, { blad: 'oogsplits' }, { blad: 'marlpriem' }] },
   { id: 'touwslaan', naam: 'Touwslaan', ook: ['touw draaien'], en: 'rope making', groep: 'afwerken', bron: 'TKN §1.2',
-    plaatje: 'touw-touwslaan',
+    plaatje: 'touw-touwslaan', doe: 'touwslaan',
     uitleg: [
       'Zelf touw maken door garens in elkaar te draaien tot strengen, en de strengen weer om elkaar heen.',
       '- Zet aan het ene eind een draaier met drie haken, aan het andere eind één haak. Span tussen elke haak van de draaier en de enkele haak een bundel garen.',

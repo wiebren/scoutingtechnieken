@@ -7,18 +7,18 @@
   --tw-c: #e4846b; --tw-c-rand: #742a17; --tw-c-kern: #f8c9bb;
   --tw-paal: #a2723f; --tw-paal-rand: #4a2f14;
   --tw-ring: #b3bdc4; --tw-ring-rand: #434f57; --tw-ring-kern: #eef2f4;
-  --tw-garen: #f3efe4; --tw-garen-rand: #5d5546;
-  --tw-hand: #f2d3b3; --tw-hand-rand: #8a5a3a; --tw-greep: #d2452d; --tw-paal-kop: #d3a874;
+  --tw-garen: #f3efe4; --tw-garen-rand: #5d5546; --tw-garen-kern: #ffffff;
+  --tw-hand: #f2d3b3; --tw-hand-rand: #8a5a3a; --tw-nagel: #fbe6da; --tw-nagel-rand: #a8694c; --tw-greep: #d2452d; --tw-paal-kop: #d3a874;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --tw-a: #cf9f55; --tw-a-kern: #e9c98b; --tw-b: #569fc6; --tw-b-kern: #a9d4e8; --tw-c: #d5735a; --tw-c-kern: #eeb2a2;
-    --tw-paal: #946638; --tw-ring: #9eaab2; --tw-ring-kern: #d9e1e5; --tw-garen: #e4dfd2; --tw-hand: #c79a77; --tw-hand-rand: #59371f; --tw-greep: #ff8a6b; --tw-paal-kop: #bd9160;
+    --tw-paal: #946638; --tw-ring: #9eaab2; --tw-ring-kern: #d9e1e5; --tw-garen: #e4dfd2; --tw-hand: #c79a77; --tw-hand-rand: #59371f; --tw-nagel: #fbe6da; --tw-nagel-rand: #a8694c; --tw-greep: #ff8a6b; --tw-paal-kop: #bd9160;
   }
 }
 :root[data-theme="dark"] {
   --tw-a: #cf9f55; --tw-a-kern: #e9c98b; --tw-b: #569fc6; --tw-b-kern: #a9d4e8; --tw-c: #d5735a; --tw-c-kern: #eeb2a2;
-  --tw-paal: #946638; --tw-ring: #9eaab2; --tw-ring-kern: #d9e1e5; --tw-garen: #e4dfd2; --tw-hand: #c79a77; --tw-hand-rand: #59371f; --tw-greep: #ff8a6b; --tw-paal-kop: #bd9160;
+  --tw-paal: #946638; --tw-ring: #9eaab2; --tw-ring-kern: #d9e1e5; --tw-garen: #e4dfd2; --tw-hand: #c79a77; --tw-hand-rand: #59371f; --tw-nagel: #fbe6da; --tw-nagel-rand: #a8694c; --tw-greep: #ff8a6b; --tw-paal-kop: #bd9160;
 }
 
 .plaatje .tw-rand, .plaatje .tw-lijf, .plaatje .tw-kern, .plaatje .tw-pijl, .plaatje .tw-wijs, .plaatje .tw-takel, .plaatje .tw-lijn { fill: none; stroke-linejoin: round; }
@@ -66,6 +66,8 @@
 .plaatje .tw-rand.garen { stroke: var(--tw-garen-rand); }
 .plaatje .tw-lijf.garen { stroke: var(--tw-garen); }
 .plaatje .tw-rand-vul.garen { fill: var(--tw-garen-rand); }
+.plaatje .tw-naad-lijn.garen { stroke: var(--tw-garen-rand); }
+.plaatje .tw-lichtvlek.garen { fill: var(--tw-garen-kern); }
 .plaatje .tw-lijf-vul.garen { fill: var(--tw-garen); }
 .plaatje .tw-takel { stroke-width: 1.3; }
 
@@ -80,6 +82,7 @@
 .plaatje .tw-metaal-licht-lijn { fill: none; stroke: var(--tw-ring-kern); stroke-width: 2.5; stroke-linecap: round; }
 .plaatje .tw-zand { fill: color-mix(in srgb, var(--bruin) 22%, var(--paneel)); }
 .plaatje .tw-kruis { fill: none; stroke: var(--rood); stroke-width: 4; stroke-linecap: round; }
+.plaatje .tw-vinger { fill: var(--tw-hand); stroke: var(--tw-hand-rand); stroke-width: 1.4; }
 .plaatje .tw-glans { fill: color-mix(in srgb, var(--tw-a-kern) 70%, #ffffff); stroke: var(--tw-a-rand); stroke-width: 1.2; }
 
 /* Pull arrows, pointers to a label, and the things around a knot (board, barrel, tools). */
@@ -105,3 +108,8 @@
 .plaatje .tw-kabel-touw { fill: var(--tw-a); }
 .plaatje .tw-kabel-rand { fill: none; stroke: var(--tw-a-rand); stroke-width: 1.6; }
 .plaatje .tw-kabel-streng { fill: url(#tw-kabel-lens); stroke: var(--tw-a-rand); stroke-width: 0.7; stroke-opacity: 0.6; }
+.plaatje .tw-vezel.b { stroke: var(--tw-b-rand); }
+.plaatje .tw-smelt.b { fill: color-mix(in srgb, var(--tw-b) 55%, var(--tw-b-rand)); stroke: var(--tw-b-rand); stroke-width: 1.2; }
+.plaatje .tw-smelt-glans { fill: none; stroke: var(--tw-b-kern); stroke-width: 2.2; stroke-linecap: round; }
+.plaatje .tw-binnenin { fill: color-mix(in srgb, var(--tw-a-rand) 78%, var(--tw-a)); }
+.plaatje .tw-metaal-draad { fill: none; stroke: var(--tw-ring-rand); stroke-width: 1.4; }

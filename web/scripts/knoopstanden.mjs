@@ -39,25 +39,53 @@ const STANDEN = {
   treksteek: { w: 300, h: 240, strak: 1, dik: 10, cx: 150, cy: 116, stap: 3 },
   gareelsteek: { w: 300, h: 250, strak: 0.4, dik: 11, cx: 140, cy: 122 },
   vriendschapsknoop: { w: 280, h: 220, strak: 0.45, dik: 12, cx: 130, cy: 112 },
+  'turkse-knoop': { w: 300, h: 190, strak: 1, dik: 10, cx: 145, cy: 95, stap: 6 },
+  zitsteek: { w: 360, h: 170, strak: 1, dik: 9.5, cx: 180, cy: 82 },
+  werplijnknoop: { w: 320, h: 160, strak: 1, dik: 11, cx: 156, cy: 84 },
+  apenvuist: { w: 300, h: 200, strak: 1, dik: 17, cx: 160, cy: 96 },
+  'bunny-ears': { w: 400, h: 190, strak: 0.78, dik: 12.5, cx: 190, cy: 92 },
+  bootsmanstoeltje: { w: 200, h: 200, strak: 1, dik: 7, cx: 112, cy: 128 },
+  tonsteek: { w: 320, h: 290, strak: 1, dik: 9, cx: 142, cy: 128 },
+  opschieten: { w: 320, h: 222, strak: 1, dik: 6, cx: 152, cy: 116, stap: 2 },
   vlinderknoop: { w: 316, h: 220, strak: 0.8, dik: 13, cx: 158, cy: 166 },
 };
 
-const uit = {};
+// names as arguments: only those, the rest stays as it is
+const alleen = process.argv.slice(2);
+const uit = alleen.length ? { ...(await import('../src/plaatjes/knoopstanden.js')).default } : {};
 const alles = (naam) => { const werk = leg(KNOPEN[naam]); for (let n = werk.next(); ; n = werk.next()) if (n.done) return n.value; };
 // the vlinderknoop pulled tight, in diameters: the ready loop of the vrachtrijdersteek (src/doe/touw/knoopvormen.js)
-{
+if (!alleen.length || alleen.includes('vlinderknoop')) {
   const x = alles('vlinderknoop').beelden.at(-1).x[0]; const p = [];
   for (let i = 0; i < x.length; i += 6) if (Math.abs(x[i]) < 5.5) p.push([x[i], x[i + 1], x[i + 2]].map((v) => Math.round(v * 100) / 100));
   uit.vlinderVast = p;
 }
 for (const [naam, { w, h, strak, dik, cx, cy, eind, stap }] of Object.entries(STANDEN)) {
+  if (alleen.length && !alleen.includes(naam)) continue;
   const werk = leg(KNOPEN[naam]); let r;
   for (let n = werk.next(); ; n = werk.next()) { r = n.value; if (n.done) break; }
   const [van, tot] = stap === undefined ? r.grens.slice(-2) : [stap ? r.grens[stap - 1] : 0, r.grens[stap]]; const beeld = r.beelden[Math.round(van + (tot - van) * strak)];
   const staand = KNOPEN[naam].staand;
+  // a knot round something solid is drawn as it is seen, from a little above; a fourth number 1: out of sight behind it
+  const { ton, plank, boven = 0, opzij = 0 } = KNOPEN[naam]; const [cb, sb, ca, sa] = [boven, boven, opzij, opzij].map((v, i) => (i % 2 ? Math.sin(v) : Math.cos(v)));
+  const zienPlank = ([x, y, z]) => {
+    // is the plank on the line from here to the eye?
+    let [a, b] = [0.05, 1e9];
+    for (const [v, k, laag, hoog] of [[x, sa * cb, plank.x0, plank.x1], [y, sb, -plank.y, plank.y], [z, ca * cb, -plank.z, plank.z]]) { const [t1, t2] = [(laag - v) / k, (hoog - v) / k]; a = Math.max(a, Math.min(t1, t2)); b = Math.min(b, Math.max(t1, t2)); }
+    return [x * ca - z * sa, y * cb - (x * sa + z * ca) * sb, y * sb + (x * sa + z * ca) * cb, a < b ? 1 : 0];
+  };
+  const zien = plank ? zienPlank : ([x, y, z]) => {
+    const [sy, d] = [y * cb - z * sb, y * sb + z * cb]; let voor = -1e9;
+    if (Math.abs(x) < ton.r) {
+      const vz = Math.sqrt(ton.r ** 2 - x * x); const vy = (sy + vz * sb) / cb; if (vy > ton.y0 && vy < ton.y1) voor = vy * sb + vz * cb;
+      const lz = (ton.y1 * cb - sy) / sb; if (Math.abs(lz) < vz) voor = Math.max(voor, ton.y1 * sb + lz * cb);
+    }
+    return [x, sy, d, voor > d ? 1 : 0];
+  };
   const paden = beeld.x.map((x, t) => {
     const p = [];
-    for (let i = 0; i < x.length; i += 6) {
+    if (ton || plank) for (let i = 0; i < x.length; i += 3) { const [a, b, c, v] = zien([x[i], x[i + 1], x[i + 2]]); const q = [cx + a * dik, cy - b * dik, c].map((w1) => Math.round(w1 * 10) / 10); if (q[0] > -dik && q[0] < w + dik && q[1] > -dik && q[1] < h + dik) p.push(v ? [...q, 1] : q); }
+    else for (let i = 0; i < x.length; i += 6) {
       const [sx, sy] = staand ? [-x[i + 1], x[i]] : [x[i], x[i + 1]];
       const q = [cx + sx * dik, cy - sy * dik, x[i + 2]].map((v) => Math.round(v * 10) / 10);
       if (q[0] > -dik && q[0] < w + dik && q[1] > -dik && q[1] < h + dik) p.push(q);

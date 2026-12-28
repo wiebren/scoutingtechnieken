@@ -86,7 +86,7 @@ export function maakSim({ touwen, paal = null, buig = 0.8, glad = 0.25 }) {
   };
   let teller = 0;
   /** One step: `beweeg(X)` moves what is held; then smooth and put right. */
-  function stap(beweeg, { rondes = 30, plat = 0, krimp = 0, pennen = [] } = {}) {
+  function stap(beweeg, { rondes = 30, plat = 0, krimp = 0, pennen = [], buiten = null } = {}) {
     if (krimp) for (const d of deel) {
       if (d.strak) continue;
       d.h *= 1 - krimp; const rho = buig * 2 * d.r;
@@ -118,6 +118,7 @@ export function maakSim({ touwen, paal = null, buig = 0.8, glad = 0.25 }) {
         const dx = X[3 * i] - px; const dy = X[3 * i + 1] - py; const l = hyp(dx, dy) || 1e-9; const m = pr + R[i];
         if (l < m && !vast[i]) { X[3 * i] = px + (dx * m) / l; X[3 * i + 1] = py + (dy * m) / l; }
       }
+      if (buiten) buiten(X, vast);
       if (paal) for (let i = 0; i < N; i++) {
         if (vast[i] || X[3 * i] > (paal.top ?? 1e9)) continue;
         const dy = X[3 * i + 1] - paal.y; const dz = X[3 * i + 2] - paal.z; const l = hyp(dy, dz) || 1e-9; const m = paal.r + R[i];

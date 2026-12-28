@@ -1,5 +1,5 @@
 // How you make something with rope, step by step, as a picture that moves: a stappenbalk to go through it (also in
-// between two steps) and "Speel af" to play it. The pieces here (takeling.js, eindsplits.js) give the drawing at each
+// between two steps) and "Speel af" to play it. A piece (terugslag.js) gives the drawing at each
 // point; this draws it and says the step.
 import { h } from '../../dom.js';
 import { actie, acties, zetActie } from '../knoppen.js';

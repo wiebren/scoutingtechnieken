@@ -21,11 +21,12 @@ export default function maak({ knoop }) {
   return h('div.tg', h('div.chips', { role: 'group', 'aria-label': 'Kies hoe je hem maakt' }, keuze(knoop, knoop[0][0], (naam) => vak.replaceChildren(speler(naam)))), vak);
 }
 
-function speler(naam) {
-  const knoop = KNOPEN[naam];
+/** `naam`: a knot of ./knoopvormen.js, or such an object itself; one with its own `leg` works out its own shapes. */
+export function speler(naam) {
+  const knoop = typeof naam === 'string' ? KNOPEN[naam] : naam;
   const stappen = ['Begin', ...knoop.stappen.map((s) => s.naam)]; const teksten = [knoop.begin, ...knoop.stappen.map((s) => s.tekst)];
   const eind = stappen.length - 1;
-  const werk = leg(knoop); const gelegd = werk.next().value;
+  const werk = (knoop.leg ?? leg)(knoop); const gelegd = werk.next().value;
   let w = 0; let speel = 0; let gezegd = ''; let beeld = null; let weg = false; let klaar = false; let gezien = false;
 
   const doek = h('div.kn-beeld', { role: 'img', style: `aspect-ratio: ${knoop.kader[2]} / ${knoop.kader[3]}` });
@@ -104,5 +105,5 @@ function speler(naam) {
 
   zet(0);
   return h('div.tg', doek, h('div.kd-tekst', stap, h('div.doe-label', h('span', 'Stap voor stap'), balk.el), acties(knop)),
-    h('p.doe-uitleg', 'Sleep over het plaatje om de knoop van opzij te bekijken.'));
+    h('p.doe-uitleg', `Sleep over het plaatje om ${knoop.wat ?? 'de knoop'} van opzij te bekijken.`));
 }

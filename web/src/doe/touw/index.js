@@ -2,6 +2,8 @@
 // { naam: { titel, laad, opties?, bekijk? } }.
 // a knot to lay, from ./knoopvormen.js
 const knoop = (naam, titel) => ({ titel, laad: () => import('./knoop.js'), opties: { knoop: naam }, bekijk: true });
+// a splits or takeling, from ./splitsvormen.js and ./takelvormen.js
+const splits = (naam, titel) => ({ titel, laad: () => import('./splits.js'), opties: { splits: naam }, bekijk: true });
 
 export default {
   'leg-achtknoop': knoop('achtknoop', 'Leg een achtknoop, stap voor stap'),
@@ -35,9 +37,22 @@ export default {
   'leg-gareelsteek': knoop('gareelsteek', 'Leg een gareelsteek, stap voor stap'),
   'leg-vriendschapsknoop': knoop('vriendschapsknoop', 'Leg een vriendschapsknoop, stap voor stap'),
   'leg-turkse-knoop': knoop('turkse-knoop', 'Leg een Turkse knoop, stap voor stap'),
+  'leg-platting': knoop([['boerenplatting', 'Boerenplatting'], ['bootsmansplatting', 'Bootsmansplatting'], ['spiraalplatting', 'Spiraalplatting'], ['kroonplatting', 'Kroonplatting']], 'Leg een platting, stap voor stap'),
+  'leg-zitsteek': knoop('zitsteek', 'Leg een zitsteek, stap voor stap'),
+  'leg-werplijnknoop': knoop('werplijnknoop', 'Leg een werplijnknoop, stap voor stap'),
+  'leg-tonsteek': knoop('tonsteek', 'Leg een tonsteek, stap voor stap'),
+  'leg-bunny-ears': knoop('bunny-ears', 'Leg bunny-ears, stap voor stap'),
+  'leg-bootsmanstoeltje': knoop('bootsmanstoeltje', 'Leg de steek van het bootsmanstoeltje om de plank'),
+  'leg-apenvuist': knoop('apenvuist', 'Maak een apenvuist, stap voor stap'),
+  'leg-opschieten': knoop('opschieten', 'Schiet een touw op, stap voor stap'),
+  'leg-kikker-beleggen': knoop('kikker-beleggen', 'Beleg een kikker, stap voor stap'),
   'leg-trompetsteek': knoop('trompetsteek', 'Leg een trompetsteek, midden in het touw'),
   'leg-vlinderknoop': knoop('vlinderknoop', 'Leg een vlinderknoop om je hand'),
-  'eindsplits-maken': { titel: 'Maak een eindsplits, stap voor stap', laad: () => import('./eindsplits.js'), bekijk: true },
+  'touwslaan': { titel: 'Zo wordt touw geslagen', laad: () => import('./touwslaan.js'), bekijk: true },
+  'eindsplits-maken': splits('eindsplits', 'Maak een eindsplits, stap voor stap'),
+  'oogsplits-maken': splits('oogsplits', 'Maak een oogsplits, stap voor stap'),
+  'korte-splits-maken': splits('korte-splits', 'Maak een korte splits, stap voor stap'),
   'touw-terugslag': { titel: 'Zo slaat een gespannen touw terug', laad: () => import('./terugslag.js'), bekijk: true },
-  'takeling-leggen': { titel: 'Leg een takeling, stap voor stap', laad: () => import('./takeling.js'), bekijk: true },
+  'takeling-leggen': splits('takeling', 'Leg een takeling, stap voor stap'),
+  'zeilmakerstakeling-leggen': splits('zeilmakerstakeling', 'Maak een zeilmakerstakeling, stap voor stap'),
 };
