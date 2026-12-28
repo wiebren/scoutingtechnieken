@@ -100,17 +100,20 @@ function plaatje(naam) {
 }
 
 /** The kinds of a thing side by side (`soorten: [{ naam, plaatje, blad?, bij }]`): a small drawing, the name and a
- *  line each. A kind with a blad of its own is a link to it; the others are not. The drawing is decoration there:
+ *  line each. A kind with a blad of its own is a link to it; one with a `stand` is a button that shows that way in the
+ *  interactive piece of the card (`kies`); the others are neither. The drawing is decoration there:
  *  the name and the line say what it shows. */
-function soorten(lijst, label, linkNaar) {
+function soorten(lijst, label, linkNaar, kies) {
   const plekken = [];
   const tegels = lijst.map((s) => {
     const plek = h('span.soort-plaatje');
     plekken.push([plek, s.plaatje]);
     const naam = h('span.soort-naam', h('span', s.naam));
     const link = s.blad && BLAD[s.blad];
-    if (link) naam.append(icoon('verder', 'icoon klein'));
-    return h('li', h(link ? 'a.soort' : 'div.soort', { href: link ? linkNaar(s.blad) : null }, plek, naam, s.bij && h('span.soort-bij', s.bij)));
+    const knop = !link && s.stand && kies;
+    if (link || knop) naam.append(icoon(link ? 'verder' : 'start', 'icoon klein'));
+    const eigen = link ? { href: linkNaar(s.blad) } : knop ? { type: 'button', onclick: () => kies(s.stand) } : {};
+    return h('li', h(link ? 'a.soort' : knop ? 'button.soort' : 'div.soort', eigen, plek, naam, s.bij && h('span.soort-bij', s.bij)));
   });
   metPlaatjes(() => {
     for (const [plek, naam] of plekken) {
@@ -135,9 +138,16 @@ function buitenNiveau(id) {
 function doe(naam) {
   const d = DOE[naam];
   const plek = h('div.doe-plek', h('p.leeg', 'Even laden…'));
-  d.laad().then((m) => plek.replaceChildren(m.default(d.opties ?? {})))
+  let stuk = null; let wacht = null;      // `wacht`: chosen before the piece was there
+  d.laad().then((m) => { stuk = m.default(d.opties ?? {}); plek.replaceChildren(stuk); if (wacht) stuk.kies?.(wacht); })
     .catch(() => { plek.replaceChildren(h('p.leeg', 'Dit laadt niet. Probeer het later nog eens.')); dispatchEvent(new Event('laadfout')); });
-  return h('section.doe', h('h3', d.titel), plek);
+  const el = h('section.doe', h('h3', d.titel), plek);
+  /** Show one of the ways of a piece that has more than one, and bring it into view. */
+  el.kies = (stand) => {
+    if (stuk) stuk.kies?.(stand); else wacht = stand;
+    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  };
+  return el;
 }
 
 /** One source: a web page by its name, a book as "Titel — Auteur (jaar), blz. N"; a link when it can be read online. */
@@ -179,6 +189,7 @@ export function bladKaart(blad, { linkNaar }) {
   const laag = inLaag(blad.id);
   const naar = (blad.naar ?? []).filter((n) => n.blad && BLAD[n.blad]);
   const links = termLinks(blad.id, linkNaar);
+  const stuk = blad.doe && doe(blad.doe);
 
   return h('article.blad', { 'data-familie': categorie.kleur },
     h('p.pad', h('a', { href: href('zoeken', { c: categorie.id }) }, categorie.naam), ' › ',
@@ -187,10 +198,10 @@ export function bladKaart(blad, { linkNaar }) {
     buitenNiveau(blad.id),
     blad.waarvoor && h('section.waarvoor', h('h3', 'Waarvoor'), h('p', links(blad.waarvoor))),
     blad.uitleg && h('section.uitleg', blad.waarvoor && h('h3', 'Uitleg'), alinea(blad.uitleg, links)),
-    blad.soorten?.length > 0 && soorten(blad.soorten, blad.naam, linkNaar),
+    blad.soorten?.length > 0 && soorten(blad.soorten, blad.naam, linkNaar, stuk?.kies),
     blad.plaatje && [blad.plaatje].flat().map(plaatje),
     blad.beelden?.length > 0 && beelden(blad.beelden),
-    blad.doe && doe(blad.doe),
+    stuk,
     blad.tabel && h('div.tabel-wrap', h('table',
       h('thead', h('tr', blad.tabel.kop.map((k) => h('th', { scope: 'col' }, k)))),
       h('tbody', blad.tabel.rijen.map((rij) => h('tr', rij.map((cel, i) => (i === 0 ? h('th', { scope: 'row' }, cel) : h('td', cel)))))))),

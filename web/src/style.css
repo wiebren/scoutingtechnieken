@@ -489,12 +489,13 @@ tbody th { font-variant-numeric: tabular-nums; }
 .soort-naam > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .soort-naam .icoon { margin-left: auto; }
 .soort-bij { color: var(--stil); font-size: 0.8125rem; line-height: 1.35; }
-a.soort { border-color: var(--lijn); background: var(--paneel); transition: border-color 0.15s, transform 0.1s; }
-a.soort .soort-plaatje { background: none; }
-a.soort .soort-naam { color: var(--accent); }
-a.soort:hover { border-color: var(--accent); }
-a.soort:active { transform: scale(0.98); }
-@media (prefers-reduced-motion: reduce) { a.soort { transition: none; } a.soort:active { transform: none; } }
+button.soort { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+a.soort, button.soort { border-color: var(--lijn); background: var(--paneel); transition: border-color 0.15s, transform 0.1s; }
+a.soort .soort-plaatje, button.soort .soort-plaatje { background: none; }
+a.soort .soort-naam, button.soort .soort-naam { color: var(--accent); }
+a.soort:hover, button.soort:hover { border-color: var(--accent); }
+a.soort:active, button.soort:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) { a.soort, button.soort { transition: none; } a.soort:active, button.soort:active { transform: none; } }
 
 /* the drawings (src/plaatjes.js) */
 .figuur { margin: 10px 0 16px; padding: 12px; border: 1px solid var(--lijn); border-radius: 12px; background: var(--paneel); }

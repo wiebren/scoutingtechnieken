@@ -10,11 +10,11 @@ import { TAKELINGEN } from '../src/doe/touw/takelvormen.js';
 const STANDEN = {
   eindsplits: [
     { stap: 1, dik: 8, cx: 82, cy: 164, vak: [0, 0, 130, 232] },
-    { stap: 2, dik: 8, cx: 176, cy: 118, vak: [130, 0, 230, 232] },
-    { stap: 3, dik: 8, cx: 272, cy: 118, vak: [225, 0, 330, 232] },
-    { stap: 6, dik: 8, cx: 364, cy: 118, vak: [330, 0, 400, 232] },
+    { stap: 2, dik: 8, cx: 206, cy: 118, vak: [120, 0, 292, 232] },
+    { stap: 3, dik: 8, cx: 332, cy: 118, vak: [270, 0, 395, 232] },
+    { stap: 6, dik: 8, cx: 416, cy: 118, vak: [380, 0, 460, 232] },
   ],
-  oogsplits: [{ stap: 3, dik: 8.6, cx: 198, cy: 88, vak: [0, 0, 300, 190] }, { stap: 5, dik: 8.6, cx: 198, cy: 258, vak: [0, 190, 300, 310] }],
+  oogsplits: [{ stap: 3, dik: 8.6, cx: 198, cy: 108, vak: [0, 0, 300, 196] }, { stap: 5, dik: 8.6, cx: 198, cy: 258, vak: [0, 190, 300, 310] }],
   'korte-splits': [{ stap: 3, dik: 8.4, cx: 160, cy: 52, vak: [0, 0, 320, 110] }, { stap: 7, dik: 8.4, cx: 160, cy: 156, vak: [0, 110, 320, 200] }],
   takeling: [{ stap: 2, dik: 22, cx: 130, cy: 74, vak: [0, 0, 320, 172] }, { stap: 4, dik: 22, cx: 130, cy: 236, vak: [0, 190, 320, 290] }],
   zeilmakerstakeling: [{ stap: 4, dik: 30, cx: 118, cy: 94, vak: [0, 0, 300, 160] }],

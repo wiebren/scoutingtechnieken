@@ -6,3 +6,28 @@
 .kn-beeld { max-width: 460px; width: 100%; overflow: hidden; border-radius: 12px; cursor: grab; touch-action: pan-y; }
 .kn-beeld:active { cursor: grabbing; }
 .kn-canvas { display: block; width: 100%; height: 100%; }
+
+/* The recoil of a tight rope (terugslag.js) */
+.ts-lucht { fill: color-mix(in srgb, var(--blauw) 9%, var(--paneel)); }
+.ts-gras { fill: color-mix(in srgb, var(--fam-natuur) 24%, var(--paneel)); }
+.ts-gevaar { fill: color-mix(in srgb, var(--rood) 26%, transparent); stroke: var(--rood); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.ts-schaduw { fill: none; stroke: #000; stroke-opacity: 0.16; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.ts-schaduw-vlak { fill: #000; fill-opacity: 0.16; }
+.ts-leeg { fill: color-mix(in srgb, var(--paneel) 55%, transparent); stroke: var(--rood); stroke-width: 1.4; stroke-dasharray: 3.5 2.5; stroke-linejoin: round; }
+.ts-rand, .ts-broek, .ts-huid, .ts-hemd { fill: none; stroke-linecap: round; }
+.ts-rand { stroke: #26332b; }
+.ts-broek { stroke: #7d7460; }
+.ts-huid { stroke: var(--tw-hand); }
+.ts-hemd { stroke: #4f8fc4; }
+.ts-lijf { fill: #4f8fc4; stroke: #26332b; stroke-width: 1.2; stroke-linejoin: round; }
+.ts-das { fill: #e8b33a; stroke: #26332b; stroke-width: 1; stroke-linejoin: round; }
+.ts-hoofd { fill: var(--tw-hand); stroke: #26332b; stroke-width: 1.2; }
+.ts-haar, .ts-schoen { fill: #5b3a22; stroke: #26332b; stroke-width: 1; stroke-linejoin: round; }
+.ts-gezicht { fill: none; stroke: #26332b; stroke-width: 1.1; stroke-linecap: round; }
+.ts-goed { fill: var(--groen); }
+.ts-fout { fill: var(--rood); }
+.ts-merk { fill: none; stroke: var(--op-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.plaatje .ts-goed-tekst { fill: var(--groen); font-weight: 600; }
+.ts-vaart { fill: none; stroke: var(--rood); stroke-width: 1.6; stroke-linecap: round; }
+.ts-loep { fill: var(--paneel); }
+.ts-loep-rand, .ts-loep-klein { fill: none; stroke: var(--stil); stroke-width: 1.6; }

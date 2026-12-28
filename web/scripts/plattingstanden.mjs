@@ -7,10 +7,11 @@ import { PLATTINGEN, halve, kroon } from '../src/doe/touw/plattingvormen.js';
 
 // stap: the step at whose end it is taken; y: from where to where it is kept, on the screen; boven: seen from this far above
 const STANDEN = {
-  boerenplatting: { stap: 3, y: [-7.6, 10.6] },
+  boerenplatting: { stap: 2, y: [-7.6, 10.6] },
   bootsmansplatting: { stap: 5, y: [-11, 12] },
   spiraalplatting: { stap: 3, y: [-11, 12] },
   kroonplatting: { stap: 6, y: [-13, 14], boven: PLATTINGEN.kroonplatting.boven },
+  'kroonplatting-recht': { stap: 4, y: [-13, 14], boven: PLATTINGEN['kroonplatting-recht'].boven },
   // longer ones for in the fluitkoord, the kroonplatting seen straight from the side
   spiraallang: { knoop: 'spiraalplatting', vorm: () => halve({ n: 12, spiraal: true }), y: [4, 24] },
   kroonzij: { knoop: 'kroonplatting', vorm: () => kroon({ n: 9 }), y: [-17.4, -2.2] },
@@ -27,8 +28,8 @@ for (const [naam, { knoop = naam, stap, vorm, y: [laag, hoog], boven = 0 }] of O
       if (q[1] > laag && q[1] < hoog) p.push(q);
     }
     return p;
-  });
+  }).filter((p) => p.length > 1);
 }
 writeFileSync(new URL('../src/plaatjes/plattingstanden.js', import.meta.url),
   `// Made by scripts/plattingstanden.mjs, do not change by hand: [x, y, z] along each strand, in rope diameters, y up.\nexport default {\n${
-    Object.entries(uit).map(([k, p]) => `  ${k}: ${JSON.stringify(p)},`).join('\n')}\n};\n`);
+    Object.entries(uit).map(([k, p]) => `  ${/-/.test(k) ? `'${k}'` : k}: ${JSON.stringify(p)},`).join('\n')}\n};\n`);

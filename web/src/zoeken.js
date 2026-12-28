@@ -6,7 +6,7 @@
 // under the list, with a button to show it too. A link to a blad opens it either way.
 import { BLAD, BLADEN } from './data/bladen/index.js';
 import { CATEGORIE, CATEGORIEEN, groepNaam } from './data/categorieen.js';
-import { alles, inKeuze, inWoorden } from './data/niveaus.js';
+import { alles, inKeuze } from './data/niveaus.js';
 import { bladTekens, tegelBalkjes } from './bladtekens.js';
 import { h, vul } from './dom.js';
 import { groepIcoon } from './groepiconen.js';
@@ -53,10 +53,7 @@ export function zoekenView() {
 
   function tegels() {
     const keuze = niveauKeuze();
-    const getoond = BLADEN.filter(zichtbaar).length;
     return [
-      h('p.intro', `Zoek op naam, of kies een categorie. Er staan nu ${BLADEN.length} onderwerpen in, en er komen er nog meer bij.`,
-        getoond < BLADEN.length && ` ${inWoorden(keuze)}: ${meer(getoond)}.`),
       h('ul.tegels', CATEGORIEEN.map((c) => {
         const hier = BLADEN.filter((b) => b.categorie === c.id && zichtbaar(b));
         return h('li', h('a.tegel', { href: href('zoeken', { c: c.id }), 'data-familie': c.kleur, class: hier.length ? null : 'leeg' },

@@ -44,6 +44,7 @@ for (const b of BLADEN) {
     if (x.plaatje && !PLAATJES[x.plaatje]) fout(waar, `soort ${x.naam}: plaatje bestaat niet: ${x.plaatje}`);
     if (x.blad && !BLAD[x.blad]) fout(waar, `soort ${x.naam}: naar een blad dat er niet is: ${x.blad}`);
     if (x.blad === b.id) fout(waar, `soort ${x.naam} verwijst naar zichzelf`);
+    if (x.stand && ![DOE[b.doe]?.opties?.knoop].flat().some((k) => Array.isArray(k) && k[0] === x.stand)) fout(waar, `soort ${x.naam}: ${b.doe} heeft geen manier ${x.stand}`);
   }
   if (b.ken !== undefined && b.ken !== true) fout(waar, 'ken is true (een blad over kennen: "Ik ken dit") of staat er niet');
   if (b.doe && !DOE[b.doe]) fout(waar, `doe bestaat niet: ${b.doe} (src/doe/index.js)`);

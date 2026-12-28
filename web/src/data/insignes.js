@@ -33,7 +33,8 @@ export const INSIGNES = [
       2: { kort: 'De knopen die je het meest gebruikt goed kunnen leggen en gebruiken, en een fluitkoord knopen. Weten hoe touw in elkaar zit, zelf touw slaan, een touw repareren en het op schade controleren.',
         delen: [
           { titel: 'Knopen', bladen: ['mastworp-voorslag', 'dubbele-schootsteek', 'derdehandsteek', 'vrachtrijdersteek', 'dubbele-achtknoop',
-            'marlsteek', 'rondtorn', 'werpankersteek', 'werplijnknoop', 'scheerlijnknoop', 'turkse-knoop', 'fluitkoord', 'plattingen'] },
+            'marlsteek', 'rondtorn', 'werpankersteek', 'werplijnknoop', 'scheerlijnknoop', 'turkse-knoop', 'fluitkoord',
+            'boerenplatting', 'bootsmansplatting', 'kroonplatting'] },
           { titel: 'Touw', bladen: ['opbouw-touw', 'touwslaan', 'marlpriem'] },
           { titel: 'Repareren', bladen: ['eindsplits', 'oogsplits', 'takeling'] },
           { titel: 'Veiligheid', bladen: ['touw-controleren'] },

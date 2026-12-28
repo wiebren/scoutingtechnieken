@@ -37,7 +37,9 @@ export default {
   'leg-gareelsteek': knoop('gareelsteek', 'Leg een gareelsteek, stap voor stap'),
   'leg-vriendschapsknoop': knoop('vriendschapsknoop', 'Leg een vriendschapsknoop, stap voor stap'),
   'leg-turkse-knoop': knoop('turkse-knoop', 'Leg een Turkse knoop, stap voor stap'),
-  'leg-platting': knoop([['boerenplatting', 'Boerenplatting'], ['bootsmansplatting', 'Bootsmansplatting'], ['spiraalplatting', 'Spiraalplatting'], ['kroonplatting', 'Kroonplatting']], 'Leg een platting, stap voor stap'),
+  'leg-boerenplatting': knoop('boerenplatting', 'Vlecht een boerenplatting, stap voor stap'),
+  'leg-bootsmansplatting': knoop([['bootsmansplatting', 'Recht'], ['spiraalplatting', 'Gedraaid']], 'Leg een bootsmansplatting, stap voor stap'),
+  'leg-kroonplatting': knoop([['kroonplatting-recht', 'Recht'], ['kroonplatting', 'Gedraaid']], 'Leg een kroonplatting, stap voor stap'),
   'leg-zitsteek': knoop('zitsteek', 'Leg een zitsteek, stap voor stap'),
   'leg-werplijnknoop': knoop('werplijnknoop', 'Leg een werplijnknoop, stap voor stap'),
   'leg-tonsteek': knoop('tonsteek', 'Leg een tonsteek, stap voor stap'),
@@ -54,5 +56,5 @@ export default {
   'korte-splits-maken': splits('korte-splits', 'Maak een korte splits, stap voor stap'),
   'touw-terugslag': { titel: 'Zo slaat een gespannen touw terug', laad: () => import('./terugslag.js'), bekijk: true },
   'takeling-leggen': splits('takeling', 'Leg een takeling, stap voor stap'),
-  'zeilmakerstakeling-leggen': splits('zeilmakerstakeling', 'Maak een zeilmakerstakeling, stap voor stap'),
+  'zeilmakerstakeling-leggen': splits('zeilmakerstakeling', 'Maak een genaaide takeling, stap voor stap'),
 };

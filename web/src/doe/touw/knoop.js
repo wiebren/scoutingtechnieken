@@ -18,7 +18,11 @@ const klem = (x, a, b) => Math.min(b, Math.max(a, x));
 export default function maak({ knoop }) {
   if (typeof knoop === 'string') return speler(knoop);
   const vak = h('div', speler(knoop[0][0]));
-  return h('div.tg', h('div.chips', { role: 'group', 'aria-label': 'Kies hoe je hem maakt' }, keuze(knoop, knoop[0][0], (naam) => vak.replaceChildren(speler(naam)))), vak);
+  const chips = keuze(knoop, knoop[0][0], (naam) => vak.replaceChildren(speler(naam)));
+  const el = h('div.tg', h('div.chips', { role: 'group', 'aria-label': 'Kies hoe je hem maakt' }, chips), vak);
+  // a picture on the card chooses too (`stand` in `soorten`)
+  el.kies = (naam) => { const chip = chips[knoop.findIndex(([n]) => n === naam)]; if (chip?.getAttribute('aria-pressed') === 'false') chip.click(); };
+  return el;
 }
 
 /** `naam`: a knot of ./knoopvormen.js, or such an object itself; one with its own `leg` works out its own shapes. */

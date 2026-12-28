@@ -238,12 +238,16 @@ const bochtStap = (sp, van, naar, open = 0) => ({ recht: true, vorm: (f) => boch
 
 // ---- dubbele achtknoop: the achtknoop with the rope double, the bight is the loop ----
 const DA = spoor([[-60, 0, 0], ...ACHT.slice(0, -1).map(([x, y, z]) => [1.3 * x - 4, 1.4 * y, 1.5 * z]), [9.5, 0, 0]]);
-const TERUG = spoor(bocht(DA, DA.lengte, 1).p.slice(0, -1));       // the same, laid with the end
+// the same, laid with the end, through a fixed ring: the ring lies aslant, and the loop goes round it, in front of it on the way in
+const DRING = { x: 16.4, R: 4, r: 0.65, kant: -PI / 4 };         // its middle, how wide, how thick, and how far it is turned over round x
+const TERUG = spoor(bocht(DA, DA.lengte, 1).p.slice(0, -1).map(([x, y, z]) => [x, y, z + y * glad(klem((x - 9.5) / 2))]));
 const EIND = (() => { let l = TERUG.lengte; while (TERUG.op(l)[0] < -12) l -= 0.25; return l; })();
 const terugStap = (van, naar) => ({ houd: 'tip', recht: true, vorm: (f) => { const l = meng(van, naar, f); const p = [TERUG.op(0)]; const n = Math.max(2, Math.round((l - 40) / 1.1)); for (let i = 0; i <= n; i++) p.push(TERUG.op(40 + ((l - 40) * i) / n)); return { p, anker: p.length - 1 }; } });
 
 // ---- dubbele paalsteek: the paalsteek with the rope double; the bight goes round everything instead of round the standing part ----
 const DP = spoor([[-0.5, 60, 0], ...PAAL.slice(0, 33).map(([x, y, z], i) => [1.2 * x, y > -3 ? 1.2 * y : y - 0.6, (i < 24 || i > 30 ? 1.7 : 1) * z]), [-3, 6, 1.7], [-3, 9, 1.4]]);
+/** The bight led to `naar`, held up on the way: over what lies there. */
+const overStap = (sp, van, naar, hoog) => { const st = bochtStap(sp, van, naar); return { ...st, vorm: (f) => { const v = st.vorm(f); const h = hoog * tussenin(f, 0.7, 0.88); return { ...v, p: v.p.map(([x, y, z], i) => [x, y, z + h * glad(klem(1 - (Math.abs(i - v.anker) - 2) / 5))]) }; } }; };
 const DPV = DP.bij(34);                                        // the bight is up through the lusje
 // the way of the middle of the bight: up, towards you and down, under the loops, and up again behind it all; and how wide it is open
 const WEG = [[-3, 9.2, 1.4, 0.8], [-2, 11, 5, 3.5], [0.5, 4, 9, 9], [1, -8, 6, 9.8], [1, -15.5, 0, 9.8], [1, -8, -6, 9.8], [1, 3, -5, 9.8], [0.8, 7.5, -4, 8.5], [-0.4, 9, -1.7, 2.8]];
@@ -291,8 +295,14 @@ const SCHOOT = [
     [2.9, 2.9, 1.5], [3.7, 1.6, 1.4], [4.1, 0.5, 0.5], [4.3, -0.7, 0.2], [4.5, -2.4, 1.4], [4.6, -4.4, 1], [4.8, -8, 0.6]],
 ];
 
-// ---- galeisteek: a loop laid over the rope to the load; `k` how far the parts lie apart in height, for the stick ----
-const galei = (u, k) => tot(los(PADEN.galei, 150, 116, (z, y) => { const bij = Math.abs(y - 116) < 45; return z * meng(0.7, bij ? 1.75 : 0.9, k); }, 9), u);
+// ---- galeisteek: a loop with the end behind it, laid over the rope to the load ----
+// [x, y, z, how far the point is off to the right as long as the loop still lies beside the rope]
+const GALEI = [
+  [0, -16, 0], [0, -9, 0], [0, -5.6, -0.5], [0, -3, 0.2], [0, 0, 0.5], [-0.1, 2.4, 0.1], [-0.7, 4.5, -0.5], [-1.4, 6.4, 0], [-0.9, 8.1, 0.3], [0.9, 8.9, 0.5],
+  [3.1, 8, 0.2, 0.5], [4.8, 5.8, 0, 0.9], [5.2, 3, -0.2, 1], [5.2, 0, -0.5, 1], [4.9, -3, -0.2, 1], [3.3, -5, 0.3, 1], [0, -5.7, 0.5, 1], [-3.3, -5, 0.3, 1], [-4.9, -3, -0.2, 1], [-5.2, 0, -0.5, 1],
+  [-4.8, 2.3, 0, 0.95], [-3.2, 3.8, 0.4, 0.75], [-0.8, 4.9, 0.5, 0.41], [0.4, 6.6, 0, 0.17], [0.9, 8.8, -0.5], [1.1, 11, 0], [1.1, 13.5, 0]];
+/** `op` 0..1: how far the loop has been laid over the rope; `k` how far the parts lie apart in height, for the stick. */
+const galei = (op, k = 0) => GALEI.map(([x, y, z, w = 0]) => [x + 7 * w * (1 - op), y, z * (Math.abs(y) < 4 ? meng(1, 3.6, k) : 1) + 2.2 * w * sin(PI * op)]);
 
 // ---- treksteek: three bights, each through the one before; the branch is at y = 0 ----
 // b1: bight 1 comes up behind the branch and hangs over the front; b2, b3: bight 2 of the end with the load and bight 3
@@ -373,11 +383,12 @@ const OS_WIJD = [5.6, 6.9, 6.1, 7.4, 6.5, 5.9]; const OS_DIEP = [-12.2, -13.7, -
  *  neck; `wikkel` 0..1: the turns round it; `bocht` 0..1: the bight through the eye, from behind and up. */
 const opschiet = ({ lus = OS_N, hals = 0, wikkel = 0, bocht = 0 }) => {
   const z = (i) => i - (OS_N - 1) / 2;
-  const kant = (i, s) => { const w = OS_WIJD[i]; const m = (a, b) => meng(a, b, hals); return [[s * m(1.5, 1.35), 8.75], [s * m(w * 0.5, 2.15), 6.9], [s * m(w * 0.72, 0.55), 4.2], [s * m(w * 0.93, 0.55), 0.6], [s * m(w, w * 0.66), -3.6], [s * w * m(0.96, 0.93), -8]].map(([x, y]) => [x, y, z(i)]); };
+  const kant = (i, s) => { const w = OS_WIJD[i]; const m = (a, b) => meng(a, b, hals); return [[s * m(1.5, 1.35), 8.75], [s * m(w * 0.5, 2.15), 6.9], [s * m(w * 0.72, 0.55), 4.2], [s * m(w * 0.93, 0.55), 0.6], [s * m(w, w * 0.36), m(-3.6, -4)], [s * w * m(0.96, 0.5), m(-8, -10)]].map(([x, y]) => [x, y, z(i)]); };
   // up the left side, over the hand, down the right side, along the bottom to the next loop
-  const p = [[-6.4, -15.6, z(0) - 0.3], ...kant(0, -1).toReversed(), [0, OS_TOP, z(0)]];
+  const diep = (i) => OS_DIEP[i] - 1.6 * hals; const onder1 = meng(2.6, 1.6, hals);      // drawn together, the loops hang narrower and a bit lower
+  const p = [[meng(-6.4, -3.9, hals), meng(-15.6, -17, hals), z(0) - 0.3], ...kant(0, -1).toReversed(), [0, OS_TOP, z(0)]];
   const heel = Math.min(OS_N - 1, Math.floor(lus + 1e-9)); const deel = lus - heel;
-  const naar = (i) => [...kant(i, 1), [2.6, OS_DIEP[i], z(i) + 0.4], [-2.6, OS_DIEP[i], z(i) + 0.6], ...kant(i + 1, -1).toReversed(), [0, OS_TOP, z(i + 1)]];
+  const naar = (i) => [...kant(i, 1), [onder1, diep(i), z(i) + 0.4], [-onder1, diep(i), z(i) + 0.6], ...kant(i + 1, -1).toReversed(), [0, OS_TOP, z(i + 1)]];
   for (let i = 0; i < heel; i++) p.push(...naar(i));
   const verder = (van, richting, lengte) => { for (const d of [1.2, 2.6, 5, 9, 15, 24, lengte]) if (d <= lengte) p.push(van.map((v, c) => v + richting[c] * d)); };
   const lang = () => { const s = langsTouw(p); return s.at(-1); };
@@ -409,7 +420,7 @@ const opschiet = ({ lus = OS_N, hals = 0, wikkel = 0, bocht = 0 }) => {
   const h = glad(klem(bocht * 3)); p.push([meng(2.2, 1.9, h), meng(5, 4.6, h), -4.6], [meng(5, 3.2, h), meng(5, 2.4, h), -5]);
   const eind1 = p.at(-1); const dir = [meng(1, 0.3, h), meng(0, -0.95, h), 0]; verder(eind1, dir, Math.max(1.2, OS_LANG - lang())); return { p, anker: 0, hand, boven };
 };
-const OS_LANG = 482;
+const OS_LANG = 465;
 
 // ---- kikker beleggen, seen from above: the line is fast at the boat, and the rest of it is led round and kept taut ----
 const kikkerWeg = (() => {
@@ -586,6 +597,35 @@ const hangt = (x, s, op1 = 0, o = 0) => {
   return p;
 };
 const PLANKWEG = [...hangt(B3, -1).toReversed(), ...slagOm(B3), ...onder(B3, B2), ...slagOm(B2), ...onder(B2, B1), ...slagOm(B1), ...Array.from({ length: 21 }, (_, i) => [B1, -2.8 - 1.86 * i, PZ])];
+/** Step 1: the inner side is held, and the other side is laid round the plank in loops that go over its end, so the long
+ *  end does not have to be pulled round. First the rope is laid over, then twice a bight is drawn out past the end, turned
+ *  over into a loop, put over the end and pulled tight. In these shapes the held end comes first. */
+const PLANKVAST = Array.from({ length: 21 }, (_, i) => [B1, -40 + 1.86 * i, PZ]);
+const plankOver = (f) => {
+  const x = meng(14, B1, glad(klem((f - 0.1) / 0.65))); const t = glad(klem((f - 0.7) / 0.3)); const op1 = 2.6 * (1 - t);
+  const p = [...PLANKVAST.map(([, y, z]) => [x, y, z]), ...slagOm(x).toReversed().map(([a, y, z]) => [a, y + op1 * klem((y + 1) / 2), z * (1 + 0.12 * (1 - t))]), ...hangt(x, -1)];
+  return { p: p.toReversed(), anker: p.length - 1, vast: p.length - 1 - 17, hand: p.length - 1 - 25 };
+};
+/** The turn: how the bight stands at `g` (0..1): from pointing past the end of the plank to standing up round it. */
+const lusStand = (() => { const m = Math.hypot(0.6, 0.2, 0.6); const as = [0.6 / m, 0.2 / m, 0.6 / m]; const heel = Math.acos(-0.9);
+  return (g, [x, y, z]) => { const h = heel * g; const [c, d] = [cos(h), sin(h)]; const e = (as[0] * x + as[1] * y + as[2] * z) * (1 - c);
+    return [x * c + (as[1] * z - as[2] * y) * d + as[0] * e, y * c + (as[2] * x - as[0] * z) * d + as[1] * e, z * c + (as[0] * y - as[1] * x) * d + as[2] * e]; }; })();
+const plankLus = (af, a, b, f) => {
+  const uit = glad(klem(f / 0.32)); const draai = glad(klem((f - 0.24) / 0.34)); const op1 = glad(klem((f - 0.56) / 0.24)); const dicht = glad(klem((f - 0.78) / 0.22));
+  const x = meng(meng(a, 11, uit), b, op1); const voet = [x, -3.9, -4.4];
+  const [lang, breed] = [meng(6, 10.6, draai), meng(1.7, 4.1, draai)];
+  const doel = [[a, -PY, -PZ + 0.75], [meng(a, b, 0.5), -PY, 0], [b, -PY, PZ - 0.75], ...slagOm(b).toReversed(), [b, -3, -PZ]];
+  const lus = doel.map((q, i) => { const h = (2 * PI * i) / 12; const d = lusStand(draai, [(lang / 2) * (1 - cos(h)), breed * sin(h), 1.3 * (i / 12 - 0.5)]);
+    const recht = [a, -1.8 - 0.8 * i, -PZ]; return q.map((v, c) => meng(meng(recht[c], voet[c] + d[c], uit), v, dicht)); });
+  const los = uit * (1 - dicht); const tussen = af.at(-1).map((v, c) => meng((v + lus[0][c]) / 2, [meng(a, x, 0.5), -3.1, -4.6][c], los));
+  const eind = lus.at(-1); const p = [...af, tussen, ...lus, [meng(eind[0], b, dicht), eind[1] - 5, meng(eind[2], -PZ, 0.6)], [eind[0], -40, -PZ], [eind[0], -66, -PZ]];
+  return { p: p.toReversed(), anker: p.length - 1, vast: p.length - 1 - 17, hand: p.length - 1 - (p.length - 4 - 6) };
+};
+const plankSlagen = (f) => {
+  const een = [...PLANKVAST, ...slagOm(B1).toReversed()]; const twee = [...een, ...onder(B2, B1).toReversed(), ...slagOm(B2).toReversed()];
+  if (f < 0.2) return plankOver(f / 0.2);
+  return f < 0.6 ? rondAf(plankLus(een, B1, B2, (f - 0.2) / 0.4), 6 * tussenin((f - 0.2) / 0.4, 0.15, 0.7)) : rondAf(plankLus(twee, B2, B3, (f - 0.6) / 0.4), 6 * tussenin((f - 0.6) / 0.4, 0.15, 0.7));
+};
 /** The first turn at x = `x1`; over the second it goes on the outside. */
 const eersteOver = (f) => {
   const x1 = meng(B1, B12, f); const o = 1.12 * glad(klem(1 - (Math.abs(x1 - B2) - 0.55) / 1.1)); const u = 1.1 * glad(klem((x1 - 0.2) / 1.5));
@@ -609,31 +649,34 @@ const tweedeOver = (g, op1 = 0) => {
 };
 
 // ---- bunny-ears: an achtknoop with the rope double, but only the middles of the bight go through the lus: two ears ----
-// What is left of the bight stays in front; it is opened, goes over both ears and closes behind them, round their neck.
+// What is left of the bight hangs under the knot, out of the way, while the ears go through; then it is opened, goes in
+// front over both ears and closes behind them, round their neck.
 const BLUS = 27; const BACHTER = 42;
 const BQ = 110.5;                                // how far along DA the bight stops, in front of the knot
-const BA = spoor([DA.op(0), ...Array.from({ length: 52 }, (_, i) => DA.op(39 + ((BQ - 2.5 - 39) * i) / 51)), [-5.4, -4.6, 1.5], [-3, -3.2, 2.7], [0, -1.9, 2.8], [2.5, -0.9, 2.8], [5, -0.3, 2.8], [7, 0, 2.8], [9.4, 0, 2.8]]);
-// the rest of the bight, one half: x, the middle y, how far to each side, z; the last is the tip
+const BA = spoor([DA.op(0), ...Array.from({ length: 52 }, (_, i) => DA.op(39 + ((BQ - 6 - 39) * i) / 51)), [-5.4, -5.6, 1.5], [-3.6, -6.4, 2.5], [-1.9, -7.8, 2.8], [0.1, -9.2, 2.8], [2.6, -10, 2.8], [5.6, -10.2, 2.8], [9, -10.2, 2.8], [12, -10.2, 2.8]]);
+// the rest of the bight, one half, from where it leaves the ear: the middle x and y, how far to each side in x and y, z; the last is the tip
+const BVOUWPLEK = [[-5.1, -4.55, -0.35, 0.5, 1], [-5.75, -4.95, -0.35, 0.5, 1.75], [-4.9, -4.45, -0.35, 0.5, 2.6], [-2.9, -3.3, -0.4, 0.55, 2.8]];
 const BREST = [
-  [[0, -1.9, 0.6, 2.8], [2.5, -0.9, 0.6, 2.8], [5, -0.3, 0.7, 2.8], [7, 0, 0.9, 2.8], [8.8, 0, 0.8, 2.8], [9.7, 0, 0, 2.8]],
-  [[0, -1.6, 2, 2.9], [3, -0.6, 3.6, 3], [7, 0, 4.4, 3.2], [10.5, 0, 4, 3.5], [12.8, 0, 2.3, 3.7], [13.6, 0, 0, 3.8]],
-  [[0, -1.6, 2, 2.8], [3.5, -0.5, 3.7, 2.7], [8, 0, 4.5, 2], [12, 0, 4.3, 0.8], [14.2, 0, 2.4, 0], [14.9, 0, 0, -0.2]],
-  [[0, -1.6, 2, 2.8], [4, -0.4, 3.7, 2.6], [8.7, 0, 4.4, 1.1], [11, 0, 4.2, -1.4], [11, 0, 2.2, -3.1], [10.8, 0, 0, -3.5]],
-  [[0, -1.6, 1.5, 2.7], [3.6, -0.4, 2.7, 2.6], [6.9, 0, 3.3, 1.2], [7.9, 0, 3.1, -0.6], [7.7, 0, 1.6, -1.95], [7.6, 0, 0, -2.15]],
+  [[-4.1, -4.3, 0.2, 0.55, 1.9], [-3.8, -5.1, 0.5, 0.4, 2.8], [-3, -6.4, 0.6, 0.35, 3], [-1.7, -7.8, 0.45, 0.45, 2.8], [0.2, -9.2, 0.25, 0.6, 2.8], [2.6, -10, 0.1, 0.8, 2.8], [5, -10.2, 0, 0.9, 2.8], [7.6, -10.2, 0, 1, 2.8], [9.2, -10.2, 0, 0.8, 2.8], [10, -10.2, 0, 0, 2.8]],
+  [...BVOUWPLEK, [0, -1.6, 0, 2, 2.9], [3, -0.6, 0, 3.6, 3], [7, 0, 0, 4.4, 3.2], [10.5, 0, 0, 4, 3.5], [12.8, 0, 0, 2.3, 3.7], [13.6, 0, 0, 0, 3.8]],
+  [...BVOUWPLEK, [0, -1.6, 0, 2, 2.8], [3.5, -0.5, 0, 3.7, 2.7], [8, 0, 0, 4.5, 2], [12, 0, 0, 4.3, 0.8], [14.2, 0, 0, 2.4, 0], [14.9, 0, 0, 0, -0.2]],
+  [...BVOUWPLEK, [0, -1.6, 0, 2, 2.8], [4, -0.4, 0, 3.7, 2.6], [8.7, 0, 0, 4.4, 1.1], [11, 0, 0, 4.2, -1.4], [11, 0, 0, 2.2, -3.1], [10.8, 0, 0, 0, -3.5]],
+  [...BVOUWPLEK, [0, -1.6, 0, 1.5, 2.7], [3.6, -0.4, 0, 2.7, 2.6], [6.9, 0, 0, 3.3, 1.2], [7.9, 0, 0, 3.1, -0.6], [7.7, 0, 0, 1.6, -1.95], [7.6, 0, 0, 0, -2.15]],
 ];
 const rest = (g) => { const i = Math.min(BREST.length - 2, Math.floor(g)); return BREST[i].map((q, k) => q.map((v, c) => meng(v, BREST[i + 1][k][c], g - i))); };
-/** `l`: how far along DA the ears are; `oor`: how long they are beyond that, `wijd`: how far they stand apart; `g`: the rest of the bight. */
-const oren = (l, oor, wijd, g) => {
+/** `l`: how far along DA the ears are; `oor`: how long they are beyond that, `wijd`: how far they stand apart; `g`: the rest of the bight;
+ *  `ruim`: how much room there is between the strands of the ears. */
+const oren = (l, oor, wijd, g, ruim = 0) => {
   const vast = dubbel(DA, BQ - 1); const naast = (d, u) => { const [a, m, b] = [DA.op(d - 0.3), DA.op(d), DA.op(Math.min(DA.lengte, d + 0.3))]; const n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [m[0] - (u * (b[1] - a[1])) / n, m[1] + (u * (b[0] - a[0])) / n, m[2]]; };
   const kant = (s) => {
-    const uit = (d) => s * meng(NAAST, 1.66, glad(klem((d - BQ + 1) / 3))); const heen = []; const terug = []; const n = Math.max(1, Math.round((l - BQ) / 1.1));
-    for (let i = 0; i <= n; i++) { const d = meng(BQ, l, i / n); heen.push(naast(d, uit(d))); if (d > BQ + 1.4 || i === n) terug.push(naast(d, s * 0.55)); }
+    const [buiten, binnen] = [1.66 + 1.2 * ruim, 0.55 + 0.5 * ruim]; const open = (d) => glad(klem((d - BQ + 1) / (3 + 7 * ruim))); const uit = (d) => s * meng(NAAST, buiten, open(d)); const heen = []; const terug = []; const n = Math.max(1, Math.round((l - BQ) / 1.1));
+    for (let i = 0; i <= n; i++) { const d = meng(BQ, l, i / n); heen.push(naast(d, uit(d))); if (d > BQ + 1.4 || i === n) terug.push(naast(d, s * meng(0.55, binnen, open(d)))); }
     // the round of the ear
-    const m = naast(l, s * 1.1); const v = DA.op(l - 0.6); const e = DA.op(l); const w = Math.atan2(e[1] - v[1], e[0] - v[0]) + s * wijd; const [cx, sx] = [cos(w), sin(w)];
-    const p = (f, q, z = 0) => [m[0] + cx * f - sx * q * s, m[1] + sx * f + cx * q * s, m[2] + z]; const b = 0.55 + 0.35 * klem(oor / 2) + 0.9 * klem((oor - 2.5) / 4);
-    const oog = [p(0.5 * oor + 0.4, 0.55 + 0.5 * (b - 0.55)), p(oor + 0.6, b), p(oor + 1.5, 0.75 * b), p(oor + 1.9, 0), p(oor + 1.5, -0.75 * b), p(oor + 0.6, -b), p(0.5 * oor + 0.4, -0.55 - 0.5 * (b - 0.55))];
-    const r = rest(g).map(([x, y, u, z]) => [x, y + s * u, z]);
-    return [...heen, ...oog, ...terug.toReversed(), [-5.1 - 0.35 * s, -4.55 + 0.5 * s, 1], [-5.75 - 0.35 * s, -4.95 + 0.5 * s, 1.75], [-4.9 - 0.35 * s, -4.45 + 0.5 * s, 2.6], [-2.9 - 0.4 * s, -3.3 + 0.55 * s, 2.8], ...r];
+    const wm = (Math.abs(uit(l)) + meng(0.55, binnen, open(l))) / 2; const br = Math.max(0.55, Math.abs(uit(l)) - wm); const m = naast(l, s * wm); const v = DA.op(l - 0.6); const e = DA.op(l); const w = Math.atan2(e[1] - v[1], e[0] - v[0]) + s * wijd; const [cx, sx] = [cos(w), sin(w)];
+    const p = (f, q, z = 0) => [m[0] + cx * f - sx * q * s, m[1] + sx * f + cx * q * s, m[2] + z]; const b = Math.max(br, 0.55 + 0.35 * klem(oor / 2) + 0.9 * klem((oor - 2.5) / 4));
+    const oog = [p(0.5 * oor + 0.4, br + 0.5 * (b - br)), p(oor + 0.6, b), p(oor + 1.5, 0.75 * b), p(oor + 1.9, 0), p(oor + 1.5, -0.75 * b), p(oor + 0.6, -b), p(0.5 * oor + 0.4, -br - 0.5 * (b - br))];
+    const r = rest(g).map(([x, y, ux, uy, z]) => [x + s * ux, y + s * uy, z]);
+    return [...heen, ...oog, ...terug.toReversed(), ...r];
   };
   const L = [...vast.links, ...kant(1)]; const R = [...vast.rechts, ...kant(-1)].toReversed();
   const o = vast.links.length + Math.max(1, Math.round((l - BQ) / 1.1)) + 4;
@@ -643,15 +686,15 @@ const oren = (l, oor, wijd, g) => {
  *  the fold stays where it is; the rest goes from the one shape to the other. */
 const BVOUW = 0.24; const BEGINOOR = [BQ + 2.4, 0.2, 0, 0];
 const vouwBegin = (f) => {
-  const b = oren(...BEGINOOR); const n = dubbel(DA, BQ - 1).links.length; const N = 40;
-  const deel = (half, half0) => { const B = spoor(half.slice(n - 1)); const m = half[n - 1]; const oud = [m, ...half0.filter((q, i) => i > 30 && (q[0] > m[0] + 0.7) && q[2] > 1.2 && i > half0.length - 22)]; const A = spoor(oud);
+  const b = oren(...BEGINOOR); const n = dubbel(DA, BQ - 1).links.length - 5; const N = 48;
+  const deel = (half, half0) => { const B = spoor(half.slice(n - 1)); const m = half[n - 1]; const na = half0.reduce((b, q, i) => (i > 30 && afstand(q, m) < afstand(half0[b], m) ? i : b), 31); const oud = [m, ...half0.slice(na + 1)]; const A = spoor(oud);
     return [...half.slice(0, n - 1), ...Array.from({ length: N + 1 }, (_, i) => { const [p, q] = [A.op((A.lengte * i) / N), B.op((B.lengte * i) / N)]; return p.map((v, c) => meng(v, q[c], f)); })]; };
   const v = bocht(BA, BA.lengte - 2.6); const L = deel(b.p.slice(0, b.anker + 1), v.p.slice(0, v.anker + 1)); const R = deel(b.p.slice(b.anker).toReversed(), v.p.slice(v.anker).toReversed()).toReversed();
-  return { p: [...L, ...R.slice(1)], anker: L.length - 1, oor1: n + 11, oor2: L.length + R.length - n - 13 };
+  const o = n + 15; return { p: [...L, ...R.slice(1)], anker: L.length - 1, oor1: o, oor2: L.length + R.length - 2 - o };
 };
 const vouw = (f) => {
   if (f < BVOUW) return rondAf(vouwBegin(glad(f / BVOUW)), 5);
-  const g = (f - BVOUW) / (1 - BVOUW); return rondAf(oren(meng(BEGINOOR[0], DA.lengte - 1, g), meng(0.2, 1.5, g), 0.1 * g, 0), 3 + 2 * (1 - g));
+  const g = (f - BVOUW) / (1 - BVOUW); return rondAf(oren(meng(BEGINOOR[0], DA.lengte - 1, g), meng(0.2, 1.5, g), 0.1 * g, 0, glad(klem(g * 2.5))), 3 + 2 * (1 - g));
 };
 
 // ---- tonsteek: a barrel on the rope, an enkele knoop over it that is opened round it, and a paalsteek above it ----
@@ -737,7 +780,10 @@ const tonPaal = (u, f = 1) => {
   const A = tonHelft(TON_OM, TON_HOOG); const links = [[-0.45 + TPX, 60, 0], ...TL, ...A.slice(1)]; const B = keerom(A); const [x, y, z] = B.at(-1);
   const heel = (s) => [[0, TON.y0 - 0.5, 0], ...B, ...(s > 0.02 ? [0.12, 0.35, 0.65, 0.88].map((q) => [meng(x, TP[TON_WEG][0], q) - s * sin(PI * q) ** 0.7, meng(y, TP[TON_WEG][1] - 1, q) + 0.5 * s * (q - 0.6), z * (1 - q)]) : [[-5.6, -3.4, 0.45]]), ...TP.slice(TON_WEG)];
   const vanaf = (s) => { const p = heel(s); return { sp: spoor(p), k: p.length - (TP.length - TON_WEG) }; };
-  const tip = ({ sp, k }) => meng(sp.bij(k) - 1.5, sp.lengte, u); const v = vanaf(slapVoor((s) => tip(vanaf(s)))); const t = tip(v); let p = Array.from({ length: 90 }, (_, i) => v.sp.op((t * i) / 89));
+  const tip = ({ sp, k }) => meng(sp.bij(k) - 1.5, sp.lengte, u); const v = vanaf(slapVoor((s) => tip(vanaf(s)))); const t = tip(v);
+  // a bit further than the tip: the rope that is over lies along its way too, and not straight on into what it has to go behind
+  const [e, e0] = [v.sp.op(v.sp.lengte), v.sp.op(v.sp.lengte - 0.5)]; const op1 = (l) => (l <= v.sp.lengte ? v.sp.op(l) : e.map((c, k) => c + ((c - e0[k]) / 0.5) * (l - v.sp.lengte)));
+  let p = Array.from({ length: 96 }, (_, i) => op1((t * i) / 89));
   if (f < 1) { const oud = spoor([[0, TON.y0 - 0.5, 0], ...B, ...wacht(TON_OM, TON_HOOG)]); p = p.map((q, i) => q.map((c, k) => meng(oud.op((TON_LANG * i) / 89)[k], c, f) - (k === 2 ? 3 * sin(PI * f) * (i / 89) : 0))); }
   return { p: [...links, ...p], anker: links.length, tip: links.length + 89 };
 };
@@ -759,22 +805,23 @@ export const KNOPEN = {
 
   'bunny-ears': {
     label: 'Bunny-ears leggen', voor: 190, na: 190, kader: [0, 0, 34, 19], strak: [2, 0, 30, 16.8],
+    kaders: [[0, 0, 34, 19], [0, 0, 34, 19], [0, 0, 34, 19], [1.5, -2.2, 38, 21.2], [1.5, -2.2, 38, 21.2], [1.5, 0, 34, 19], [2, 0, 30, 16.8]],
     begin: 'Neem het touw dubbel. Neem een extra lange bocht: je maakt er twee lussen van.',
     stappen: [
       { naam: 'Lus', tekst: 'Maak met het dubbele touw een lus over het staande part.', ...bochtStap(BA, 52, BA.bij(BLUS)), beelden: 60 },
       { naam: 'Achter\u00adlangs', tekst: 'Sla de bocht achter het staande part langs.', ...bochtStap(BA, BA.bij(BLUS), BA.bij(BACHTER)), beelden: 45 },
-      { naam: 'Over de lus', tekst: 'Leg de lange bocht voor de lus.', ...bochtStap(BA, BA.bij(BACHTER), BA.lengte - 2.6), beelden: 60 },
-      { naam: 'Twee oren', tekst: 'Vouw de bocht dubbel en haal alleen het midden door de lus. Zo krijg je twee lussen: de oren. De rest van de bocht blijft voor de knoop.', recht: true, vorm: vouw, hand: ['oor1', 'oor2'], beelden: 110 },
-      { naam: 'Erover\u00adheen', tekst: 'Trek de rest van de bocht open. Haal hem over allebei de oren heen, tot achter de knoop.', recht: true, vorm: (f) => rondAf(oren(DA.lengte - 1, 1.5 + 3 * glad(klem((f - 0.75) / 0.25)), 0.1 + 0.3 * glad(klem((f - 0.75) / 0.25)), 4 * f), 3), hand: ['anker'], beelden: 130 },
+      { naam: 'Naar voren', tekst: 'Haal de lange bocht naar voren, over de lus, en laat hem onder de knoop hangen.', ...bochtStap(BA, BA.bij(BACHTER), BA.lengte - 2.6), beelden: 60 },
+      { naam: 'Twee oren', tekst: 'Vouw de bocht dubbel en haal alleen het midden door de lus. Zo krijg je twee lussen: de oren. De rest van de bocht blijft onder de knoop hangen.', recht: true, vorm: vouw, hand: ['oor1', 'oor2'], beelden: 110 },
+      { naam: 'Erover\u00adheen', tekst: 'Trek de rest van de bocht open. Haal hem over allebei de oren heen, tot achter de knoop.', recht: true, vorm: (f) => rondAf(oren(DA.lengte - 1, 1.5 + 3 * glad(klem((f - 0.75) / 0.25)), 0.1 + 0.3 * glad(klem((f - 0.75) / 0.25)), 4 * f, 1 - glad(klem((f - 0.7) / 0.3))), 3), hand: ['anker'], beelden: 130 },
       { naam: 'Trek aan', tekst: 'Trek de oren naar buiten, tot de rest van de bocht strak om hun hals ligt. Leg de strengen netjes naast elkaar en trek ook de andere kant aan.', trek: { rek: 0.08, pen: [[12.6, 2.7, 0.9, 0.6, 0.6], [12.6, -2.7, 0.9, 0.6, -0.6]] }, beelden: 70 },
     ],
   },
 
   bootsmanstoeltje: {
-    label: 'Bootsmanstoeltje leggen', eind: ['eind'], voor: 190, plank: PLANK, boven: 0.62, opzij: 0.42, kader: [2.5, 0.5, 30, 22], strak: [2.5, 2, 30, 22],
-    begin: 'Begin een eind van de kop van de plank.',
+    label: 'Bootsmanstoeltje leggen', eind: ['eind'], voor: 240, plank: PLANK, boven: 0.62, opzij: 0.42, kader: [4.5, 0.5, 30, 22], strak: [2.5, 2, 30, 22],
+    begin: 'Begin een eind van de kop van de plank. Houd het korte eind vast, aan de kant van het midden van de plank.',
     stappen: [
-      { naam: 'Drie slagen', tekst: 'Sla het touw drie keer om de plank, de slagen naast elkaar.', ...stukje(PLANKWEG, 2, PLANKWEG.length - 1), beelden: 210 },
+      { naam: 'Drie slagen', tekst: 'Leg het lange eind over de plank. Maak er dan twee keer een lus in en schuif die over de kop. Zo liggen er drie slagen naast elkaar, en je hoeft het lange eind nergens omheen te halen. Trek elke slag meteen strak.', houd: 'midden', recht: true, vorm: plankSlagen, hand: ['vast', 'hand'], beelden: 330 },
       { naam: 'Eerste over tweede', tekst: 'Leg de slag van het eind over de slag ernaast heen, tot tussen de andere twee.', houd: 'tip', recht: true, vorm: (f) => { const v = eersteOver(glad(f)); return { p: v.p.slice(0, -1), anker: v.p.length - 2, slag: v.slag }; }, hand: ['slag'], beelden: 80 },
       { naam: 'Over de kop', tekst: 'Til de slag op die nu het verst van de kop ligt. Haal hem over de andere twee en over de kop van de plank heen.', recht: true, vorm: (f) => tweedeOver(5 * f), hand: ['anker'], beelden: 150 },
       { naam: 'Om\u00adhoog', tekst: 'Breng beide einden omhoog.', recht: true, vorm: (f) => tweedeOver(5, Math.max(f, 0.001)), beelden: 120 },
@@ -1015,9 +1062,9 @@ export const KNOPEN = {
     label: 'Galeisteek leggen met een stok', eind: ['eind'], voor: 120, paal: { y: 0, z: 0, r: 1.2, top: -24 }, kader: [1, 0, 30, 25], strak: [1, 0, 26, 21.7],
     begin: 'Het touw loopt naar beneden, naar de last.',
     stappen: [
-      { naam: 'Lus', tekst: 'Leg een lus in het touw, alsof je een enkele knoop gaat leggen.', recht: true, houd: 'tip', vorm: (f) => galei(meng(0.05, 21.5 / 29, f), 0), beelden: 70 },
-      { naam: 'Over het touw', tekst: 'Leg de lus over het touw dat naar de last gaat. Het eind steek je er niet door.', recht: true, houd: 'tip', vorm: (f) => galei(meng(21.5 / 29, 1, f), 0), beelden: 40 },
-      { naam: 'Stok erdoor', tekst: 'Steek de stok over de zijkanten van de lus en onder het touw naar de last door.', recht: true, houd: 'tip', vorm: (f) => galei(1, glad(klem(f * 3))), stok: [-24, 24], beelden: 80 },
+      { naam: 'Lus', tekst: 'Leg een lus in het touw. Het eind gaat achter het touw langs.', recht: true, houd: 'tip', vorm: (f) => tot(galei(0), meng(0.07, 1, f)), beelden: 90 },
+      { naam: 'Over het touw', tekst: 'Schuif de lus opzij, over het touw dat naar de last gaat. Dat touw loopt nu achter de lus.', houd: 'tip', vorm: (f) => tot(galei(f), 1), hand: [19], beelden: 60 },
+      { naam: 'Stok erdoor', tekst: 'Steek de stok over de zijkanten van de lus en onder het touw naar de last door.', recht: true, houd: 'tip', vorm: (f) => tot(galei(1, glad(klem(f * 3))), 1), stok: [-24, 24], beelden: 80 },
       { naam: 'Trek aan', tekst: 'Trek aan het touw naar de last. De lus klemt om de stok.', trek: { rek: 0.03 }, beelden: 45 },
     ],
   },
@@ -1143,20 +1190,20 @@ export const KNOPEN = {
     ],
   },
   'dubbele-achtknoop-terug': {
-    label: 'Dubbele achtknoop, teruggestoken', eind: ['eind'], voor: 190, kader: [0, 0, 32, 17], strak: [1, 0, 29, 15.4],
-    begin: 'Zo leg je hem om een paal of door een oog. Houd een lang eind over.',
+    label: 'Dubbele achtknoop, teruggestoken', eind: ['eind'], voor: 190, ring: DRING, palen: [{ p: [24.4, 0, 0], v: [0, 1, 0], r: 1.7 }], kader: [5, 0, 41, 21.8], strak: [6, 0, 37, 19.7],
+    begin: 'Zo maak je een touw vast aan een ring of een paal. Houd een lang eind over.',
     stappen: [
       { naam: 'Losse acht', tekst: 'Leg een losse achtknoop in het touw.', ...terugStap(50, DA.lengte), beelden: 80 },
-      { naam: 'Om de paal', tekst: 'Steek het eind om de paal of door het oog en kom weer terug.', ...terugStap(DA.lengte, DA.lengte + 13), beelden: 35 },
+      { naam: 'Door de ring', tekst: 'Steek het eind door de ring en kom weer terug.', ...terugStap(DA.lengte, DA.lengte + 13), beelden: 35 },
       { naam: 'Terug', tekst: 'Volg de acht precies terug, steeds vlak naast het eerste touw.', ...terugStap(DA.lengte + 13, EIND), beelden: 110 },
-      { naam: 'Trek aan', tekst: 'Leg de strengen netjes naast elkaar en trek aan.', trek: { pen: [[12.6, 0, 0.9]], rek: 0.02 }, beelden: 45 },
+      { naam: 'Trek aan', tekst: 'Leg de strengen netjes naast elkaar en trek aan.', trek: { rek: 0.02 }, beelden: 45 },
     ],
   },
   'dubbele-paalsteek': {
     label: 'Dubbele paalsteek leggen', voor: 140, na: 140, kader: [0.5, -2.5, 32, 30], strak: [0.5, -1.5, 26, 25],
     begin: 'Neem het touw dubbel. Je legt de knoop met de bocht.',
     stappen: [
-      { naam: 'Lusje', tekst: 'Leg met het dubbele touw een lusje, met het deel van de bocht bovenop.', ...bochtStap(DP, 56, DP.bij(19)), beelden: 70 },
+      { naam: 'Lusje', tekst: 'Leg met het dubbele touw een lusje, met het deel van de bocht bovenop.', ...overStap(DP, 56, DP.bij(19), 2.6), beelden: 70 },
       { naam: 'Erdoor', tekst: 'Laat een grote lus hangen en steek de bocht van onder door het lusje.', ...bochtStap(DP, DP.bij(19), DPV), beelden: 75 },
       { naam: 'Erover\u00adheen', tekst: 'Trek de bocht wijd open. Haal hem naar je toe omlaag, onder de twee grote lussen door, en achter alles weer omhoog.', recht: true, vorm: (f) => rondAf(over(f), 6 * tussenin(f, 0.2, 0.95)), hand: ['anker'], beelden: 130 },
       { naam: 'Trek aan', tekst: 'De bocht ligt nu om de twee staande parten. Trek aan.', trek: { pen: [[1, -8, 2.2]], rek: 0.03 }, beelden: 50 },

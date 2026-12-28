@@ -4,7 +4,7 @@
 // Lengths are in rope diameters, z towards you; a place on a rope is its distance from the working end.
 import {
   BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, DynamicDrawUsage, CircleGeometry, Group, Mesh, MeshBasicMaterial, OrthographicCamera, Path, Scene,
-  ShaderMaterial, SphereGeometry, Shape, ShapeGeometry, Vector3, WebGLRenderer,
+  ShaderMaterial, SphereGeometry, Shape, ShapeGeometry, TorusGeometry, Vector3, WebGLRenderer,
 } from 'three';
 
 const RING = 0.22;                  // distance between rings, in diameters
@@ -66,12 +66,14 @@ function buis(r, materiaal, van, tot, tip) {
     for (let i = 0; i < ringen; i++) slag.fill(terug(ring[i].s), i * ZIJ, (i + 1) * ZIJ);
     g.attributes.slag.needsUpdate = true;
   }
-  function zet(p) {
-    const q = ring.map((x) => p(x.s));
-    let u = null;                       // a direction across the rope, carried along it so the strands do not jump
+  /** `eind`: how far the rope goes now, for a rope that grows (`gelegd.beelden[].tot`); what comes after it lies in its tip. */
+  function zet(p, eind) {
+    if (eind !== undefined) { for (let i = 0; i < ringen; i++) langs.fill(Math.min(ring[i].s, eind), i * ZIJ, (i + 1) * ZIJ); g.attributes.langs.needsUpdate = true; }
+    const q = ring.map((x) => p(eind === undefined ? x.s : Math.min(x.s, eind)));
+    let u = null; let was = [1, 0, 0];  // a direction across the rope, carried along it so the strands do not jump
     for (let i = 0; i < ringen; i++) {
       const a = q[Math.max(2, Math.min(i, ringen - 3) - 1)]; const b = q[Math.min(ringen - 3, Math.max(i, 2) + 1)];
-      const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1; const t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l];
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1; const t = l < 1e-5 ? was : [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l]; was = t;
       if (!u) u = Math.abs(t[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
       const d = u[0] * t[0] + u[1] * t[1] + u[2] * t[2]; u = [u[0] - d * t[0], u[1] - d * t[1], u[2] - d * t[2]];
       const m = Math.hypot(u[0], u[1], u[2]) || 1; u = [u[0] / m, u[1] / m, u[2] / m];
@@ -153,6 +155,13 @@ export function knoopBeeld({ knoop, gelegd, kleuren = knoop.kleuren ?? ['a', 'b'
     const p = new Mesh(g, m); p.rotation.z = Math.PI / 2; p.position.set(knoop.paal.top === undefined ? 0 : knoop.paal.top - 60, knoop.paal.y, knoop.paal.z); wereld.add(p); if (knoop.paal.top !== undefined) kop.push([p, -60]);
   }
 
+  // the poles of a sjorring (../sjorren/sjorvormen.js): a point on the axis, its direction and how thick
+  for (const { p, v, r } of knoop.palen ?? []) {
+    const g = new CylinderGeometry(r, r, 120, 48, 1, true); for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1));
+    const m = mat('paal', { touw: 0, lijn: 0.07, kernNaam: 'paal' }); m.userData.straal = r; materialen.push(m);
+    const c = new Mesh(g, m); c.position.set(...p); c.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(...v)); wereld.add(c);
+  }
+
   // a cleat seen from above: the two horns along x, and its foot below them
   if (knoop.kikker) {
     const leeg = (g) => { for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1)); return g; };
@@ -161,15 +170,23 @@ export function knoopBeeld({ knoop, gelegd, kleuren = knoop.kleuren ?? ['a', 'b'
     const hoorn = new Mesh(leeg(new CylinderGeometry(1, 1, 16.4, 40, 1, true)), m); hoorn.rotation.z = Math.PI / 2; wereld.add(voet, hoorn);
     for (const x of [-8.2, 8.2]) { const b = new Mesh(leeg(new SphereGeometry(1, 32, 16)), m); b.position.x = x; wereld.add(b); }
   }
+  // a ring fixed to what is at its right
+  if (knoop.ring) {
+    const { x, R, r, kant } = knoop.ring; const leeg = (g) => { for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1)); return g; };
+    const m = mat('ring', { touw: 0, lijn: 0.12 }); m.userData.straal = r; materialen.push(m);
+    const v = new Mesh(leeg(new TorusGeometry(R, r, 32, 96)), m); v.position.x = x; v.rotation.x = kant;
+    const steel = new Mesh(leeg(new CylinderGeometry(r, r, 3, 32, 1, true)), m); steel.rotation.z = Math.PI / 2; steel.position.x = x + R + r * 0.6 + 1.5; wereld.add(v, steel);
+  }
   const leegte = (g) => { for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1)); return g; };
   const lichaam = (g, naam) => { const m = new MeshBasicMaterial(); m.userData.vlak = naam; materialen.push(m); const v = new Mesh(g, m); wereld.add(v); return v; };
   const ribben = (punten, r = 0.09) => { for (const [a, b] of punten) { const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const v = lichaam(new CylinderGeometry(r, r, l + r, 8), 'paal-rand'); v.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); v.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).divideScalar(l)); } };
-  // a barrel that stands up: its side, two hoops and the lid
+  // a barrel that stands up: its side, two hoops, the lid and the bottom
   if (knoop.ton) {
     const { r, y0, y1 } = knoop.ton; const m = mat('paal', { touw: 0, lijn: 0.03, kernNaam: 'paal' }); m.userData.straal = r; materialen.push(m);
     const w = new Mesh(leegte(new CylinderGeometry(r, r, y1 - y0, 64, 1, true)), m); w.position.y = (y0 + y1) / 2; wereld.add(w);
-    const rond = (naam, r0, y) => { const v = lichaam(new CircleGeometry(r0, 64), naam); v.rotation.x = -Math.PI / 2; v.position.y = y; };
+    const rond = (naam, r0, y, kant = 1) => { const v = lichaam(new CircleGeometry(r0, 64), naam); v.rotation.x = (-kant * Math.PI) / 2; v.position.y = y; };
     rond('paal-rand', r, y1); rond('paal-kop', r - 0.13, y1 + 0.03); rond('paal-rand', r - 0.45, y1 + 0.05); rond('paal-kop', r - 0.54, y1 + 0.07);
+    rond('paal-rand', r, y0, -1); rond('paal', r - 0.24, y0 - 0.02, -1);      // the bottom, when you turn it to look from below
     for (const y of [y0 + 0.02, y0 + (y1 - y0) * 0.2]) { const v = lichaam(new CylinderGeometry(r + 0.03, r + 0.03, 0.13, 64, 1, true), 'paal-rand'); v.position.y = y; }
   }
   // a plank along x
@@ -244,7 +261,8 @@ export function knoopBeeld({ knoop, gelegd, kleuren = knoop.kleuren ?? ['a', 'b'
     const [gA, gB] = [i, i + 1].map((j) => gelegd.groei?.[Math.min(j, gelegd.groei.length - 1)]);
     buizen.forEach((b, t) => {
       b.mesh.visible = !beelden[i].weg?.[t]; if (!b.mesh.visible) return;
-      b.zet((c) => op(beelden[i], beelden[i + 1], f, t, c)); if (gB) b.draaiTerug(terugVan(gA[t], gB[t], f));
+      const [eA, eB] = [beelden[i].tot?.[t], beelden[i + 1].tot?.[t]]; const eind = eA === undefined ? undefined : eA + f * (eB - eA); if (eind !== undefined) b.mesh.material.uniforms.tot.value = eind;
+      b.zet((c) => op(beelden[i], beelden[i + 1], f, t, c), eind); if (gB) b.draaiTerug(terugVan(gA[t], gB[t], f));
     });
     if (knoop.vingers) {
       const [a, b] = [beelden[i].vingers, beelden[i + 1].vingers]; const m = (k) => a[k] + f * (b[k] - a[k]); const uit = m('uit');
@@ -263,13 +281,15 @@ export function knoopBeeld({ knoop, gelegd, kleuren = knoop.kleuren ?? ['a', 'b'
     const st = grens.findIndex((g) => w < g); const [v0, v1] = [st > 0 ? grens[st - 1] : 0, grens[st] ?? eind]; const zicht = st < 0 ? 0 : Math.min(1, (w - v0) / 4, (v1 - w) / 4);
     grepen.forEach((g, k) => {
       g.visible = Boolean(B[k]) && zicht > 0; if (!g.visible) return;
-      const a = A[k] ?? B[k]; const [px, py, pz] = a.map((v, c) => v + f * (B[k][c] - v)); g.position.set(knoop.staand ? -py : px, knoop.staand ? px : py, knoop.staand || knoop.strengen ? pz : 0); g.quaternion.copy(camera.quaternion);
+      const a = A[k] ?? B[k]; const [px, py, pz] = a.map((v, c) => v + f * (B[k][c] - v)); g.position.set(knoop.staand ? -py : px, knoop.staand ? px : py, knoop.staand || knoop.strengen || knoop.palen || knoop.plank || knoop.ton ? pz : 0);
       for (const c of g.children) c.material.opacity = zicht * c.material.userData.dekking;
     });
     const px = el.height / hoog; for (const m of materialen) if (m.uniforms) m.uniforms.straal.value = px * m.userData.straal;
     camera.top = h; camera.bottom = -h; camera.right = h * verhouding; camera.left = -h * verhouding;
-    const [a, b] = [kijk[0] + (knoop.opzij ?? 0), kijk[1] + (knoop.boven ?? 0)];
-    camera.position.set(x + Math.sin(a) * Math.cos(b), y + Math.sin(b), Math.cos(a) * Math.cos(b)); camera.lookAt(x, y, 0);
+    // `blikken`: from where you look at the start and after every step, in place of `opzij` and `boven`
+    const m2 = Math.min(1, deel * 2.5); const blik = knoop.blikken ? [0, 1].map((k) => { const [u, v] = [knoop.blikken[bij][k], knoop.blikken[bij + 1][k]]; return u + m2 * m2 * (3 - 2 * m2) * (v - u); }) : [knoop.opzij ?? 0, knoop.boven ?? 0];
+    const [a, b] = [kijk[0] + blik[0], kijk[1] + blik[1]];
+    camera.position.set(x + Math.sin(a) * Math.cos(b), y + Math.sin(b), Math.cos(a) * Math.cos(b)); camera.lookAt(x, y, 0); for (const g of grepen) g.quaternion.copy(camera.quaternion);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   }

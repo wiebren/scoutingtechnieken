@@ -280,6 +280,13 @@ export function knoop(def) {
   return svg(def.w, def.h, def.titel, knoopBinnen(def));
 }
 
+/** A finished sjorring (./sjorstanden.js, made from the animation) with its poles: the layers of rope between them. */
+export function sjorBinnen({ palen, lagen, dik }, labels = []) {
+  let uit = ''; const touw = (laag) => (laag.length ? knoopBinnen({ alles: true, strengen: laag.map((st) => ({ begin: 'staand', eind: 'staand', ...st, soort: 'a', dik, streng: true })) }) : '');
+  lagen.forEach((laag, i) => { uit += touw(laag); if (palen[i]) uit += knoopBinnen({ strengen: [{ ...palen[i], soort: 'paal', effen: true }] }); });
+  return uit + knoopBinnen({ strengen: [], labels });
+}
+
 /** The runs of a strand behind a pole (z < 0) and in front of it, split where z passes 0. */
 /** The drawings made from an animation have a real height everywhere: every short piece that lies over some other piece,
  *  also where two ropes only touch side by side. Drawn again from low to high they cover each other as they should. */
@@ -322,7 +329,7 @@ export function stukTouw(punten, soort = 'a', dik = 11, { begin, eind, dicht } =
 }
 
 /** Rope in the look of the knots along a curve, without crossings. */
-const touwStuk = (punten, dik = 11, soort = 'a', { begin, eind, ...rest } = {}) => { const st = { soort, dik, begin, eind, streng: true, ...rest }; const q = bocht(punten); st.lengte = q.at(-1).s; st.q = q; return band(st, q, { begin: true, eind: true }); };
+export const touwStuk = (punten, dik = 11, soort = 'a', { begin, eind, ...rest } = {}) => { const st = { soort, dik, begin, eind, streng: true, ...rest }; const q = bocht(punten); st.lengte = q.at(-1).s; st.q = q; return band(st, q, { begin: true, eind: true }); };
 
 /** The three strands of a laid rope of thickness `dik` round the line (x, y(x)), from x1 to x2, right-hand laid (`om` -1:
  *  the other way), each with its yarns turned the other way. `open(x)`: how far the strands lie apart there (0: laid,
@@ -472,11 +479,11 @@ function kikker(slot, titel, labels = []) {
 
 /** A rope round something solid, in the pieces behind it (`laag(false)`) and in front of it (`laag(true)`): points with a
  *  fourth number 1 are out of sight. */
-function achterEnVoor(p, dik) {
+function achterEnVoor(p, dik, extra = {}) {
   const stukken = [];
   // what is behind goes on a little under what is in front
   p.forEach((q, i) => { const voor = !q[3]; const st = stukken.at(-1); if (st?.voor === voor) { st.p.push(q); return; } if (st && !st.voor) st.p.push(q, ...p.slice(i + 1, i + 3)); stukken.push({ voor, p: voor ? [q] : [...p.slice(Math.max(0, i - 3), i), q] }); });
-  return (voor) => knoopBinnen({ strengen: stukken.filter((st) => st.voor === voor && st.p.length > 1).map((st) => ({ p: st.p.map((q) => q.slice(0, 3)), dik, streng: true, begin: 'staand', eind: st === stukken.at(-1) ? 'eind' : 'staand' })), labels: [] });
+  return (voor) => knoopBinnen({ strengen: stukken.filter((st) => st.voor === voor && st.p.length > 1).map((st) => ({ p: st.p.map((q) => q.slice(0, 3)), dik, ...extra, streng: true, begin: 'staand', eind: st === stukken.at(-1) ? 'eind' : 'staand' })), labels: [] });
 }
 
 /** A pole across the drawing at height y. */
@@ -549,11 +556,6 @@ const TOPREEP = (() => {
   [39, 59, 81, 101, 121, 141, 163, 183].forEach((y, i) => eind.push([136, y, i % 2 ? -2 : 2], [136, y + 10, 0]));
   return [...hoofd, ...eind.slice(0, -1), [136, 204, 0]];
 })();
-const GALEI = [
-      [150, 234, 0], [150, 196, 0], [150, 172, -1], [150, 150, 0.5], [150, 116, 1], [150, 86, 0.5], [150, 62, -1], [151, 44, 0], [158, 26, 0], [172, 16, -0.5],
-      [188, 18, -1], [202, 30, 0], [208, 52, 0], [208, 90, -0.4], [208, 116, -1], [208, 140, -0.4], [204, 160, 0], [188, 172, 0.6], [150, 176, 1],
-      [112, 172, 0.6], [96, 160, 0], [92, 140, -0.4], [92, 116, -1], [93, 90, -0.4], [100, 74, 0], [118, 64, 0.6], [150, 62, 1], [170, 50, 1],
-      [186, 18, 1], [194, 4, 1]];
 // the vriendschapsknoop laid loose: from one end up, round the neck and to the other end
 const VRIEND = [
       [63, 309, 0], [63, 274, 0], [63, 248, -1], [62, 237, -1], [62, 217, 0], [61, 196, 1], [62, 179, 0], [64, 165, 1], [68, 146, 0], [76, 134, 0],
@@ -590,7 +592,7 @@ const TIMMER = (() => {
 
 /** Knots laid out loose, from one end to the other: for the drawings made with them, and for laying them step by step
  *  (../doe/touw/knoopvormen.js). */
-export const PADEN = { achtknoop: ACHT, paalsteek: PAALSTEEK, mastworp: MASTWORP, halveSteek: HALVE_STEEK, rondtorn: RONDTORN, timmer: TIMMER, vriend: VRIEND, kikker: [...KIKKER, ...KIKKER_SLOT], galei: GALEI, marl: MARL, topreep: TOPREEP, constrictor: CONSTRICTOR, werpanker: WERPANKER, scheerlijn: SCHEERLIJN, voorslag: VOORSLAG,
+export const PADEN = { achtknoop: ACHT, paalsteek: PAALSTEEK, mastworp: MASTWORP, halveSteek: HALVE_STEEK, rondtorn: RONDTORN, timmer: TIMMER, vriend: VRIEND, kikker: [...KIKKER, ...KIKKER_SLOT], marl: MARL, topreep: TOPREEP, constrictor: CONSTRICTOR, werpanker: WERPANKER, scheerlijn: SCHEERLIJN, voorslag: VOORSLAG,
   chirurg: [CHIRURG_A, CHIRURG_B], wijf: [WIJF_A, WIJF_B], visser: [VISSER, zet(VISSER, [-1, 0, 320, 0, -1, 172])],
   plat: [PLAT_LINKS, PLAT_RECHTS], vlinderVast: STANDEN.vlinderVast };
 
@@ -604,6 +606,13 @@ export const TEKENINGEN = {
       { p: STANDEN.mastworp, dik: 22, streng: true, begin: 'staand', eind: 'eind' },
     ],
     labels: [{ t: 'werkend eind', x: 236, y: 50, naar: [168, 34] }, { t: 'staand part', x: 246, y: 176, naar: [180, 196] }, { t: 'schuine slag', x: 62, y: 38, naar: [148, 88] }, { t: 'paal', x: 286, y: 62, naar: [286, 82] }],
+  },
+  // The same as two loops, pushed over the end of a standing pole; seen a little from above, as in the animation.
+  'touw-mastworp-lussen': () => {
+    const [mx, r, ry, y1] = [160, 25.5, 9.9, 59.5]; const laag = achterEnVoor(STANDEN['mastworp-lussen'], 17);
+    const paal1 = `<path d="M${mx - r} ${y1}A${r} ${ry} 0 0 0 ${mx + r} ${y1}V226H${mx - r}Z" class="tw-hout"/><ellipse cx="${mx}" cy="${y1}" rx="${r}" ry="${ry}" class="tw-hout-licht"/><ellipse cx="${mx}" cy="${y1}" rx="${r / 2}" ry="${ry / 2}" class="tw-hout-licht"/>`;
+    return svg(320, 214, 'Mastworp van twee lussen om een staande paal: de lussen zijn over de top geschoven, en het schuine stuk ligt over beide einden heen.',
+      `${laag(false)}${paal1}${laag(true)}${knoopBinnen({ strengen: [], labels: [{ t: 'twee lussen', x: 62, y: 84, naar: [122, 118] }, { t: 'schuin stuk', x: 256, y: 192, naar: [178, 157] }, { t: 'staande paal', x: 250, y: 40, naar: [184, 60] }] })}`);
   },
   // Halve steek: around the pole, then the end once around its own standing part and under itself (an overhand
   // knot around the standing part; Scoutpedia "Halve steek", ABOK #50).
@@ -642,7 +651,7 @@ export const TEKENINGEN = {
     w: 280, h: 270, titel: 'Dubbele paalsteek: een paalsteek met het touw dubbel. De bocht komt door het lusje omhoog en ligt om de twee staande parten heen; onder hangen twee lussen.',
     strengen: [{ p: STANDEN['dubbele-paalsteek'], dik: 11, streng: true }],
     labels: [{ t: 'twee staande parten', x: 156, y: 16, anker: 'start', naar: [140, 20] }, { t: 'bocht', x: 60, y: 50, naar: [116, 62] },
-      { t: 'lusje, dubbel', x: 70, y: 150, anker: 'end', naar: [96, 118] }, { t: 'twee lussen', x: 30, y: 250, naar: [110, 220] }],
+      { t: 'lusje, dubbel', x: 70, y: 150, anker: 'end', naar: [96, 118] }, { t: 'twee lussen', x: 42, y: 250, naar: [110, 220] }],
   },
   'touw-rondtorn': {
     w: 300, h: 250, titel: 'Rondtorn met twee halve steken: twee keer om de paal, en dan met twee halve steken om het eigen staande part.',
@@ -718,6 +727,14 @@ export const TEKENINGEN = {
     w: 368, h: 150, titel: 'Dubbele achtknoop: een achtknoop met het touw dubbel; de bocht aan het eind is de vaste lus.',
     strengen: [{ p: STANDEN['dubbele-achtknoop'], dik: 13, streng: true }],
     labels: [{ t: 'vaste lus', x: 336, y: 132, anker: 'end', naar: [310, 88] }, { t: 'twee strengen naast elkaar', x: 6, y: 138, anker: 'start', naar: [40, 86] }],
+  },
+  // laid with the end, through a fixed ring; the ring as in the animation: aslant, its middle at (280, 74)
+  'touw-dubbele-achtknoop-terug': {
+    w: 368, h: 150, titel: 'Teruggestoken dubbele achtknoop: het touw gaat door een vaste ring en volgt de acht precies terug. Het korte eind komt naast het staande part uit.',
+    strengen: [{ p: [[362, -10], [362, 160]], soort: 'paal', dik: 34, effen: true }, { p: [[319, 74, 0], [347, 74, 0]], soort: 'ring', dik: 13 },
+      { p: Array.from({ length: 40 }, (_, i) => { const a = (2 * Math.PI * i) / 40; return [280 + 40 * Math.cos(a), 74 - 28.3 * Math.sin(a), -28.3 * Math.sin(a)]; }), soort: 'ring', dik: 13, dicht: true },
+      { p: STANDEN['dubbele-achtknoop-terug'], dik: 10, streng: true, begin: 'staand', eind: 'eind' }],
+    labels: [{ t: 'vaste ring', x: 280, y: 138, naar: [280, 108] }, { t: 'eind', x: 34, y: 138, naar: [28, 82] }, { t: 'staand part', x: 6, y: 24, anker: 'start', naar: [20, 60] }],
   },
   'touw-bunny-ears': {
     w: 400, h: 190, titel: 'Bunny-ears: een achtknoop op de bocht met twee lussen, de oren. Wat van de bocht over is, loopt voor de knoop langs en ligt achter de hals van de oren.',
@@ -872,11 +889,13 @@ export const TEKENINGEN = {
   },
   // Natuurlijk of kunststof: a natural rope frays into fibres; a synthetic one can be melted shut.
   'touw-natuur-kunststof': () => {
-    const wijd = (x) => glad(tussen01((x - 176) / 50));
+    const wijd = (x) => glad(tussen01((x - 178) / 44));
     let uit = '';
+    // each strand opens to the side where it lies as the rope ends: 0 in front, 1 below, 2 above, at the back
+    const naar = [0, 19, -19];
     // the fibres first, the strands they come from on top
-    [-15, 2, 17].forEach((dy, k) => { for (let i = 0; i < 9; i++) { const v = i - 4; uit += `<path d="M222 ${r1(62 + dy + v * 1.3)}q${10 + (i % 3) * 3} ${r1(v * 0.6)} ${20 + ((i * 7 + k * 4) % 5) * 5} ${r1(v * 3.1 + dy * 0.35)}" class="tw-vezel"/>`; } });
-    uit += teken(strengenVan(-12, 226, 62, 32, { los: wijd, waar: (x, k) => [[-15, 2, 17][k], [0, 1, 0][k]] }));
+    naar.forEach((dy, k) => { for (let i = 0; i < 9; i++) { const v = i - 4; uit += `<path d="M222 ${r1(62 + dy + v * 1.3)}q${10 + (i % 3) * 3} ${r1(v * 0.6)} ${20 + ((i * 7 + k * 4) % 5) * 5} ${r1(v * 3.1 + dy * 0.35)}" class="tw-vezel"/>`; } });
+    uit += teken(strengenVan(-11, 226, 62, 32, { los: wijd, waar: (x, k) => [naar[k], [6, 0, -6][k]] }));
     uit += teken(strengenVan(-12, 214, 152, 32, { soort: 'b' }));
     uit += '<path d="M211 136.500C225 136 238 142 240 152C238 162 225 168 211 167.500C215 157 215 147 211 136.500Z" class="tw-smelt b"/><path d="M218 143C226 143.5 231 147 233 151" class="tw-smelt-glans"/>';
     uit += tekst(8, 28, 'natuurtouw: rafelt uit', { maat: 11, anker: 'start', klasse: 'stil' }) + tekst(8, 122, 'kunststof: smelt je dicht', { maat: 11, anker: 'start', klasse: 'stil' });
@@ -976,9 +995,9 @@ export const TEKENINGEN = {
   // bight of the end through the eye above those turns, to hang it by. The start of the rope hangs out at the bottom.
   'touw-opschieten': () => {
     const uit = bosBinnen() + label({ t: 'hier hang je hem aan op', x: 178, y: 20, anker: 'start', naar: [157, 22] }) + label({ t: 'bocht door de', x: 118, y: 52, anker: 'end' }) + label({ t: 'bovenkant', x: 118, y: 65, anker: 'end', naar: [146, 66] })
-      + label({ t: 'slagen om de bundel', x: 192, y: 96, anker: 'start', naar: [164, 100] }) + label({ t: 'lussen even groot', x: 206, y: 168, anker: 'start', naar: [190, 164] })
-      + label({ t: 'begin van het touw', x: 100, y: 206, anker: 'end', naar: [112, 204] });
-    return svg(320, 222, 'Touw opschieten: in lussen van dezelfde grootte, een paar slagen om de bundel, en een bocht van het eind door de bovenkant om hem aan op te hangen.', `<g class="tw">${uit}</g>`);
+      + label({ t: 'slagen om de bundel', x: 192, y: 96, anker: 'start', naar: [164, 100] }) + label({ t: 'lussen even groot', x: 104, y: 150, anker: 'end', naar: [129, 158] })
+      + label({ t: 'begin van het touw', x: 104, y: 206, anker: 'end', naar: [128, 210] });
+    return svg(320, 225, 'Touw opschieten: in lussen van dezelfde grootte, een paar slagen om de bundel, en een bocht van het eind door de bovenkant om hem aan op te hangen.', `<g class="tw">${uit}</g>`);
   },
   // Vrachtrijdersteek: the line comes down from the load, with a vlinderknoop in it whose loop hangs down to the
   // anchor below. The end goes on down round the anchor, back up behind the bottom of the loop and through it, and
@@ -1047,43 +1066,44 @@ export const TEKENINGEN = {
         { t: 'haring', x: 162, y: 248, anker: 'start' }],
     });
   },
-  // Bootsmanstoeltje (§2.3.18). 1: the hitch round the plank, pulled tight, from the animation; 2: one at each end of
-  // the plank, each tied with a paalsteek (the knot part of touw-paalsteek, small), and you sit between them.
+  // Bootsmanstoeltje (§2.3.18), both from the animation. 1: the hitch round the plank, pulled tight, close by; 2: the whole
+  // seat from the front: the same hitch at each end, each tied above it with a paalsteek, and you sit between them.
   'touw-bootsmanstoeltje': () => {
-    const ps = PAALSTEEK;
-    const uit = ps.findIndex(([x, y]) => x === 200 && y === 128);   // where the loop leaves the knot, on the right
-    const terug = ps.findIndex(([x, y]) => x === 96 && y === 172);  // where it comes back into it, on the left
-    const plank = (x1, x2, y, [dx, dy] = [26, 22], dik = 12) => `<path d="M${x1} ${y}L${x2} ${y}L${x2 + dx} ${y - dy}L${x1 + dx} ${y - dy}Z" class="tw-hout-licht"/>`
-      + `<path d="M${x1} ${y}L${x2} ${y}L${x2} ${y + dik}L${x1} ${y + dik}Z" class="tw-hout"/><path d="M${x2} ${y}L${x2 + dx} ${y - dy}L${x2 + dx} ${y - dy + dik}L${x2} ${y + dik}Z" class="tw-hout"/>`;
-    // the hitch, from the animation: seen from above and a little from the end of the plank (boven 0.62, opzij 0.42)
-    const [cb, sb, ca, sa] = [Math.cos(0.62), Math.sin(0.62), Math.cos(0.42), Math.sin(0.42)];
-    const hoek = (x, y, z) => `${r1(112 + 7 * (x * ca - z * sa))} ${r1(128 - 7 * (y * cb - (x * sa + z * ca) * sb))}`;
-    const vlak = (klasse, ...p) => `<path d="M${p.map((q) => hoek(...q)).join('L')}Z" class="${klasse}"/>`;
-    const hout = vlak('tw-hout', [-19, -0.9, 3], [9, -0.9, 3], [9, 0.9, 3], [-19, 0.9, 3]) + vlak('tw-hout', [9, -0.9, 3], [9, -0.9, -3], [9, 0.9, -3], [9, 0.9, 3])
-      + vlak('tw-hout-licht', [-19, 0.9, 3], [9, 0.9, 3], [9, 0.9, -3], [-19, 0.9, -3]);
-    const laag = achterEnVoor(STANDEN.bootsmanstoeltje, 7);
-    const steek = `<svg width="200" height="200" viewBox="0 0 200 200">${laag(false)}${hout}${laag(true)}</svg>${tekst(4, 14, 'naar de paalsteek', { maat: 10, anker: 'start' })}${tekst(100, 196, '1 de steek om de plank', { maat: 11, klasse: 'stil' })}`;
-    // the seat
-    const x0 = (x) => r1(0.16 * 200 + x - 10);   // where the loop of the small paalsteek leaves the knot: a hitch at each end, you sit on the plank between the ropes
-    let vier = stukTouw([[64, 126], [x0(44), 51]], 'a', 4) + stukTouw([[164, 126], [x0(144), 51]], 'a', 4);   // behind: the back legs
-    vier += plank(20, 176, 136, [12, 10], 9);
-    for (const x of [44, 144]) {
-      const mini = (pts) => zet(pts, [0.16, 0, x - 10, 0, 0.16, 30]);
-      vier += stukTouw([[x - 2, 145], [x + 1, 136], [x + 10, 127]], 'a', 4) + stukTouw([[x + 5, 145], [x + 8, 136], [x + 17, 127]], 'a', 4)
-        + knoopBinnen({ strengen: [{ p: [[x + 9, 0, 0], ...mini(ps.slice(0, uit + 1))], dik: 3.5, begin: 'staand' },
-          { p: [[x - 4, 145, 0], [x - 2, 120, 0], ...mini(ps.slice(terug))], dik: 3.5, eind: 'eind' }] });
-    }
-    vier += `<circle cx="104" cy="84" r="7" class="vol"/><path d="M104 91V128M104 128L94 140L92 170M104 128L114 140L116 170M104 98L66 92M104 98L146 92" class="lijn dik"/>`;
-    vier = `<g transform="translate(200 0)"><g class="tw">${vier}</g>${tekst(100, 196, '2 aan beide kanten, jij ertussen', { maat: 11, klasse: 'stil' })}</g>`;
-    return svg(400, 204, 'Bootsmanstoeltje. 1: de steek om de plank. Twee slagen liggen naast elkaar over de plank, de derde klemt ze langs beide randen vast. Beide einden gaan omhoog naar een paalsteek. 2: er zit een steek aan elk eind van de plank; je zit ertussen en houdt de touwen vast.', steek + vier);
+    // a plank between x1 and x2, seen from above by `boven` and from the right by `opzij`; m: how large, (cx, cy): its middle
+    const plank = ([x1, x2], { boven, opzij, m, cx, cy }) => {
+      const [cb, sb, ca, sa] = [Math.cos(boven), Math.sin(boven), Math.cos(opzij), Math.sin(opzij)];
+      const hoek = ([x, y, z]) => `${r1(cx + m * (x * ca - z * sa))} ${r1(cy - m * (y * cb - (x * sa + z * ca) * sb))}`;
+      const vlak = (klasse, ...p) => `<path d="M${p.map(hoek).join('L')}Z" class="${klasse}"/>`; const [y, z] = [0.9, 3];
+      return vlak('tw-hout', [x1, -y, z], [x2, -y, z], [x2, y, z], [x1, y, z]) + (opzij ? vlak('tw-hout', [x2, -y, z], [x2, -y, -z], [x2, y, -z], [x2, y, z]) : '')
+        + vlak('tw-hout-licht', [x1, y, z], [x2, y, z], [x2, y, -z], [x1, y, -z]);
+    };
+    const laag = achterEnVoor([...STANDEN.bootsmanstoeltje, [124.6, -10, 20]], 7);       // up and out of the picture
+    const steek = `<svg width="200" height="228" viewBox="0 0 200 228">${laag(false)}${plank([-19, 9], { boven: 0.62, opzij: 0.42, m: 7, cx: 112, cy: 178 })}${laag(true)}</svg>${tekst(4, 14, 'naar de paalsteek', { maat: 10, anker: 'start' })}${tekst(100, 246, '1 de steek om de plank', { maat: 11, klasse: 'stil' })}`;
+    // one rope of the seat, `s` 1 at the right and -1 at the left: down through the paalsteek, round the plank and up again
+    const [W, Y] = [32, 160]; const ps = STANDEN.paalsteek.map(([x, y, z]) => [(x - 140) * 0.34 + 17, (y - 60) * 0.34 + 109, z]);
+    const onder = STANDEN['bootsmanstoeltje-voor'].filter(([, y]) => y > 154).map(([x, y, ...rest]) => [x, y + Y - 170, ...rest]);
+    const touwen = [1, -1].map((s) => achterEnVoor([[ps[0][0], -8, 0.1], ...ps.slice(0, 37), ...onder, ...ps.slice(81, -4)].map(([x, y, ...rest]) => [r1(100 + s * (W + x)), r1(y), ...rest]), 4, { fijn: true }));
+    // you: every part with a dark edge, like the rope; the arms and hands lie over the ropes
+    const deel = (d, dik, k) => ['rand', ''].map((r) => `<path d="${d}" style="fill:none;stroke:${r ? `var(--tw-${k}-rand)` : k === 'ring' ? 'var(--stil)' : `var(--tw-${k})`};stroke-width:${r ? dik : dik - 2.6};stroke-linecap:round;stroke-linejoin:round"/>`).join('');
+    const vorm = (d, k) => `<path d="${d}" style="fill:var(--tw-${k});stroke:var(--tw-${k}-rand);stroke-width:1.3;stroke-linejoin:round"/>`;
+    const beide = (doe) => [1, -1].map((s) => doe((x) => 100 + s * x)).join('');
+    const benen = beide((x) => deel(`M${x(19)} 175L${x(18)} 212`, 15, 'ring') + vorm(`M${x(10)} 211H${x(26)}Q${x(31)} 221 ${x(24)} 222H${x(12)}Q${x(8)} 221 ${x(10)} 211Z`, 'ring'));
+    const schoot = beide((x) => deel(`M${x(13)} 152L${x(19)} 173`, 26, 'ring'));
+    const romp = deel('M100 34V50', 13, 'hand') + vorm('M91 44Q100 52 109 44L126 49Q133 52 132 62L126 104L127 143Q100 150 73 143L74 104L68 62Q67 52 74 49Z', 'b');
+    const hoofd = `<ellipse cx="100" cy="24" rx="12.5" ry="15" style="fill:var(--tw-hand);stroke:var(--tw-hand-rand);stroke-width:1.3"/>${vorm('M87 25Q84 6 100 6Q116 6 113 25Q110 16 104 15Q95 18 90 16Q88 19 87 25Z', 'paal')}`
+      + '<path d="M95.5 25V27M104.5 25V27M95 32Q100 36 105 32" style="fill:none;stroke:var(--tw-hand-rand);stroke-width:1.5;stroke-linecap:round"/>';
+    const armen = beide((x) => deel(`M${x(28)} 57L${x(48)} 87L${x(43)} 66`, 12, 'hand') + deel(`M${x(28)} 57L${x(38)} 72`, 15, 'b') + deel(`M${x(39)} 61H${x(45)}`, 9, 'hand'));
+    const stoel = `<g transform="translate(204 0)">${touwen.map((t) => t(false)).join('')}${plank([-W / 4 - 9, W / 4 + 9], { boven: 0.5, opzij: 0, m: 4, cx: 100, cy: Y })}${benen}${schoot}${romp}${hoofd}${touwen.map((t) => t(true)).join('')}${armen}`
+      + `<path d="M159 121L166 119" class="lijn"/>${tekst(168, 122, 'paalsteek', { maat: 10, anker: 'start' })}${tekst(100, 246, '2 aan beide kanten, jij ertussen', { maat: 11, klasse: 'stil' })}</g>`;
+    return svg(420, 252, 'Bootsmanstoeltje. 1: de steek om de plank. Twee slagen liggen naast elkaar over de plank, de derde klemt ze langs beide randen vast. Beide einden gaan omhoog naar een paalsteek. 2: het hele stoeltje van voren. Om elk eind van de plank zit een steek, met een paalsteek net boven je heup. Je zit op de plank, precies tussen de twee touwen, en houdt ze vast.', steek + stoel);
   },
   // Galeisteek (marlinespike hitch, §2.3.19): a loop in the rope, laid over the standing part; the rod goes
-  // over the sides of the loop and under the standing part. The end comes out over the top. It holds only while the
+  // over the sides of the loop and under the standing part. The end comes out behind the loop, at the top. It holds only while the
   // pull is on the standing part.
   'touw-galeisteek': {
     w: 300, h: 236, titel: 'Galeisteek: een lus in het touw met een stok erdoor. De stok ligt over de zijkanten van de lus en onder het touw dat naar de last gaat.',
     strengen: [{ ...paal(110, -10, 310, 26.4), effen: true }, { p: STANDEN.galeisteek, dik: 11, streng: true, begin: 'staand', eind: 'eind' }],
-    labels: [{ t: 'stok', x: 286, y: 88, anker: 'end' }, { t: 'naar de last', x: 166, y: 226, anker: 'start' }, { t: 'eind', x: 216, y: 18, anker: 'start' }],
+    labels: [{ t: 'stok', x: 286, y: 88, anker: 'end' }, { t: 'naar de last', x: 166, y: 226, anker: 'start' }, { t: 'eind', x: 180, y: 18, anker: 'start' }],
   },
   // Leeuwerikskop (cow hitch, lark's head, §2.9.4), from the side of the bight: the bight lies across the front of
   // the stick, its two legs go up over the stick, down behind it and come out under it, through the bight.

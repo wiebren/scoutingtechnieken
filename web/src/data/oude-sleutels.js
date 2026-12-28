@@ -145,6 +145,9 @@ export const OUDE_SLEUTELS = {
   'veilig-gezond-3-verbanden': 'verbanden', // Een vingerverband, een drukverband en een snelverband aanleggen.
   'veilig-gezond-3-rautekgreep': 'verplaatsen', // Iemand in nood verplaatsen met de Rautekgreep.
   'veilig-gezond-3-stabiele-zijligging': 'stabiele-zijligging', // Iemand in de stabiele zijligging leggen.
+  // 2026-12-28: the blad Plattingen became three; the kroonplatting got a second way to make it, so that one starts without a tick
+  'zeilmakerstakeling': 'genaaide-takeling', // the same blad under its other name
+  'plattingen': ['boerenplatting', 'bootsmansplatting'],
 };
 
 /** The keys a stored tick stands for now: the map followed to the end; a key that is not in it stays as it is. */

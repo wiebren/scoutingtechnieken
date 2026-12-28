@@ -3,10 +3,11 @@
 import { r1, svg, tekst } from './basis.js';
 import STAND from './plattingstanden.js';
 
-/** A stand as strands of a drawing: `dik` the rope, the middle at [cx, cy]; `op`: lying down instead of standing up. */
-const strengen = (stand, { dik, cx, cy, soorten, op, ...rest }) => stand.map((p, i) => ({
+/** A stand as strands of a drawing: `dik` the rope, the middle at [cx, cy]; `op`: lying down instead of standing up; `dun`: from this one on it is the
+ *  thread that holds the others together. */
+const strengen = (stand, { dik, cx, cy, soorten, op, dun = 9, ...rest }) => stand.map((p, i) => ({
   p: p.map(([x, y, z]) => (op ? [r1(cx - y * dik), r1(cy - x * dik), z] : [r1(cx + x * dik), r1(cy - y * dik), z])),
-  soort: soorten[i], dik: soorten[i] === 'garen' && op ? dik * 0.52 : dik, streng: true, dicht: soorten[i] === 'garen' && op, begin: 'staand', eind: 'staand', ...rest,
+  soort: soorten[i], dik: i >= dun ? dik * 0.52 : dik, streng: true, dicht: i >= dun, begin: 'staand', eind: 'staand', ...rest,
 }));
 
 /** @param binnen `knoopBinnen` of ./touw.js: a drawing without its <svg> */
@@ -15,13 +16,15 @@ export function plattingen(binnen) {
   const stok = (cx, dik, h) => ({ p: [[cx, -10, 0], [cx, h + 10, 0]], soort: 'paal', dik: 2.2 * dik });
   return {
     'touw-boerenplatting': () => teken(300, 120, 'Boerenplatting: drie strengen gevlochten. Om de beurt gaat de buitenste over de middelste heen.',
-      strengen(STAND.boerenplatting, { dik: 17, cx: 150, cy: 60, soorten: ['a', 'b', 'c', 'garen', 'garen'], op: true, eind: 'eind' })),
+      strengen(STAND.boerenplatting, { dik: 17, cx: 150, cy: 60, soorten: ['a', 'b', 'c', 'garen', 'garen'], op: true, dun: 3, eind: 'eind' })),
     'touw-bootsmansplatting': () => teken(300, 200, 'Bootsmansplatting: platte knopen onder elkaar om een stok. Het blauwe koord ligt steeds voor, het rode gaat steeds achter de stok langs.',
       [stok(150, 14.5, 200), ...strengen(STAND.bootsmansplatting, { dik: 14.5, cx: 150, cy: 88, soorten: ['b', 'c'] })]),
     'touw-spiraalplatting': () => teken(300, 200, 'Spiraalplatting: halve knopen onder elkaar om een stok, steeds van dezelfde kant gelegd. De randen draaien als een wenteltrap om de stok.',
       [stok(150, 14.5, 200), ...strengen(STAND.spiraalplatting, { dik: 14.5, cx: 150, cy: 88, soorten: ['b', 'c'] })]),
-    'touw-kroonplatting': () => teken(300, 200, 'Kroonplatting: kronen van vier strengen op elkaar. Elke streng ligt over de volgende en gaat onder de bocht van de vorige door.',
-      strengen(STAND.kroonplatting, { dik: 13.5, cx: 150, cy: 104, soorten: ['a', 'b', 'c', 'garen'], eind: 'eind' })),
+    'touw-kroonplatting': () => teken(300, 236, 'Gedraaide kroonplatting: kronen van vier strengen op elkaar, allemaal dezelfde kant op. De strengen draaien schuin omhoog. Elke streng ligt over de volgende en gaat onder de bocht van de vorige door.',
+      strengen(STAND.kroonplatting, { dik: 13.5, cx: 150, cy: 104, soorten: ['a', 'b', 'c', 'garen', 'garen', 'garen'], dun: 4, eind: 'eind' })),
+    'touw-kroonplatting-recht': () => teken(300, 226, 'Rechte kroonplatting: kronen van vier strengen op elkaar, om en om de ene en de andere kant op. De strengen lopen recht omhoog en de platting is vierkant.',
+      strengen(STAND['kroonplatting-recht'], { dik: 13.5, cx: 150, cy: 104, soorten: ['a', 'b', 'c', 'garen', 'garen', 'garen'], dun: 4, eind: 'eind' })),
     'touw-fluitkoord': () => fluitkoord(binnen),
   };
 }

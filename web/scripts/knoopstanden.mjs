@@ -11,6 +11,8 @@ const STANDEN = {
   achtknoop: { w: 300, h: 160, strak: 0.6, dik: 16, cx: 140, cy: 76, eind: ([x]) => x < 272 },
   paalsteek: { w: 250, h: 262, strak: 0.75, dik: 12, cx: 120, cy: 118 },
   mastworp: { w: 320, h: 214, strak: 0.85, dik: 22, cx: 160, cy: 107, eind: ([, y]) => y > 16 },
+  // seen a little from above, as a barrel is: with the top of the pole
+  'mastworp-lussen': { top: true, w: 320, h: 214, strak: 1, dik: 17, cx: 160, cy: 130, blik: { boven: 0.4 } },
   trompetsteek: { w: 320, h: 130, strak: 0.35, dik: 11, cx: 160, cy: 65 },
   'halve-steek': { w: 320, h: 196, strak: 0.7, dik: 15, cx: 200, cy: 88 },
   slipsteek: { w: 320, h: 230, strak: 0.62, dik: 14, cx: 190, cy: 142, eind: ([, y]) => y > 14 },
@@ -21,6 +23,7 @@ const STANDEN = {
   rondtorn: { w: 300, h: 250, strak: 0.75, dik: 12, cx: 140, cy: 118 },
   timmersteek: { w: 300, h: 220, strak: 0.7, dik: 13, cx: 146, cy: 100 },
   'dubbele-achtknoop': { w: 368, h: 150, strak: 0.72, dik: 13, cx: 166, cy: 74 },
+  'dubbele-achtknoop-terug': { w: 368, h: 150, strak: 0.72, dik: 10, cx: 116, cy: 74, eind: ([x]) => x > 12 },
   'dubbele-paalsteek': { w: 280, h: 270, strak: 0.75, dik: 11, cx: 135, cy: 122 },
   prusikknoop: { w: 280, h: 206, strak: 1, dik: 14, cx: 104, cy: 100 },
   'oudewijvenknoop': { w: 316, h: 160, strak: 0.85, dik: 16, cx: 158, cy: 92 },
@@ -44,7 +47,9 @@ const STANDEN = {
   werplijnknoop: { w: 320, h: 160, strak: 1, dik: 11, cx: 156, cy: 84 },
   apenvuist: { w: 300, h: 200, strak: 1, dik: 17, cx: 160, cy: 96 },
   'bunny-ears': { w: 400, h: 190, strak: 0.78, dik: 12.5, cx: 190, cy: 92 },
-  bootsmanstoeltje: { w: 200, h: 200, strak: 1, dik: 7, cx: 112, cy: 128 },
+  bootsmanstoeltje: { w: 200, h: 250, strak: 1, dik: 7, cx: 112, cy: 178 },
+  // the same hitch at the right end of the seat, from the front and a little above (`van`: the knot, `blik`: { boven, opzij })
+  'bootsmanstoeltje-voor': { van: 'bootsmanstoeltje', blik: { boven: 0.5, opzij: 0 }, w: 200, h: 250, strak: 1, dik: 4, cx: 0, cy: 170 },
   tonsteek: { w: 320, h: 290, strak: 1, dik: 9, cx: 142, cy: 128 },
   opschieten: { w: 320, h: 222, strak: 1, dik: 6, cx: 152, cy: 116, stap: 2 },
   vlinderknoop: { w: 316, h: 220, strak: 0.8, dik: 13, cx: 158, cy: 166 },
@@ -60,14 +65,14 @@ if (!alleen.length || alleen.includes('vlinderknoop')) {
   for (let i = 0; i < x.length; i += 6) if (Math.abs(x[i]) < 5.5) p.push([x[i], x[i + 1], x[i + 2]].map((v) => Math.round(v * 100) / 100));
   uit.vlinderVast = p;
 }
-for (const [naam, { w, h, strak, dik, cx, cy, eind, stap }] of Object.entries(STANDEN)) {
+for (const [naam, { w, h, strak, dik, cx, cy, eind, stap, van: bron = naam, blik, top }] of Object.entries(STANDEN)) {
   if (alleen.length && !alleen.includes(naam)) continue;
-  const werk = leg(KNOPEN[naam]); let r;
+  const knoop = KNOPEN[bron]; const werk = leg(knoop); let r;
   for (let n = werk.next(); ; n = werk.next()) { r = n.value; if (n.done) break; }
   const [van, tot] = stap === undefined ? r.grens.slice(-2) : [stap ? r.grens[stap - 1] : 0, r.grens[stap]]; const beeld = r.beelden[Math.round(van + (tot - van) * strak)];
-  const staand = KNOPEN[naam].staand;
+  const { staand } = knoop;
   // a knot round something solid is drawn as it is seen, from a little above; a fourth number 1: out of sight behind it
-  const { ton, plank, boven = 0, opzij = 0 } = KNOPEN[naam]; const [cb, sb, ca, sa] = [boven, boven, opzij, opzij].map((v, i) => (i % 2 ? Math.sin(v) : Math.cos(v)));
+  const { plank, boven = 0, opzij = 0 } = { ...knoop, ...blik }; const ton = top ? { r: knoop.paal.r, y0: -60, y1: knoop.paal.top } : knoop.ton; const [cb, sb, ca, sa] = [boven, boven, opzij, opzij].map((v, i) => (i % 2 ? Math.sin(v) : Math.cos(v)));
   const zienPlank = ([x, y, z]) => {
     // is the plank on the line from here to the eye?
     let [a, b] = [0.05, 1e9];
@@ -84,14 +89,14 @@ for (const [naam, { w, h, strak, dik, cx, cy, eind, stap }] of Object.entries(ST
   };
   const paden = beeld.x.map((x, t) => {
     const p = [];
-    if (ton || plank) for (let i = 0; i < x.length; i += 3) { const [a, b, c, v] = zien([x[i], x[i + 1], x[i + 2]]); const q = [cx + a * dik, cy - b * dik, c].map((w1) => Math.round(w1 * 10) / 10); if (q[0] > -dik && q[0] < w + dik && q[1] > -dik && q[1] < h + dik) p.push(v ? [...q, 1] : q); }
+    if (ton || plank) for (let i = 0; i < x.length; i += 3) { const [a, b, c, v] = zien(staand ? [-x[i + 1], x[i], x[i + 2]] : [x[i], x[i + 1], x[i + 2]]); const q = [cx + a * dik, cy - b * dik, c].map((w1) => Math.round(w1 * 10) / 10); if (q[0] > -dik && q[0] < w + dik && q[1] > -dik && q[1] < h + dik) p.push(v ? [...q, 1] : q); }
     else for (let i = 0; i < x.length; i += 6) {
       const [sx, sy] = staand ? [-x[i + 1], x[i]] : [x[i], x[i + 1]];
       const q = [cx + sx * dik, cy - sy * dik, x[i + 2]].map((v) => Math.round(v * 10) / 10);
       if (q[0] > -dik && q[0] < w + dik && q[1] > -dik && q[1] < h + dik) p.push(q);
     }
     // the standing part comes first; cut the end back to where it is in the picture
-    if (eind && KNOPEN[naam].eind?.[t]) while (!eind(p.at(-1))) p.pop();
+    if (eind && knoop.eind?.[t]) while (!eind(p.at(-1))) p.pop();
     return p;
   });
   uit[naam] = paden.length > 1 ? paden : paden[0];

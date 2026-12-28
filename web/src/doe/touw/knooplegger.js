@@ -59,9 +59,19 @@ function groeier(knoop, st, t, deel, vast, nul, nulLijn) {
  *   far the rope ended from where the hands meant it (diameters); `handen`: per shape the points where a hand holds the rope
  */
 /** Out of a solid thing: a barrel (`ton`: { r, y0, y1 }, upright) or a plank along x (`plank`: { x0, x1, y, z }, half
- *  its thickness and its width). A node inside goes to the nearest side. */
-function uitLijf({ ton, plank }) {
+ *  its thickness and its width) or a fixed ring (`ring`: { x, R, r, kant }, turned over round x). A node inside goes to
+ *  the nearest side. */
+function uitLijf({ ton, plank, ring }) {
   const m = 0.5;
+  if (ring) return (X, vast) => {
+    const [c, s] = [Math.cos(ring.kant), Math.sin(ring.kant)];
+    for (let i = 0; i < X.length; i += 3) {
+      const a = X[i] - ring.x; if (vast?.[i / 3] || Math.abs(a) > ring.R + ring.r + m) continue;
+      const b = X[i + 1] * c + X[i + 2] * s; const l = Math.hypot(a, b) || 1e-9; const q = [ring.x + (ring.R * a) / l, (ring.R * b * c) / l, (ring.R * b * s) / l];
+      const d = Math.hypot(X[i] - q[0], X[i + 1] - q[1], X[i + 2] - q[2]) || 1e-9; const k = (ring.r + m) / d; if (k <= 1) continue;
+      for (let j = 0; j < 3; j++) X[i + j] = q[j] + (X[i + j] - q[j]) * k;
+    }
+  };
   if (ton) return (X, vast) => {
     for (let i = 0; i < X.length; i += 3) {
       const y = X[i + 1]; if (vast?.[i / 3] || y <= ton.y0 - m || y >= ton.y1 + m) continue;
