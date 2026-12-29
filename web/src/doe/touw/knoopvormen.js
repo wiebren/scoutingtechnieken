@@ -4,6 +4,7 @@
 // the knot tight. What goes over what follows the drawings in ../../plaatjes/touw.js, where it has been checked.
 import { PADEN } from '../../plaatjes/touw.js';
 import { kromme } from './knoopsim.js';
+import { HAAKKNOPEN } from './haakvormen.js';
 import { PLATTINGEN } from './plattingvormen.js';
 
 const { PI, cos, sin } = Math;
@@ -790,6 +791,7 @@ const tonPaal = (u, f = 1) => {
 
 export const KNOPEN = {
   ...PLATTINGEN,
+  ...HAAKKNOPEN,
   tonsteek: {
     label: 'Tonsteek leggen', eind: ['eind'], voor: 130, ton: TON, boven: 0.36, kader: [1, -2, 40, 33], strak: [0, -1.5, 40, 33],
     begin: 'Leg het touw op de grond en zet de ton erop. Het korte eind steekt rechts uit.',

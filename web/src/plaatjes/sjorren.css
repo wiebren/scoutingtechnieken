@@ -74,3 +74,31 @@
 .plaatje .sj-hulp { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; }
 .plaatje .sj-last { fill: var(--zacht); stroke: var(--inkt); stroke-width: 1.4; }
 .plaatje .sj-nummer { fill: var(--paneel); stroke: var(--accent); stroke-width: 1.4; }
+
+/* the takels (./takels.js) */
+.plaatje .tk-rand { fill: var(--sj-touw-rand); }
+.plaatje .tk-naad { fill: none; stroke: var(--sj-touw-rand); opacity: 0.42; }
+.plaatje .tk-merk { fill: none; stroke: var(--blauw); }
+.plaatje .tk-staal-rand { fill: none; stroke: var(--sj-metaal-rand); stroke-linejoin: round; }
+.plaatje .tk-staal { fill: none; stroke: var(--sj-metaal); stroke-linejoin: round; }
+.plaatje .tk-staal-licht { fill: none; stroke: var(--sj-metaal-licht); stroke-linejoin: round; }
+.plaatje .tk-spoor { fill: none; stroke: var(--sj-hout-rand); stroke-width: 0.9; opacity: 0.55; }
+.plaatje .tk-gat { fill: var(--sj-hout); stroke: var(--sj-hout-rand); stroke-width: 0.9; }
+.plaatje .tk-kaart { fill: var(--paneel); stroke: var(--sj-hout-rand); stroke-width: 1; }
+.plaatje .tk-groef { fill: none; stroke: var(--sj-hout-rand); opacity: 0.55; }
+.plaatje .tk-groeflijn { fill: none; stroke: var(--sj-hout-rand); stroke-width: 3; }
+.plaatje .tk-doorsnee { fill: var(--sj-touw); stroke: var(--sj-touw-rand); stroke-width: 1.4; }
+.plaatje .tk-draad { stroke: var(--sj-metaal-rand); stroke-width: 1.1; }
+.plaatje .tk-oog { fill: var(--paneel); stroke: var(--sj-metaal-rand); stroke-width: 1; }
+.plaatje .tk-schakel { fill: none; stroke: var(--sj-metaal-rand); stroke-width: 1.7; }
+.plaatje .tk-stiksel { fill: none; stroke: var(--paneel); stroke-width: 1; opacity: 0.7; }
+.plaatje .tk-label { fill: var(--paneel); stroke: var(--sj-band-rand); stroke-width: 1.2; }
+.plaatje .tk-dof { opacity: 0.22; }
+.plaatje .tk-gekozen { filter: drop-shadow(0 0 2.5px var(--accent)) drop-shadow(0 0 1px var(--accent)); }
+.plaatje .tk-barst { fill: none; stroke: #2a1a0b; stroke-width: 2.4; stroke-linejoin: round; }
+.plaatje .tk-roest { fill: #a5572a; opacity: 0.75; }
+.plaatje .tk-ok { fill: var(--accent); }
+.plaatje .tk-niet { fill: var(--rood); }
+.plaatje .tk-merkje { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.plaatje .tk-gevaar { fill: var(--rood); opacity: 0.09; }
+.plaatje .tk-garen { --sj-touw: #efe9dc; --sj-touw-kern: #ffffff; --sj-touw-rand: #6b6456; }

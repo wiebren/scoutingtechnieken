@@ -80,7 +80,7 @@ export const buiging = (p, q, f, n = 120) => {
 export function* legDirect(knoop) {
   const { stappen } = knoop; const eerst = stappen[0].beeld(0); const STAP = knoop.fijn ?? 0.3;
   const maat = eerst.p.map((p, t) => { const l = knoop.lengtes?.[t] ?? lengte(p); const n = Math.max(6, Math.ceil(l / STAP) + 1); return { n, h: l / (n - 1) }; });
-  const maak = ({ p, weg }) => ({ x: p.map((q, t) => Float32Array.from(verdeel(q, maat[t].n).flat())), h: maat.map((m) => m.h), weg });
+  const maak = ({ p, weg, haak }) => ({ haak, x: p.map((q, t) => Float32Array.from(verdeel(q, maat[t].n).flat())), h: maat.map((m) => m.h), weg });
   const grens = []; stappen.forEach((s, i) => grens.push((grens[i - 1] ?? 0) + s.beelden));
   const uit = { beelden: [maak(eerst)], grens, nul: maat.map(() => 0), fout: stappen.map(() => 0), handen: [eerst.hand ?? []] }; yield uit;
   for (const s of stappen) for (let b = 1; b <= s.beelden; b++) { const r = s.beeld(b / s.beelden); uit.beelden.push(maak(r)); uit.handen.push(r.hand ?? []); yield uit; }

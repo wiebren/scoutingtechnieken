@@ -107,7 +107,8 @@ export default [
 
   { id: 'oprichten-takel', naam: 'Oprichten met een hulpbok of takel', ook: ['oprichten', 'hijsen', 'overeind zetten', 'killicksteek', 'hulpbok', 'hulpdriepoot'], en: 'raising, gin pole', groep: 'takels',
     bron: 'JNL-VP, AB 816, AB 14174, SN-IK19 (Pionierspecialist), TKN §2.1 (SGV-GS p. 45)',
-    plaatje: 'bw-oprichten',
+    plaatje: ['bw-oprichten', 'sj-killicksteek'],
+    doe: 'mast-oprichten',
     waarvoor: 'Een mast, poort of toren die je liggend hebt gebouwd veilig overeind krijgen.',
     uitleg: [
       'Hoe zwaarder en hoger het bouwwerk, hoe meer hulp je nodig hebt.',

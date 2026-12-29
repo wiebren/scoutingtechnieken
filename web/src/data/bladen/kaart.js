@@ -76,6 +76,12 @@ export default [
     naar: [{ blad: 'legenda' }, { blad: 'topografische-kaart' }, { blad: 'declinatie' }, { blad: 'soorten-kompassen' }] },
   { id: 'historische-kaart', naam: 'Historische kaart', ook: ['oude kaart', 'Bonnebladen', 'Bonnekaart', 'Topotijdreis', 'HisGIS', 'kadaster 1832'], en: 'historical map', groep: 'kaarten', ken: true,
     bron: 'Topotijdreis (Kadaster); DANS (Bonnebladen); HisGIS',
+    beelden: [
+      { beeld: 'historisch-1872-soester-duinen', titel: '1872', bij: 'De Soester Duinen op de nieuwste kaart die er in 1872 was. Bijna alles is stuifzand (zwarte stipjes en streepjes) of heide (rode stipjes). Zie je de weg die van boven naar beneden loopt? Die ligt er nu nog.' },
+      { beeld: 'historisch-1910-soester-duinen', titel: '1910', bij: 'Precies hetzelfde stuk op de kaart van 1910. Langs de weg ligt nu een groot bos (donkergroen). Linksboven loopt een spoorlijn.' },
+      { beeld: 'historisch-1950-soester-duinen', titel: '1950', bij: 'Op de kaart van 1950 is er nog veel meer bos, vol paden. Bovenaan zijn straten aangelegd. Van het zand (geel) is veel minder over.' },
+      { beeld: 'top25-soester-duinen', titel: 'Nu', bij: 'Hetzelfde stuk op de topografische kaart van nu. Bovenaan staat een hele wijk. De weg heet nu N413.' },
+    ],
     uitleg: [
       'Een oude kaart laat zien hoe een plek er vroeger uitzag. Waar nu bos staat, was misschien heide. Een beek liep anders, of een weg was er nog niet.',
       '- Op Topotijdreis van het Kadaster zie je de topografische kaarten van Nederland vanaf 1815. Met een schuif kies je het jaar, en je blijft op dezelfde plek.',

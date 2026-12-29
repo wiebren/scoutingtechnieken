@@ -2,9 +2,9 @@
 // nodes, drawn flat: a dark edge, one colour, a light stripe and the thin lines of the strands, in the colours of the
 // drawings (--tw-* in ../../plaatjes/touw.css). It is a real 3D tube, so what lies on top is on top, from any side.
 // Lengths are in rope diameters, z towards you; a place on a rope is its distance from the working end.
-import {
+import { DoubleSide,
   BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, DynamicDrawUsage, CircleGeometry, Group, Mesh, MeshBasicMaterial, OrthographicCamera, Path, Scene,
-  ShaderMaterial, SphereGeometry, Shape, ShapeGeometry, TorusGeometry, Vector3, WebGLRenderer,
+  ShaderMaterial, SphereGeometry, Shape, ShapeGeometry, TorusGeometry, Vector3, WebGLRenderer, CatmullRomCurve3, TubeGeometry,
 } from 'three';
 
 const RING = 0.22;                  // distance between rings, in diameters
@@ -44,7 +44,7 @@ const COS = Array.from({ length: ZIJ }, (_, j) => Math.cos((j / (ZIJ - 1)) * 2 *
 
 /** The tube of one rope from place `van` to `tot` along it (diameters); `zet(p)` lays it along p(place). A tip is
  *  rounded off; an end that is no tip lies out of view. */
-function buis(r, materiaal, van, tot, tip) {
+function buis(r, materiaal, van, tot, tip, anker = van) {
   const ringen = Math.ceil((tot - van) / RING) + 5; const n = ringen * ZIJ;
   const pos = new Float32Array(n * 3); const nor = new Float32Array(n * 3); const langs = new Float32Array(n); const hoek = new Float32Array(n); const slag = new Float32Array(n);
   // per ring: its place, how wide it is, and how far it sticks out past the end
@@ -53,6 +53,8 @@ function buis(r, materiaal, van, tot, tip) {
     const aan = i < 3 ? tip[0] : i > ringen - 4 ? tip[1] : false;
     return { s, wijd: e === 0 ? 0 : e === 1 ? (aan ? 0.75 : 1) : 1, uit: !aan ? 0 : (e === 0 ? 0.9 : e === 1 ? 0.6 : 0) * r * (i < 3 ? -1 : 1), bol: aan && e < 2 ? (i < 3 ? -1 : 1) * (e ? 0.7 : 1) : 0 };
   });
+  const eerst = Math.max(0, ring.findIndex((x) => x.s >= anker));   // from this ring on, both ways, the direction across is carried
+  const volgorde = [...Array.from({ length: ringen - eerst }, (_, i) => eerst + i), ...Array.from({ length: eerst }, (_, i) => eerst - 1 - i)];
   const index = [];
   for (let i = 0; i < ringen - 1; i++) for (let j = 0; j < ZIJ - 1; j++) {
     const a = i * ZIJ + j; index.push(a, a + 1, a + ZIJ, a + 1, a + ZIJ + 1, a + ZIJ);   // facing out
@@ -66,19 +68,22 @@ function buis(r, materiaal, van, tot, tip) {
     for (let i = 0; i < ringen; i++) slag.fill(terug(ring[i].s), i * ZIJ, (i + 1) * ZIJ);
     g.attributes.slag.needsUpdate = true;
   }
-  /** `eind`: how far the rope goes now, for a rope that grows (`gelegd.beelden[].tot`); what comes after it lies in its tip. */
-  function zet(p, eind) {
-    if (eind !== undefined) { for (let i = 0; i < ringen; i++) langs.fill(Math.min(ring[i].s, eind), i * ZIJ, (i + 1) * ZIJ); g.attributes.langs.needsUpdate = true; }
-    const q = ring.map((x) => p(eind === undefined ? x.s : Math.min(x.s, eind)));
-    let u = null; let was = [1, 0, 0];  // a direction across the rope, carried along it so the strands do not jump
-    for (let i = 0; i < ringen; i++) {
+  /** `eind`: how far the rope goes now, for a rope that grows (`gelegd.beelden[].tot`); what comes after it lies in its tip.
+   *  `begin`: the same at its start (`beelden[].van`). */
+  function zet(p, eind, begin = -Infinity) {
+    const plek = (s) => (eind === undefined ? s : Math.max(begin, Math.min(s, eind)));
+    if (eind !== undefined) { for (let i = 0; i < ringen; i++) langs.fill(plek(ring[i].s), i * ZIJ, (i + 1) * ZIJ); g.attributes.langs.needsUpdate = true; }
+    const q = ring.map((x) => p(plek(x.s)));
+    let u = null; let was = [1, 0, 0]; let thuis = null;  // a direction across the rope, carried along it so the strands do not jump
+    for (const i of volgorde) {
+      if (i === eerst - 1) [u, was] = thuis;
       const a = q[Math.max(2, Math.min(i, ringen - 3) - 1)]; const b = q[Math.min(ringen - 3, Math.max(i, 2) + 1)];
       const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1; const t = l < 1e-5 ? was : [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l]; was = t;
       if (!u) u = Math.abs(t[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
       const d = u[0] * t[0] + u[1] * t[1] + u[2] * t[2]; u = [u[0] - d * t[0], u[1] - d * t[1], u[2] - d * t[2]];
       const m = Math.hypot(u[0], u[1], u[2]) || 1; u = [u[0] / m, u[1] / m, u[2] / m];
       const w = [t[1] * u[2] - t[2] * u[1], t[2] * u[0] - t[0] * u[2], t[0] * u[1] - t[1] * u[0]];
-      const { wijd, uit, bol } = ring[i]; const vlak = Math.sqrt(1 - bol * bol);
+      thuis ??= [u, was]; const { wijd, uit, bol } = ring[i]; const vlak = Math.sqrt(1 - bol * bol);
       for (let j = 0; j < ZIJ; j++) {
         const c = COS[j]; const z = SIN[j]; const o = 3 * (i * ZIJ + j);
         for (let k = 0; k < 3; k++) {
@@ -140,7 +145,7 @@ export function knoopBeeld({ knoop, gelegd, kleuren = knoop.kleuren ?? ['a', 'b'
     // twine and a needle have no strands to see; the strands of a rope are twisted the other way than the rope itself
     const glad = knoop.strengen && ['garen', 'ring'].includes(kleuren[t]); const m = mat(kleuren[t], glad ? { touw: 0, lijn: 0.24, kernNaam: kleuren[t] === 'garen' ? 'garen' : 'ring-kern' } : {});
     if (knoop.strengen) m.uniforms.draai.value = -3.2; m.userData.straal = (knoop.r ?? [0.5])[t]; materialen.push(m); if (tip[0] && !knoop.kaal?.[t]) m.uniforms.van.value = van; if (tip[1] && !knoop.kaal?.[t]) m.uniforms.tot.value = tot;
-    const b = buis((knoop.r ?? [0.5])[t], m, van, tot, tip); wereld.add(b.mesh);
+    const b = buis((knoop.r ?? [0.5])[t], m, van, tot, tip, knoop.anker); wereld.add(b.mesh);
     return { ...b, van, tot, n, vastTip: tip[1] ? 1 : 0 };
   });
   const kop = [];      // what moves along with the end of the pole
@@ -155,13 +160,32 @@ export function knoopBeeld({ knoop, gelegd, kleuren = knoop.kleuren ?? ['a', 'b'
     const p = new Mesh(g, m); p.rotation.z = Math.PI / 2; p.position.set(knoop.paal.top === undefined ? 0 : knoop.paal.top - 60, knoop.paal.y, knoop.paal.z); wereld.add(p); if (knoop.paal.top !== undefined) kop.push([p, -60]);
   }
 
+  const lichaam = (g, naam) => { const m = new MeshBasicMaterial(); m.userData.vlak = naam; materialen.push(m); const v = new Mesh(g, m); wereld.add(v); return v; };
+  const ribben = (punten, r = 0.09) => { for (const [a, b] of punten) { const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const v = lichaam(new CylinderGeometry(r, r, l + r, 8), 'paal-rand'); v.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); v.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).divideScalar(l)); } };
+  /** The two ends of a pole or a stick of length `lang` along the y of `mesh`: a cut face with a ring in it. */
+  const koppen = (mesh, r, lang) => { for (const kant of [1, -1]) for (const [naam, r0, uit] of [['paal-rand', r, 0], ['paal-kop', r - 0.13, 0.03], ['paal-rand', r * 0.5, 0.05], ['paal-kop', r * 0.5 - 0.07, 0.07]]) {
+    const m = new MeshBasicMaterial(); m.userData.vlak = naam; materialen.push(m); const v = new Mesh(new CircleGeometry(r0, 40), m); v.rotation.x = (-kant * Math.PI) / 2; v.position.y = kant * (lang / 2 + uit); mesh.add(v);
+  } };
   // the poles of a sjorring (../sjorren/sjorvormen.js): a point on the axis, its direction and how thick
-  for (const { p, v, r } of knoop.palen ?? []) {
-    const g = new CylinderGeometry(r, r, 120, 48, 1, true); for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1));
+  for (const { p: m0, v, r, l = [-60, 60] } of knoop.palen ?? []) {
+    const p = m0.map((q, c) => q + ((l[0] + l[1]) / 2) * v[c]); const g = new CylinderGeometry(r, r, l[1] - l[0], 48, 1, true); for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1));
     const m = mat('paal', { touw: 0, lijn: 0.07, kernNaam: 'paal' }); m.userData.straal = r; materialen.push(m);
-    const c = new Mesh(g, m); c.position.set(...p); c.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(...v)); wereld.add(c);
+    const c = new Mesh(g, m); c.position.set(...p); c.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(...v)); wereld.add(c); koppen(c, r, l[1] - l[0]);
   }
 
+  // what moves along with a sjorring (../sjorren/dingen.js): a stick along x, or a wedge given by its eight corners
+  const dingen = (knoop.dingen ?? []).map(({ soort, r, l, hoeken }) => {
+    const groep = new Group(); wereld.add(groep);
+    if (soort === 'stok') {
+      const lang = l[1] - l[0]; const g = new CylinderGeometry(r, r, lang, 32, 1, true); for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1));
+      const m = mat('paal', { touw: 0, lijn: 0.16, kernNaam: 'paal' }); m.userData.straal = r; materialen.push(m); const c = new Mesh(g, m); c.rotation.z = -Math.PI / 2; c.position.x = (l[0] + l[1]) / 2; groep.add(c); koppen(c, r, lang);
+    } else {
+      const [t, p] = hoeken; const vlakken = [[...t], [...p], ...[0, 1, 2, 3].map((i) => [t[i], t[(i + 1) % 4], p[(i + 1) % 4], p[i]])];
+      const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(vlakken.flatMap(([a, b, c, d]) => [a, b, c, a, c, d]).flat()), 3)); const m = new MeshBasicMaterial({ side: DoubleSide }); m.userData.vlak = 'paal-kop'; materialen.push(m); groep.add(new Mesh(g, m));
+      const naast = wereld.children.length; ribben([0, 1, 2, 3].flatMap((i) => [[t[i], t[(i + 1) % 4]], [p[i], p[(i + 1) % 4]], [t[i], p[i]]])); for (const v of wereld.children.slice(naast)) groep.add(v);
+    }
+    return groep;
+  });
   // a cleat seen from above: the two horns along x, and its foot below them
   if (knoop.kikker) {
     const leeg = (g) => { for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1)); return g; };
@@ -177,9 +201,23 @@ export function knoopBeeld({ knoop, gelegd, kleuren = knoop.kleuren ?? ['a', 'b'
     const v = new Mesh(leeg(new TorusGeometry(R, r, 32, 96)), m); v.position.x = x; v.rotation.x = kant;
     const steel = new Mesh(leeg(new CylinderGeometry(r, r, 3, 32, 1, true)), m); steel.rotation.z = Math.PI / 2; steel.position.x = x + R + r * 0.6 + 1.5; wereld.add(v, steel);
   }
+  // the hook of a block (./haakvormen.js): a bent bar with a round point, and the kraag it turns in at the top
+  const haak = new Group(); wereld.add(haak);
+  if (knoop.haak) {
+    const { p, r, kraag: lang = 30 } = knoop.haak; const leeg = (g) => { for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1)); return g; };
+    const m = mat('ring', { touw: 0, lijn: 0.12 }); m.userData.straal = r; materialen.push(m); const lijn = new CatmullRomCurve3(p.map((q) => new Vector3(...q)));
+    const punt = new Mesh(leeg(new SphereGeometry(r, 32, 16)), m); punt.position.set(...p.at(-1)); haak.add(new Mesh(leeg(new TubeGeometry(lijn, 160, r, 32)), m), punt);
+    const k = mat('ring', { touw: 0, lijn: 0.08 }); k.userData.straal = r * 1.9; materialen.push(k); const kraag = new Mesh(leeg(new CylinderGeometry(r * 1.9, r * 1.9, lang, 40)), k); kraag.position.set(p[0][0], p[0][1] + lang / 2 - 1.8, 0); haak.add(kraag);
+  }
+  // a few turns of twine round two parts beside each other, that come on in step `stap`
+  let bindsel = null;
+  if (knoop.bindsel) {
+    const { x, y, z, b, slagen = 5 } = knoop.bindsel; const leeg = (g) => { for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1)); return g; }; const punten = [];
+    for (let i = 0; i <= slagen * 24; i++) { const a = (i / 12) * Math.PI; const c = Math.cos(a); punten.push(new Vector3(x + Math.sign(c) * b * Math.min(1, Math.abs(c) * 3) + 0.62 * c, y - i * (0.36 / 24), z + 0.62 * Math.sin(a))); }
+    const m = mat('garen', { touw: 0, lijn: 0.24, kernNaam: 'garen' }); m.userData.straal = 0.17; materialen.push(m); const g = leeg(new TubeGeometry(new CatmullRomCurve3(punten), slagen * 40, 0.17, 10)); const v = new Mesh(g, m); wereld.add(v);
+    bindsel = (w) => { const f = Math.min(1, Math.max(0, (w - grens[knoop.bindsel.stap - 2]) / (grens[knoop.bindsel.stap - 1] - grens[knoop.bindsel.stap - 2]))); v.visible = f > 0.01; g.setDrawRange(0, Math.floor(slagen * 40 * f) * 60); };
+  }
   const leegte = (g) => { for (const n of ['langs', 'hoek']) g.setAttribute(n, new BufferAttribute(new Float32Array(g.attributes.position.count), 1)); return g; };
-  const lichaam = (g, naam) => { const m = new MeshBasicMaterial(); m.userData.vlak = naam; materialen.push(m); const v = new Mesh(g, m); wereld.add(v); return v; };
-  const ribben = (punten, r = 0.09) => { for (const [a, b] of punten) { const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); const v = lichaam(new CylinderGeometry(r, r, l + r, 8), 'paal-rand'); v.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); v.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).divideScalar(l)); } };
   // a barrel that stands up: its side, two hoops, the lid and the bottom
   if (knoop.ton) {
     const { r, y0, y1 } = knoop.ton; const m = mat('paal', { touw: 0, lijn: 0.03, kernNaam: 'paal' }); m.userData.straal = r; materialen.push(m);
@@ -262,8 +300,12 @@ export function knoopBeeld({ knoop, gelegd, kleuren = knoop.kleuren ?? ['a', 'b'
     buizen.forEach((b, t) => {
       b.mesh.visible = !beelden[i].weg?.[t]; if (!b.mesh.visible) return;
       const [eA, eB] = [beelden[i].tot?.[t], beelden[i + 1].tot?.[t]]; const eind = eA === undefined ? undefined : eA + f * (eB - eA); if (eind !== undefined) b.mesh.material.uniforms.tot.value = eind;
-      b.zet((c) => op(beelden[i], beelden[i + 1], f, t, c), eind); if (gB) b.draaiTerug(terugVan(gA[t], gB[t], f));
+      const [vA, vB] = [beelden[i].van?.[t], beelden[i + 1].van?.[t]]; const begin = vA === undefined ? undefined : vA + f * (vB - vA); if (begin !== undefined && !knoop.doorloop) b.mesh.material.uniforms.van.value = begin;
+      b.zet((c) => op(beelden[i], beelden[i + 1], f, t, c), eind, begin); if (gB) b.draaiTerug(terugVan(gA[t], gB[t], f));
     });
+    dingen.forEach((g, k) => { const [a, b] = [beelden[i].dingen[k], beelden[i + 1].dingen[k]]; g.visible = !a.weg || !b.weg; g.position.set(...a.p.map((v, c) => v + f * (b.p[c] - v))); g.rotation.y = a.draai + f * (b.draai - a.draai); });
+    if (beelden[i].haak) { const [a, b] = [beelden[i].haak, beelden[i + 1].haak]; haak.position.set(a.x + f * (b.x - a.x), a.y + f * (b.y - a.y), 0); haak.rotation.z = a.draai + f * (b.draai - a.draai); }
+    bindsel?.(w);
     if (knoop.vingers) {
       const [a, b] = [beelden[i].vingers, beelden[i + 1].vingers]; const m = (k) => a[k] + f * (b[k] - a[k]); const uit = m('uit');
       vingers.rotation.set(m('draai'), m('kantel'), 0, 'YXZ'); vingers.position.set(-uit * Math.cos(m('kantel')), 0, uit * Math.sin(m('kantel'))); vingers.visible = uit < 39;

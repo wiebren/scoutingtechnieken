@@ -17,12 +17,15 @@ import { KEUZES, niveausVan } from '../src/data/niveaus.js';
 import { nuGeldig, OUDE_SLEUTELS } from '../src/data/oude-sleutels.js';
 import { PLAATJES } from '../src/plaatjes.js';
 import { UPDATES } from '../src/data/updates.js';
+import { DINGEN, TAKELS } from '../src/plaatjes/takels.js';
 
 const fouten = [];
 const fout = (waar, wat) => fouten.push(`${waar}: ${wat}`);
 const opmerkingen = [];
 
 const gezien = new Set();
+/** The pieces that are no knot, but do have ways a picture can choose (`stand` in `soorten`). */
+const STANDEN = { 'hijsmateriaal-bekijken': DINGEN, 'takel-jol': TAKELS };
 for (const b of BLADEN) {
   const waar = `blad ${b.id ?? '(zonder id)'}`;
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(b.id ?? '')) fout(waar, 'id moet uit kleine letters, cijfers en streepjes bestaan');
@@ -44,7 +47,7 @@ for (const b of BLADEN) {
     if (x.plaatje && !PLAATJES[x.plaatje]) fout(waar, `soort ${x.naam}: plaatje bestaat niet: ${x.plaatje}`);
     if (x.blad && !BLAD[x.blad]) fout(waar, `soort ${x.naam}: naar een blad dat er niet is: ${x.blad}`);
     if (x.blad === b.id) fout(waar, `soort ${x.naam} verwijst naar zichzelf`);
-    if (x.stand && ![DOE[b.doe]?.opties?.knoop].flat().some((k) => Array.isArray(k) && k[0] === x.stand)) fout(waar, `soort ${x.naam}: ${b.doe} heeft geen manier ${x.stand}`);
+    if (x.stand && ![DOE[b.doe]?.opties?.knoop].flat().some((k) => Array.isArray(k) && k[0] === x.stand) && !Object.hasOwn(STANDEN[b.doe] ?? {}, x.stand)) fout(waar, `soort ${x.naam}: ${b.doe} heeft geen manier ${x.stand}`);
   }
   if (b.ken !== undefined && b.ken !== true) fout(waar, 'ken is true (een blad over kennen: "Ik ken dit") of staat er niet');
   if (b.doe && !DOE[b.doe]) fout(waar, `doe bestaat niet: ${b.doe} (src/doe/index.js)`);
@@ -54,6 +57,12 @@ for (const b of BLADEN) {
   for (const veld of ['niveau', 'insigne', 'insignes', 'verzamelingen', 'klasse']) {
     if (veld in b) fout(waar, `"${veld}" hoort niet bij een blad: de insignelaag staat in src/data/insignes.js`);
   }
+}
+
+// every drawing must draw: a helper that went missing shows only then
+for (const [naam, teken] of Object.entries(PLAATJES)) {
+  if (typeof teken !== 'function') continue;
+  try { if (/NaN|undefined/.test(teken())) fout(`plaatje ${naam}`, 'er staat NaN of undefined in de tekening'); } catch (e) { fout(`plaatje ${naam}`, `tekent niet: ${e.message}`); }
 }
 
 for (const [id, x] of Object.entries(BEELDEN)) {

@@ -55,3 +55,27 @@ export function meet(p, { palen, h }) {
   }
   return { zelf, paal, knik };
 }
+
+// ---- pieces of a path ----
+export const R = 2.6; export const A = R + 0.5;   // a pole, and rope on it
+const plat = (t, b = 0.28) => glad(Math.min(t, 1 - t) / b);
+/** A mastworp from -60 to 780 degrees: a turn at a, slanting over the front to b (one rope further), and a turn there.
+ *  Both ends lie side by side under that slanting part, each from one side of it to the other: the first comes from
+ *  beyond b, the last goes off beyond a. */
+export const mastworp = (op, a, b, zin) => [
+  ...reeks(-60, 60, 14, (g, t) => op(zin * g, meng(2 * b - a, a, t))),
+  ...reeks(60, 300, 26, (g) => op(zin * g, a)).slice(1),
+  ...reeks(300, 420, 14, (g, t) => op(zin * g, meng(a, b, t), A + 0.95 * plat(t, 0.24))).slice(1),
+  ...reeks(420, 660, 26, (g) => op(zin * g, b)).slice(1),
+  ...reeks(660, 780, 14, (g, t) => op(zin * g, meng(b, 2 * a - b, t))).slice(1)];
+
+/** On a standing pole at x: 0 in front, 90 right. */
+export const opStaand = (x) => (g, y, r = A) => [x + r * sin(g * GR), y, r * cos(g * GR)];
+/** Round two poles together (at -c and c), by the length of the way: 0 in front in the middle, 90 right, 180 at the back. */
+export const opBeide = (c) => (g, y, r = A) => {
+  const boog = (Math.PI / 2) * r; const heel = 4 * (boog + c); let s = ((((g % 360) + 360) % 360) / 360) * heel; const kant = s > heel / 2 ? -1 : 1; if (kant < 0) s = heel - s;
+  if (s < c) return [kant * s, y, r]; if (s > c + 2 * boog) return [kant * (2 * c + 2 * boog - s), y, -r]; const h = (s - c) / r; return [kant * (c + r * sin(h)), y, r * cos(h)];
+};
+/** Straight on past the last point, bending down. */
+export const uiteinde = (l, n = 4) => { const [a, b] = l.slice(-2); const v = b.map((w, c) => w - a[c]); const d = hypot(...v); return [...l, ...reeks(1, n, n, (s) => [b[0] + (s * v[0]) / d, b[1] - 0.09 * s * s, b[2] + (s * v[2]) / d])]; };
+

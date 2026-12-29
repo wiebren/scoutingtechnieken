@@ -1,0 +1,20 @@
+/* the takel (./takel.js) */
+.tk, .tk-deel { display: flex; flex-direction: column; gap: 12px; }
+.tk-deel[hidden] { display: none; }
+.tk-beeld { position: relative; width: 100%; max-width: 460px; margin: 0 auto; }
+.tk-svg { display: block; width: 100%; }
+.tk-strook { position: absolute; top: 0; bottom: 0; width: 56px; margin-left: -28px; cursor: grab; touch-action: none; user-select: none; }
+.tk-strook:active { cursor: grabbing; }
+.tk-strook[hidden] { display: none; }
+.tk-tik [data-deel] { cursor: pointer; }
+.tk-svg.tk-klein { max-width: 300px; margin: 0 auto; }
+.tk-keur { display: block; width: 100%; max-width: 260px; margin: 0 auto; }
+.tk-meter { display: block; height: 10px; border-radius: 5px; background: var(--zacht); border: 1px solid var(--lijn-sterk); overflow: hidden; }
+.tk-kracht { display: block; height: 100%; background: var(--rood); }
+
+/* the sheave you look over (blokkeuren.js): it turns, or jams */
+.tk-draait { animation: tk-draai 3.2s linear infinite; }
+.tk-stroef { animation: tk-hapert 2.4s ease-in-out infinite; }
+@keyframes tk-draai { to { transform: rotate(360deg); } }
+@keyframes tk-hapert { 0%, 100% { transform: rotate(0); } 12%, 40% { transform: rotate(16deg); } 48%, 62% { transform: rotate(9deg); } 70%, 88% { transform: rotate(20deg); } }
+@media (prefers-reduced-motion: reduce) { .tk-draait, .tk-stroef { animation: none; } }

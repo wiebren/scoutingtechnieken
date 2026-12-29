@@ -281,9 +281,13 @@ export function knoop(def) {
 }
 
 /** A finished sjorring (./sjorstanden.js, made from the animation) with its poles: the layers of rope between them. */
-export function sjorBinnen({ palen, lagen, dik }, labels = []) {
-  let uit = ''; const touw = (laag) => (laag.length ? knoopBinnen({ alles: true, strengen: laag.map((st) => ({ begin: 'staand', eind: 'staand', ...st, soort: 'a', dik, streng: true })) }) : '');
-  lagen.forEach((laag, i) => { uit += touw(laag); if (palen[i]) uit += knoopBinnen({ strengen: [{ ...palen[i], soort: 'paal', effen: true }] }); });
+export function sjorBinnen({ palen, lagen, dik, vormen = [] }, labels = []) {
+  let uit = ''; const touw = (laag) => (laag.length ? knoopBinnen({ alles: true, strengen: laag.map((st) => ({ begin: 'staand', eind: 'staand', soort: 'a', ...st, dik, streng: true })) }) : '');
+  const kop = ({ x, y, rx, ry, hoek }) => [1, 0.5].map((m, i) => `<ellipse cx="${x}" cy="${y}" rx="${rx * m}" ry="${ry * m}" transform="rotate(${hoek} ${x} ${y})" class="${i ? 'tw-nerf' : 'tw-hout-licht'}"/>`).join('');
+  lagen.forEach((laag, i) => {
+    uit += vormen.filter((v) => v.laag === i).map((v) => `<path d="${v.d}" class="tw-hout-licht"/>`).join('') + touw(laag);
+    if (palen[i]) { const { kop: k, ...paal } = palen[i]; uit += knoopBinnen({ strengen: [{ ...paal, soort: 'paal', effen: true }] }) + (k ? kop(k) : ''); }
+  });
   return uit + knoopBinnen({ strengen: [], labels });
 }
 
@@ -857,10 +861,11 @@ export const TEKENINGEN = {
   'touw-afbranden': () => {
     // above: the strands still loose, close to the flame; below: melted into a smooth tip
     const wijd = (x) => glad(tussen01((x - 172) / 40));
-    let uit = teken(strengenVan(-12, 214, 52, 30, { soort: 'b', los: wijd, waar: (x, k) => [[-13, 1, 14][k], [0, 1, 0][k]] }));
-    for (const dy of [-13, 1, 14]) for (let i = -2; i <= 2; i++) uit += `<path d="M213 ${r1(52 + dy + i * 2.2)}q5 ${i * 0.6} ${10 + ((i + 5) % 3) * 3} ${i * 2.2}" class="tw-vezel b"/>`;
+    const naar = [0, 18, -18];       // each strand opens to the side where it lies: 0 in front, 1 below, 2 above, at the back
+    let uit = teken(strengenVan(-12, 214, 52, 30, { soort: 'b', los: wijd, waar: (x, k) => [naar[k], [6, 0, -6][k]] }));
+    for (const dy of naar) for (let i = -2; i <= 2; i++) uit += `<path d="M213 ${r1(52 + dy + i * 2.2)}q5 ${i * 0.6} ${10 + ((i + 5) % 3) * 3} ${i * 2.2}" class="tw-vezel b"/>`;
     uit += vlam(262, 92, 1.25);
-    uit += teken(strengenVan(-12, 200, 146, 30, { soort: 'b' }));
+    uit += teken(strengenVan(-11, 200, 146, 30, { soort: 'b' }));
     uit += '<path d="M197 131.5C210 131 222 137 224 146C222 155 210 161 197 160.5C201 151 201 141 197 131.5Z" class="tw-smelt b"/><path d="M204 137.500C211 138 216 141 218 145" class="tw-smelt-glans"/>';
     uit += tekst(8, 22, '1 kort bij de vlam: smelten, niet branden', { maat: 11, anker: 'start', klasse: 'stil' }) + tekst(8, 118, '2 een glad puntje', { maat: 11, anker: 'start', klasse: 'stil' });
     return svg(320, 176, 'Afbranden: houd het eind van kunststof touw kort bij een vlam. De vezels smelten samen tot een glad puntje.', `<g class="tw">${uit}</g>`);

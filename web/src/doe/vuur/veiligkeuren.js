@@ -72,21 +72,22 @@ const schud = (lijst) => {
   return l;
 };
 
-export default function materiaalKeuren() {
+/** Good, or reject? `dingen` as DINGEN above; `vraag(naam)`: what it asks. */
+export function keuring({ dingen, vraag: stel, goedKnop, afKnop = 'Afkeuren', slot, tekenDing = teken }) {
   let ronde = []; let nr = 0; let goed = 0;
 
   const teller = h('p.vk-uitleg.vk-stand');
   const plek = h('div.vg-plaatje');
   const vraag = h('p.vk-vraag', { 'aria-live': 'polite' });
   const melding = h('p.doe-melding', { 'aria-live': 'polite' });
-  const knopGoed = h('button.knop', { type: 'button', onclick: (e) => kies(true, e.currentTarget) }, 'Goed: bouwen');
-  const knopAf = h('button.knop', { type: 'button', onclick: (e) => kies(false, e.currentTarget) }, 'Afkeuren');
+  const knopGoed = h('button.knop', { type: 'button', onclick: (e) => kies(true, e.currentTarget) }, goedKnop);
+  const knopAf = h('button.knop', { type: 'button', onclick: (e) => kies(false, e.currentTarget) }, afKnop);
   const keuzes = h('div.vg-keuzes', knopGoed, knopAf);
   const verder = actie('Volgende', 'verder', () => volgende(), { hoofd: true, klein: true, hidden: true });
   const el = h('div.doe-vk', teller, plek, vraag, keuzes, acties(verder), melding);
 
   function begin() {
-    ronde = schud(DINGEN).slice(0, RONDE);
+    ronde = schud(dingen).slice(0, RONDE);
     nr = 0; goed = 0;
     keuzes.hidden = false;
     toon();
@@ -94,8 +95,8 @@ export default function materiaalKeuren() {
   function toon() {
     const [tekenen, naam, wat] = ronde[nr];
     teller.textContent = `${nr + 1} van ${ronde.length}`;
-    plek.innerHTML = teken(wat, tekenen());
-    vraag.textContent = `Uit het materiaalhok pak je ${naam}. Bouw je ermee, of keur je het af?`;
+    plek.innerHTML = tekenDing(wat, tekenen());
+    vraag.textContent = stel(naam);
     melding.textContent = ''; melding.classList.remove('fout');
     for (const k of [knopGoed, knopAf]) { k.disabled = false; k.classList.remove('goed', 'fout'); }
     verder.hidden = true;
@@ -121,10 +122,14 @@ export default function materiaalKeuren() {
     keuzes.hidden = true;
     vraag.textContent = `${goed} van de ${ronde.length} goed.`;
     melding.classList.remove('fout');
-    melding.textContent = goed === ronde.length ? 'Alles goed: jij mag de materiaalkeuring doen.' : 'Twijfel je bij het echte materiaal, dan keur je het af.';
+    melding.textContent = goed === ronde.length ? slot : 'Twijfel je bij het echte materiaal, dan keur je het af.';
     zetActie(verder, 'Nog een keer', 'opnieuw');
   }
 
   begin();
   return el;
+}
+
+export default function materiaalKeuren() {
+  return keuring({ dingen: DINGEN, vraag: (naam) => `Uit het materiaalhok pak je ${naam}. Bouw je ermee, of keur je het af?`, goedKnop: 'Goed: bouwen', slot: 'Alles goed: jij mag de materiaalkeuring doen.' });
 }

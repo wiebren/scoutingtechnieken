@@ -59,10 +59,24 @@ function groeier(knoop, st, t, deel, vast, nul, nulLijn) {
  *   far the rope ended from where the hands meant it (diameters); `handen`: per shape the points where a hand holds the rope
  */
 /** Out of a solid thing: a barrel (`ton`: { r, y0, y1 }, upright) or a plank along x (`plank`: { x0, x1, y, z }, half
- *  its thickness and its width) or a fixed ring (`ring`: { x, R, r, kant }, turned over round x). A node inside goes to
- *  the nearest side. */
-function uitLijf({ ton, plank, ring }) {
+ *  its thickness and its width) or a fixed ring (`ring`: { x, R, r, kant }, turned over round x), or a hook (`haak`: { p, r },
+ *  its middle line in the plane of the picture). A node inside goes to the nearest side. */
+function uitLijf({ ton, plank, ring, haak }) {
   const m = 0.5;
+  if (haak) return (X, vast) => {
+    // a bent bar: away from the nearest point of its middle line
+    const { p, r } = haak; const wijd = r + m;
+    for (let i = 0; i < X.length; i += 3) {
+      const [x, y, z] = [X[i], X[i + 1], X[i + 2]]; if (vast?.[i / 3] || Math.abs(z) >= wijd || Math.abs(x) > 6 || y < -5) continue;
+      let best = 1e9; let bx = 0; let by = 0;
+      for (let k = 1; k < p.length; k++) {
+        const [ax, ay] = p[k - 1]; const ux = p[k][0] - ax; const uy = p[k][1] - ay; const t = Math.min(1, Math.max(0, ((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy))); const [qx, qy] = [ax + t * ux, ay + t * uy]; const d = (x - qx) ** 2 + (y - qy) ** 2;
+        if (d < best) { best = d; bx = qx; by = qy; }
+      }
+      const d = Math.sqrt(best + z * z) || 1e-9; if (d >= wijd) continue;
+      const k = wijd / d; X[i] = bx + (x - bx) * k; X[i + 1] = by + (y - by) * k; X[i + 2] = z * k;
+    }
+  };
   if (ring) return (X, vast) => {
     const [c, s] = [Math.cos(ring.kant), Math.sin(ring.kant)];
     for (let i = 0; i < X.length; i += 3) {
@@ -133,6 +147,7 @@ export function* leg(knoop) {
 
   for (const st of stappen) {
     const n = st.beelden;
+    if (st.stil) { for (let b = 0; b < n; b++) beelden.push(beelden.at(-1)); fout.push(0); yield uit; continue; }      // the rope lies still: something else is done
     if (st.trek) { yield* strak(st, n); fout.push(0); continue; }
     // which place on each rope is held: the node nearest to the held point as the step begins
     const v0 = [st.vorm(0)].flat(); const vast = v0.map((v, t) => {

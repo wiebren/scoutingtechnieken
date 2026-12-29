@@ -243,7 +243,7 @@ export default [
       '- Leg de eerste slag over de tweede heen, zodat hij tussen de tweede en de derde komt te liggen.',
       '- Til de tweede slag op en haal hem over het eind van de plank heen.',
       '- Trek beide einden aan. De tweede slag klemt nu de andere twee langs beide randen van de plank vast.',
-      '- Knoop een flink stuk boven de plank het eind met een paalsteek om het staande part. Schuif hem zo dat de plank vlak hangt.',
+      '- Knoop het eind met een paalsteek om het staande part, zo hoog dat de knoop net boven je heup zit als je op de plank zit. Schuif hem zo dat de plank vlak hangt.',
       'Leg er een aan elk eind van de plank. Dan hangt de plank aan twee touwen en zit je ertussen.',
       'Vroeger zat je erop om aan de buitenkant van een schip te werken, of ging je ermee over een zweefbrug of omhoog met een hijslift.',
     ],

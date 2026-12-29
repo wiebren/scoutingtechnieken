@@ -38,7 +38,7 @@ export default [
     doe: 'kruissjorring-leggen',
     waarvoor: 'Twee palen die elkaar haaks kruisen, zoals een dwarsbalk aan een staande paal. De sjorring die je het meest gebruikt: in tafels, keukens, torens en ladders.',
     uitleg: [
-      '- Begin met een mastworp om de staande paal, net onder de dwarsbalk. In Nederland vaak een mastworp met voorslag. Draai het korte eind om het sjortouw heen, zodat het meegaat in de slagen. De slagen komen eromheen: de mastworp zit binnen in de sjorring.',
+      '- Begin met een mastworp om de staande paal, net onder de dwarsbalk. In Nederland vaak een mastworp met voorslag. Het korte eind laat je uitsteken: je sjort met het lange eind. Je mag het korte eind ook om het sjortouw heen draaien, dan gaat het mee in de slagen. De slagen komen eromheen: de mastworp zit binnen in de sjorring.',
       '- Sla het touw voor de dwarsbalk langs en achter de staande paal om. Dan weer voor de dwarsbalk langs, en achter de staande paal terug. Het touw loopt recht, nooit schuin.',
       '- Doe dat drie of vier keer. Op de dwarsbalk komt elke slag aan de binnenkant van de vorige, op de staande paal aan de buitenkant (andersom mag ook).',
       '- Woel drie of vier keer: sla het touw tussen de palen door, buiten om de slagen heen, en trek elke woelslag hard aan. Zo trek je de slagen samen.',
@@ -51,10 +51,11 @@ export default [
 
   { id: 'achtsjorring', naam: 'Achtsjorring', ook: ['achtvormige sjorring', 'driepootsjorring', 'schaarsjorring'], en: 'tripod lashing, figure-of-eight lashing', groep: 'sjorringen', bron: 'SW-AS, TKN §2.1',
     plaatje: 'sj-achtsjorring',
+    doe: 'achtsjorring-leggen',
     waarvoor: 'Drie palen aan elkaar voor een driepoot. Met twee palen maak je er een schaar of bok mee.',
     uitleg: [
       '- Leg de palen naast elkaar, de onderkanten gelijk. Een hulppaaltje eronder maakt ruimte om te sjorren.',
-      '- Begin met een mastworp om een van de buitenste palen. Draai het korte eind om het sjortouw heen.',
+      '- Begin met een mastworp om een van de buitenste palen. Het korte eind laat je uitsteken: je sjort met het lange eind. Je mag het ook om het sjortouw heen draaien.',
       '- Sla het touw afwisselend over en onder de palen door, zodat er achten ontstaan. Werk naar boven toe. Leg zes tot acht slagen.',
       '- Woel twee keer: tussen paal 1 en 2, en tussen paal 2 en 3. Begin aan de kant van je mastworp. Leg de woelslagen naast elkaar tot er geen ruimte meer is.',
       '- Eindig met een mastworp om de andere buitenste paal, niet om de paal waar je begon.',
@@ -65,13 +66,14 @@ export default [
 
   { id: 'vorksjorring', naam: 'Vorksjorring', ook: ['schaarsjorring'], groep: 'sjorringen', bron: 'SW-VS, VIS34 §67',
     plaatje: 'sj-vorksjorring',
+    doe: 'vorksjorring-leggen',
     waarvoor: 'Twee palen die een smalle V of een omgekeerde V vormen, zoals de top van een bok. Je sjort ze terwijl ze naast elkaar liggen, en zet ze daarna pas uit elkaar. De palen kunnen nog een beetje draaien, als een schaar.',
     uitleg: [
       '- Leg de twee palen naast elkaar, een klein stukje uit elkaar: een houten haring ertussen helpt.',
-      '- Begin met een mastworp met voorslag om één paal.',
+      '- Begin met een mastworp om één paal. Een mastworp met voorslag mag ook.',
       '- Leg zeven of acht slagen strak naast elkaar om beide palen. Trek elke slag goed aan.',
       '- Woel een paar keer tussen de palen door om de slagen heen.',
-      '- Eindig met een mastworp met voorslag om de andere paal, aan de andere kant van de slagen dan waar je begon.',
+      '- Eindig met een mastworp (met of zonder voorslag) om de andere paal, aan de andere kant van de slagen dan waar je begon.',
       'Zet de palen daarna uit elkaar, tot de V zo wijd is als je wilt: meestal minder dan 60 graden.',
     ],
     letOp: 'Staan de palen al schuin ten opzichte van elkaar voordat je gaat sjorren, gebruik dan geen vorksjorring maar een diagonaalsjorring, of een kruissjorring als ze bijna haaks staan. Er zijn meer manieren om hem te leggen. Je kunt ook beginnen met een mastworp om beide palen, met het midden van het touw, en eindigen met een platte knoop. Sommige groepen eindigen met twee halve steken.',
@@ -79,6 +81,7 @@ export default [
 
   { id: 'diagonaalsjorring', naam: 'Diagonaalsjorring', en: 'diagonal lashing', groep: 'sjorringen', bron: 'SW-DS, SGV technieken',
     plaatje: 'sj-diagonaalsjorring',
+    doe: 'diagonaalsjorring-leggen',
     waarvoor: 'Twee palen die elkaar schuin kruisen, zoals de schoren van een kruis in een toren. Ook als de palen uit elkaar willen veren: de eerste steek trekt ze naar elkaar toe.',
     uitleg: [
       '- Begin met een timmersteek om beide palen, schuin door de grootste hoeken. Trek hem aan tot de palen elkaar raken.',
@@ -90,13 +93,14 @@ export default [
     naar: [{ blad: 'timmersteek' }, { blad: 'kruissjorring' }, { blad: 'filipijnse-diagonaalsjorring' }, { blad: 'driehoek' }] },
 
   { id: 'steigersjorring', naam: 'Steigersjorring', ook: ['langssjorring', 'spalk'], groep: 'sjorringen', bron: 'SW-SS, VIS34 §68, SGV technieken',
-    plaatje: 'sj-steigersjorring',
+    plaatje: ['sj-steigersjorring', 'sj-steigersjorring-plekken'],
+    doe: 'steigersjorring-leggen',
     waarvoor: 'Twee palen in de lengte aan elkaar, om een langere paal te krijgen, zoals een hoge vlaggenmast.',
     uitleg: [
       'Leg de twee palen een flink stuk naast elkaar, zodat ze overlappen. Daar leg je altijd twee steigersjorringen, een bij elk eind van de overlap: één is nooit genoeg, hoe lang je hem ook maakt.',
       'Zo leg je er een:',
       '- Begin met een mastworp om beide palen, met het midden van het touw.',
-      '- Leg een slag om beide palen met het ene eind, dan een met het andere eind, zo dat die de vorige slag vastklemt. Ga zo om de beurt door, tot je zes tot acht slagen met elk eind hebt. Aan de achterkant liggen de slagen naast elkaar, aan de voorkant klemmen ze over elkaar heen.',
+      '- Leg een slag om beide palen met het ene eind, dan een met het andere eind, zo dat die de vorige slag vastklemt. Ga zo om de beurt door, tot je zes tot acht slagen hebt. Aan de achterkant liggen de slagen naast elkaar, aan de voorkant klemmen ze over elkaar heen.',
       '- Knoop de einden met een platte knoop aan de zijkant van een van de palen.',
       '- Sla aan beide kanten een wig tussen paal en touw, van boven naar beneden. De wiggen trekken alle slagen strak en kunnen er zo niet uit vallen.',
       'Je woelt hier niet: de wiggen doen dat werk.',
@@ -107,6 +111,7 @@ export default [
 
   { id: 'rondsjorring', naam: 'Rondsjorring', ook: ['parallelsjorring', 'hoofdsjorring'], en: 'round lashing', groep: 'sjorringen', bron: 'WP-L, VIS34 §68',
     plaatje: 'sj-rondsjorring',
+    doe: 'rondsjorring-leggen',
     waarvoor: 'Twee palen die naast elkaar liggen over een stuk lengte vastzetten, zonder spalk.',
     uitleg: [
       '- Begin met een steek om beide palen samen: een mastworp of een timmersteek.',
@@ -119,10 +124,11 @@ export default [
 
   { id: 'slingersjorring', naam: 'Slingersjorring', groep: 'sjorringen', bron: 'VIS34 §71',
     plaatje: 'sj-slingersjorring',
+    doe: 'slingersjorring-leggen',
     waarvoor: 'Twee palen die een eind uit elkaar staan aan elkaar vastmaken, zoals de piketten van een grondanker.',
     uitleg: [
       '- Begin met een timmersteek om de ene paal.',
-      '- Leg een paar slagen om beide palen samen, zodat er een smalle band touw van de ene naar de andere loopt.',
+      '- Ga recht naar de andere paal en leg een paar slagen om beide palen samen, zodat er een smalle band touw van de ene naar de andere loopt.',
       '- Slinger het touw dan om die band heen, als een spiraal: dat trekt de slagen bij elkaar en strak.',
       '- Maak het af met twee halve steken.',
       'Bij een rij piketten loopt de band meestal van de kop van de voorste naar de voet van de volgende. Is hij nog niet strak genoeg, draai hem dan aan met een stok, net als bij een woelsjorring.',
@@ -132,12 +138,15 @@ export default [
 
   { id: 'halve-kruissjorring', naam: 'Halve kruissjorring', ook: ['halve sjorring'], groep: 'sjorringen', bron: 'knoopenzo knots71 (Theo Slijkerman)',
     plaatje: 'sj-halve-kruissjorring',
+    doe: 'halve-kruissjorring-leggen',
     waarvoor: 'Een balk aan een staande paal hangen als je touw te kort is voor een hele kruissjorring.',
     uitleg: [
       'Een gewone kruissjorring houdt de balk op vier punten vast: in alle vier de hoeken tussen balk en paal. Een halve kruissjorring doet dat op twee punten, allebei boven de balk.',
       '- Begin met een mastworp om de paal, boven de balk.',
-      '- Sla het touw om de balk, links van de paal, dan achter de paal langs, en om de balk rechts van de paal. Zo hangt de balk in twee lussen.',
-      '- Doe dat drie keer, woel tussen de balk en de paal, en maak het af met een mastworp.',
+      '- Sla het touw links van de paal om de balk: erachter naar beneden en ervoor weer omhoog.',
+      '- Ga achter de paal langs naar rechts en sla het touw daar ook om de balk: ervoor naar beneden en erachter weer omhoog.',
+      '- Ga voor de paal langs terug naar links, net boven de balk. Dat is één slag. Zo hangt de balk in twee lussen.',
+      '- Leg drie slagen. Woel dan twee keer tussen de balk en de paal, en maak het af met een mastworp om de balk.',
       'Hij houdt alleen als de balk naar beneden trekt en aan de paal hangt. Duwt er iets van onderen tegen de balk, dan schuift hij.',
     ],
     letOp: 'Deze naam wordt op twee manieren gebruikt: voor de sjorring met twee verbindingspunten op dit blad, en soms voor een sjorring met maar één verbindingspunt (ook wel halve sjorring). Vraag je leiding welke jullie bedoelen.',
@@ -146,13 +155,14 @@ export default [
 
   { id: 'polypedestrasjorring', naam: 'Polypedestrasjorring', ook: ['klaverbladsjorring', 'veelpootsjorring'], groep: 'sjorringen', bron: 'SW-PP, SGV technieken',
     plaatje: 'sj-polypedestrasjorring',
+    doe: 'polypedestrasjorring-leggen',
     waarvoor: 'Vier of meer palen samen tot een veelpoot: een vierpoot, vijfpoot of meer. De naam betekent veel voeten.',
     uitleg: [
       '- Leg de palen naast elkaar met de onderkant gelijk, met stokjes ertussen voor ruimte. Van boven gezien vormen de koppen een vierkant (of een vijfhoek, enzovoort).',
       '- Leg een mastworp om één paal en zet hem vast met een platte knoop.',
       '- Ga één keer om elke paal heen. In het midden zie je nu een zuivere veelhoek: zie je die niet, dan zit je fout.',
       '- Ga zo drie keer rond. Om de eerste paal liggen dan drie slagen en de mastworp.',
-      '- Woel om elke paal apart: woel steeds van de paal naar het midden. Leg een extra slag om de volgende paal om daar weer te beginnen.',
+      '- Woel bij elke paal apart, elke keer drie keer. Werk steeds van de paal naar het midden. Leg een extra slag om de volgende paal om daar weer te beginnen.',
       '- De laatste woeling werk je van binnen naar buiten, zodat je eindigt bij een paal. Maak het af met een mastworp.',
       'Bedacht door de Ploeg Technieken van Scouts en Gidsen Vlaanderen.',
     ],
@@ -160,12 +170,13 @@ export default [
 
   { id: 'woelsjorring', naam: 'Woelsjorring', ook: ['tourniquetsjorring', 'woelhout'], groep: 'sjorringen', bron: 'VIS34 §70',
     plaatje: 'sj-woelsjorring',
+    doe: 'woelsjorring-leggen',
     waarvoor: 'Een vloer of brugdek vastklemmen op de ligger eronder, met een stok die het touw strak draait.',
     uitleg: [
       'Over de planken of dunne palen van de vloer leg je een paal in de lengte: de opsluitrib. De woelsjorring klemt die rib tegen de ligger, met de vloer ertussen.',
       '- Sla het touw twee keer om de ligger en de opsluitrib heen.',
       '- Knoop de einden onder de ligger aan elkaar met een platte knoop. Je hebt nu een lus.',
-      '- Steek een stok door de lus: het woelhout. Draai die rond, zodat de lus opdraait en korter wordt.',
+      '- Steek een stok door de lus: het woelhout. Draai die rond, zodat de lus opdraait en korter wordt, tot de stok strak tegen de rib zit.',
       '- Bind het woelhout vast met het eind van het touw of een los touwtje, zodat het niet terugdraait.',
       'Leg er zo een om de 25 tot 30 centimeter, of om de meter bij een lichte vloer.',
     ],
@@ -174,10 +185,12 @@ export default [
 
   { id: 'japanse-kruissjorring', naam: 'Japanse kruissjorring', ook: ['Japanse vierkante sjorring'], en: 'Japanese square lashing', groep: 'sjorringen', bron: 'SW-JK',
     plaatje: 'sj-japanse-kruissjorring',
+    doe: 'japanse-kruissjorring-leggen',
     waarvoor: 'Een snelle kruissjorring voor licht werk. Goed gelegd houdt hij net zo goed als een gewone kruissjorring.',
     uitleg: [
-      '- Leg het midden van het touw om de staande paal, onder de dwarsbalk.',
-      '- Neem beide einden samen en leg ermee de slagen, net als bij een kruissjorring: drie keer rond.',
+      '- Leg het midden van het touw achter de staande paal, onder de dwarsbalk.',
+      '- Haal één eind schuin over de balk naar de andere kant. Nu liggen beide einden naast elkaar.',
+      '- Leg met beide einden samen de slagen, net als bij een kruissjorring. Omdat het touw dubbel ligt, is twee keer rond genoeg.',
       '- Haal de einden weer uit elkaar. Woel met het ene eind linksom en tegelijk met het andere rechtsom tussen de palen door, en trek strak.',
       '- Knoop de einden aan elkaar met een platte knoop.',
     ],
@@ -185,6 +198,7 @@ export default [
 
   { id: 'filipijnse-diagonaalsjorring', naam: 'Filipijnse diagonaalsjorring', en: 'Filipino diagonal lashing', groep: 'sjorringen', bron: 'SW-FD',
     plaatje: 'sj-filipijnse-diagonaalsjorring',
+    doe: 'filipijnse-diagonaalsjorring-leggen',
     waarvoor: 'Een snelle diagonaalsjorring voor licht werk.',
     uitleg: [
       '- Leg het midden van het touw om beide palen en steek de einden door de lus. Trek daarmee de palen naar elkaar toe.',
@@ -196,6 +210,7 @@ export default [
 
   { id: 'woelen', naam: 'Woelen', ook: ['woeling', 'woelslag', 'woelslagen'], en: 'frapping', groep: 'sjorringen', bron: 'SW-KS, SW-AS, SGV technieken',
     plaatje: 'sj-woelen',
+    doe: 'woelen-leggen',
     uitleg: [
       'Woelen is: het touw tussen de palen door leggen, om de slagen heen. Het loopt dwars op die slagen. Zo knijp je de slagen samen en trek je ze strak. Daardoor zit een sjorring vast.',
       '- Leg eerst alle slagen. Pas daarna ga je woelen.',
@@ -208,6 +223,7 @@ export default [
   // Takels en katrollen
   { id: 'blok-onderdelen', naam: 'Onderdelen van een blok', ook: ['katrol', 'blok', 'schijf', 'hondsvot', 'nagel', 'wang', 'enkel blok', 'dubbelblok', 'tweeschijfsblok', 'drieschijfsblok'], en: 'block, pulley', groep: 'takels', bron: 'SW Katrol, WP-NL Katrol, zienenweten', ken: true,
     plaatje: 'sj-blok',
+    doe: 'blok-delen',
     uitleg: [
       'Een blok (of katrol) laat een touw om een hoek lopen zonder dat het schuurt. Met twee of meer blokken maak je een takel.',
       '- Schijf: het wiel waar het touw overheen loopt.',
@@ -223,7 +239,12 @@ export default [
     naar: [{ blad: 'katrol-inscheren' }, { blad: 'hijsmateriaal' }, { blad: 'katteklauw' }, { blad: 'haaksteek' }, { blad: 'strop' }] },
 
   { id: 'katrol-inscheren', naam: 'Enkele en dubbele jol inscheren', ook: ['enkele katrol', 'dubbele katrol', 'jol', 'wipper', 'inscheren', 'klaploper', 'takel'], en: 'single whip, gun tackle', groep: 'takels', bron: 'SW Katrol, WP-NL Katrol',
-    plaatje: 'sj-jol',
+    soorten: [
+      { naam: 'Enkele jol', plaatje: 'sj-enkele-jol', stand: 'enkel', bij: 'Eén vast blok. Je spaart geen kracht, maar je trekt omlaag.' },
+      { naam: 'Dubbele jol', plaatje: 'sj-dubbele-jol', stand: 'dubbel', bij: 'Twee blokken met één schijf. Je trekt de helft.' },
+      { naam: 'Klaploper', plaatje: 'sj-klaploper', stand: 'klaploper', bij: 'Eén los blok aan de last. Je trekt de helft, omhoog.' },
+    ],
+    doe: 'takel-jol',
     uitleg: [
       'Inscheren is: het touw door de blokken leiden. Hoeveel kracht je spaart, hangt af van de touwparten. Dat zijn de stukken touw die aan het onderste blok trekken, het blok dat beweegt.',
       '- Enkele jol: één blok, vast opgehangen, met het touw over de schijf. Je spaart geen kracht, maar je kunt omlaag trekken om iets omhoog te krijgen. 10 kilo last kost 10 kilo trekkracht.',
@@ -237,6 +258,7 @@ export default [
 
   { id: 'derdehandtakel', naam: 'Derdehandtakel', ook: ['derde hand', 'derde handje', 'drieloper', 'derdelast'], groep: 'takels', bron: 'SW Katrol, WP-NL Katrol',
     plaatje: 'sj-derdehand',
+    doe: 'takel-derdehand',
     uitleg: [
       'Een takel van een blok met twee schijven en een blok met één schijf. Drie touwparten dragen de last: je trekt een derde.',
       '- Hang het blok met twee schijven op: dat is het vaste blok.',
@@ -249,6 +271,7 @@ export default [
 
   { id: 'vierlopertakel', naam: 'Vierlopertakel', ook: ['vierloper'], groep: 'takels', bron: 'SW Katrol, WP-NL Katrol, SW Takel',
     plaatje: 'sj-vierloper',
+    doe: 'takel-vierloper',
     uitleg: [
       'Een takel van twee blokken met elk twee schijven. Vier touwparten dragen de last: je trekt een kwart.',
       '- Zet het hondsend vast aan het hondsvot van het bovenste, vaste blok.',
@@ -261,7 +284,7 @@ export default [
     naar: [{ blad: 'derdehandtakel' }, { blad: 'bouw-apenbrug' }, { blad: 'bouw-buikschuif' }, { blad: 'touw-spannen' }, { blad: 'hijsmateriaal' }] },
 
   { id: 'hijsmateriaal', naam: 'Hijsmateriaal', ook: ['handtakel', 'voetblok', 'klapblok', 'hondsvot', 'jijnblok', 'gijnblok', 'harpsluiting', 'D-sluiting', 'hijsband', 'sluiting', 'muizing'], en: 'rigging hardware', groep: 'takels', bron: 'SW Katrol, SW Touw opspannen, SW Treksterkte, WP-NL Sluiting, zienenweten, SN-VT',
-    plaatje: 'sj-hijsmateriaal',
+    doe: 'hijsmateriaal-bekijken',
     waarvoor: 'Touwen, blokken en ankers sterk en zonder schuren aan elkaar zetten als je iets zwaars hijst of een touw opspant, zoals bij een touwbrug.',
     uitleg: [
       'Als er veel kracht op komt, is touw alleen niet genoeg. Om een boom leg je liever een brede hijsband dan touw: die spaart de bast en scheelt touw. Met een sluiting zet je een band, een blok en het oog van een touw aan elkaar. Een klapblok of voetblok leidt het touw om een hoek, zodat het niet over hout of een tak schuurt.',
@@ -271,23 +294,25 @@ export default [
       '- Leg geen knoop in een hijsband, en leg hem niet over een scherpe rand.',
       '- Hangt een touw of strop in een open haak, zet de bek van de haak dan dicht met een muizing: een paar slagen dun touw van de rug van de haak naar de punt, gewoeld en afgeknoopt. Dan kan de haak niet losschieten.',
       '- Kijk alles voor gebruik na. Een kromme sluiting, een band met een snee of een blok met een kapotte schijf gebruik je niet.',
-      'Wat je tegenkomt:',
+      'Wat je tegenkomt, zie je hieronder. Tik een plaatje aan om het te bekijken.',
     ],
-    tabel: { kop: ['Wat', 'Wat is het', 'Waarvoor'], rijen: [
-      ['Handtakel', 'Een kant-en-klare takel die je met de hand bedient, vaak met een ketting.', 'Iets zwaars kort hijsen of spannen.'],
-      ['Klapblok', 'Een blok met één schijf waarvan een wang openklapt.', 'Het touw er halverwege in leggen, zonder het eind erdoor te halen.'],
-      ['Voetblok', 'Een blok onderaan, bij de voet van een mast of paal.', 'Het touw om de hoek leiden, zodat je langs de grond trekt.'],
-      ['Hondsvot', 'Het extra oog onderaan een blok.', 'Het vaste eind van de loper (het hondsend) vastzetten.'],
-      ['Jijnblok', 'Een zwaar blok met drie schijven (ook gijnblok).', 'Een takel voor heel zware lasten.'],
-      ['Harpsluiting', 'Een bolle, U-vormige beugel met een schroefpen.', 'Een band of meer touwen aan een oog of blok.'],
-      ['D-sluiting', 'Een rechte, smalle beugel met een schroefpen.', 'Twee dingen in één rechte lijn verbinden.'],
-      ['Hijsband', 'Een sterke, platte band van kunststof, als lus of met ogen.', 'Om een boom of paal leggen, als ankerpunt.'],
-    ] },
+    soorten: [
+      { naam: 'Handtakel', plaatje: 'hijs-handtakel', stand: 'handtakel', bij: 'Een kant-en-klare takel die je met de hand bedient, vaak met een ketting. Iets zwaars kort hijsen of spannen.' },
+      { naam: 'Klapblok', plaatje: 'hijs-klapblok', stand: 'klapblok', bij: 'Een blok met één schijf waarvan een wang openklapt. Het touw er halverwege in leggen, zonder het eind erdoor te halen.' },
+      { naam: 'Voetblok', plaatje: 'hijs-voetblok', stand: 'voetblok', bij: 'Een blok onderaan, bij de voet van een mast of paal. Het touw om de hoek leiden, zodat je langs de grond trekt.' },
+      { naam: 'Hondsvot', plaatje: 'hijs-hondsvot', stand: 'hondsvot', bij: 'Het extra oog onderaan een blok. Het vaste eind van de loper (het hondsend) vastzetten.' },
+      { naam: 'Jijnblok', plaatje: 'hijs-jijnblok', stand: 'jijnblok', bij: 'Een zwaar blok met drie schijven (ook gijnblok). Een takel voor heel zware lasten.' },
+      { naam: 'Harpsluiting', plaatje: 'hijs-harp', stand: 'harp', bij: 'Een bolle, U-vormige beugel met een schroefpen. Een band of meer touwen aan een oog of blok.' },
+      { naam: 'D-sluiting', plaatje: 'hijs-dsluiting', stand: 'dsluiting', bij: 'Een rechte, smalle beugel met een schroefpen. Twee dingen in één rechte lijn verbinden.' },
+      { naam: 'Hijsband', plaatje: 'hijs-hijsband', stand: 'hijsband', bij: 'Een sterke, platte band van kunststof, als lus of met ogen. Om een boom of paal leggen, als ankerpunt.' },
+      { naam: 'Muizing', plaatje: 'hijs-muizing', stand: 'muizing', bij: 'Een paar slagen dun touw om de bek van een haak. Zo kan een strop of touw er niet uit schieten.' },
+    ],
     letOp: 'Werk met hijsmateriaal alleen als je het geleerd hebt, en onder leiding. Er komen grote krachten op. Ga nooit onder een hangende last staan: schiet er iets los, dan valt hij op je.',
     naar: [{ blad: 'blok-onderdelen' }, { blad: 'veilige-belasting' }, { blad: 'boomanker' }, { blad: 'materiaalkeuring' }, { blad: 'katteklauw' }, { blad: 'haaksteek' }, { blad: 'strop' }] },
 
   { id: 'katteklauw', naam: 'Katteklauw', ook: ['Engelse kink'], en: 'cat’s paw', groep: 'takels', bron: 'VIA08 §2.5',
     plaatje: 'sj-katteklauw',
+    doe: 'leg-katteklauw',
     waarvoor: 'Een touw in het midden aan de haak van een blok hangen, zonder een eind te gebruiken. Je kunt aan één part trekken of aan beide.',
     uitleg: [
       '- Neem een bocht in het touw en leg die terug over de twee parten. Nu heb je twee lussen naast elkaar.',
@@ -299,7 +324,11 @@ export default [
     naar: [{ blad: 'haaksteek' }, { blad: 'hijsmateriaal' }, { blad: 'blok-onderdelen' }] },
 
   { id: 'haaksteek', naam: 'Haaksteek', ook: ['nekslag'], en: 'blackwall hitch', groep: 'takels', bron: 'VIA08 §2.5',
-    plaatje: 'sj-haaksteek',
+    soorten: [
+      { naam: 'Gewoon', plaatje: 'sj-haaksteek', stand: 'haaksteek', bij: 'Snel gelegd. Houdt alleen zolang er last aan hangt.' },
+      { naam: 'Steviger', plaatje: 'sj-haaksteek-kraag', stand: 'haaksteek-kraag', bij: 'Met een slag om de kraag en een bindsel.' },
+    ],
+    doe: 'leg-haaksteek',
     waarvoor: 'Snel een touw aan de haak van een blok vastmaken, als er de hele tijd last aan hangt.',
     uitleg: [
       'De gewone haaksteek:',
@@ -312,7 +341,11 @@ export default [
     naar: [{ blad: 'hijsmateriaal' }, { blad: 'rondtorn' }, { blad: 'werpankersteek' }, { blad: 'katteklauw' }, { blad: 'trompetsteek' }] },
 
   { id: 'strop', naam: 'Strop', ook: ['grommer', 'touwring'], en: 'sling, grommet', groep: 'takels', bron: 'VIA08 §2.5',
-    plaatje: 'sj-strop',
+    soorten: [
+      { naam: 'Beide bochten', plaatje: 'sj-strop', stand: 'strop-haak', bij: 'Vier parten dragen de last.' },
+      { naam: 'Door zichzelf', plaatje: 'sj-strop-door', stand: 'strop-door', bij: 'Trekt zich vast om de paal, maar houdt minder.' },
+    ],
+    doe: 'leg-strop',
     waarvoor: 'Een blok of takel aan een boom of paal hangen, zonder een knoop in je touw.',
     uitleg: [
       'Een strop is een ring van touw. De einden zijn met een splits aan elkaar gezet, niet met een knoop: zo is hij overal even sterk. Een kleine strop heet een grommer.',
@@ -327,6 +360,7 @@ export default [
 
   { id: 'blokken-onderhoud', naam: 'Blokken en katrollen onderhouden', ook: ['katrol onderhoud'], groep: 'takels', bron: 'SW Katrol',
     plaatje: 'sj-blok-keuren',
+    doe: 'blokken-keuren',
     waarvoor: 'Blokken zo bijhouden dat ze soepel draaien en je touw sparen, en een slecht blok op tijd herkennen.',
     uitleg: [
       'Een blok is er om het touw te sparen: de schijf draait mee, zodat het touw niet schuurt. Een kapotte of stroeve schijf doet het omgekeerde. Dan slijt je touw juist snel, of breekt het blok onder de last.',
